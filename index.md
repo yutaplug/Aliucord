@@ -75,6 +75,10 @@ If you already have the plugin `.zip`, just follow two last steps.
 
 # Backports
 
+<div class="doc-card doc-callout fixes-callout" markdown="1">
+**Get [Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip) first.** It brings most of these backports in one plugin, like bot slash commands, bot message layouts and forms, E2EE voice and video calls, the soundboard, new Discord markdown, `@game` and `@time`, image descriptions, new notification settings and the new report form, and fixes what is broken in Discord 126.21. Everything in it can be turned on or off in its settings. See [Fixes](#fixes) for the full list.
+</div>
+
 <details class="status-legend">
 <summary>Status legend</summary>
 <ul class="status-list">
@@ -97,8 +101,9 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Playing Audio files|[AudioPlayer](https://github.com/mantikafasi/AliucordPlugins/raw/builds/AudioPlayer.zip)|
 |Forwarding messages|[ForwardMessages](https://github.com/Ushie/Aliucord-Plugins/raw/builds/ForwardMessages.zip)|
 |Closing DMs from bottomsheet|[CloseDMs](https://github.com/DiamondMiner88/aliucord-plugins/raw/builds/CloseDMs.zip)|
-|Bot commands|[SlashCommandsFixBeta](https://github.com/LavaDesu/Awoocord/raw/builds/SlashCommandsFixBeta.zip) 🚧|
-|Bot embeds|[ComponentsV2Beta](https://github.com/LavaDesu/Awoocord/raw/builds/ComponentsV2Beta.zip) 🚧|
+|Bot commands|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Bot embeds and link previews with buttons|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Bot forms|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Quests|[ViewQuests](https://github.com/nyxiereal/AliucordPlugins/raw/builds/ViewQuests.zip) 🚧|
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
@@ -111,7 +116,7 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Webhooks|[EditWebhooks](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/EditWebhooks.zip)|
 |Sorted searching|[Scout](https://github.com/LavaDesu/Awoocord/raw/builds/Scout.zip)|
 |New Discord markdown|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|More connections and info|[ConnectionInfo](https://github.com/yutaplug/yutaplugins/raw/builds/ConnectionInfo.zip)|
+|More connections and info|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Copy message link|[MessageLinkContext](https://github.com/wingio/plugins/raw/builds/MessageLinkContext.zip)|
 |Delete embed|[DeleteEmbeds](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/DeleteEmbeds.zip)|
 |Favorite channels|[FavoriteChannels](https://github.com/zt64/aliucord-plugins/raw/builds/FavoriteChannels.zip)|
@@ -122,7 +127,7 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Remove attachments individually|[AttachmentRemover](https://github.com/RazerTexz/My-plugins/raw/builds/AttachmentRemover.zip)|
 |Silent messages|[SilentMessages](https://github.com/RazerTexz/My-plugins/raw/builds/SilentMessages.zip)|
 |Channel browser|[Onboarding](https://github.com/yutaplug/yutaplugins/raw/builds/Onboarding.zip)|
-|New Discord link style|[NewLinks](https://github.com/yutaplug/yutaplugins/raw/builds/NewLinks.zip)|
+|New Discord link style|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Copy channel link|[CopyLinks](https://github.com/LampDelivery/AliucordPlugins/raw/builds/CopyLinks.zip)|
 |Message grouping|[Clump](https://github.com/LavaDesu/Awoocord/raw/builds/Clump.zip)|
 |DM previews|[Glance](https://github.com/cillynder/Awoocord/raw/builds/Glance.zip)|
@@ -158,17 +163,17 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Onboarding|[Onboarding](https://github.com/yutaplug/yutaplugins/raw/builds/Onboarding.zip)|
 |Profile board and wishlist|[ProfileBoard](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileBoard.zip)|
 |Friend request codes|[FriendCodes](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/FriendCodes.zip)|
-|Report Raid button|[ReportRaid](https://github.com/yutaplug/yutaplugins/raw/builds/ReportRaid.zip)|
+|Report Raid button|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Dark and onyx themes|[NewThemes](https://github.com/yutaplug/yutaplugins/raw/builds/NewThemes.zip)|
-|300 bio character limit|[Bio300](https://github.com/yutaplug/yutaplugins/raw/builds/Bio300.zip)|
-|New notification types|[Notifications](https://github.com/yutaplug/yutaplugins/raw/builds/Notifications.zip)|
-|New report form|[ReportForm](https://github.com/yutaplug/yutaplugins/raw/builds/ReportForm.zip)|
+|300 bio character limit|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|New notification types|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|New report form|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Apps button|[MessageApps](https://github.com/yutaplug/yutaplugins/raw/builds/MessageApps.zip)|
 |Shop|[Shop](https://github.com/yutaplug/yutaplugins/raw/builds/Shop.zip)|
-|Connection info|[ConnectionInfo](https://github.com/yutaplug/yutaplugins/raw/builds/ConnectionInfo.zip)|
-|Image descriptions|[ImageDescriptions](https://github.com/yutaplug/yutaplugins/raw/builds/ImageDescriptions.zip)|
-|`@time` command|[Time](https://github.com/yutaplug/yutaplugins/raw/builds/Time.zip)|
-|`@game` command|[GameMentions](https://github.com/yutaplug/yutaplugins/raw/builds/GameMentions.zip)|
+|Connection info|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Image descriptions|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|`@time` command|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|`@game` command|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |DM activities|[DMActivities](https://github.com/yutaplug/yutaplugins/raw/builds/DMActivities.zip)|
 |Square server icons|[SquareServers](https://github.com/yutaplug/yutaplugins/raw/builds/SquareServers.zip)|
 |Custom typing indicators|[CustomTypingIndicator](https://github.com/yutaplug/yutaplugins/raw/builds/CustomTypingIndicator.zip)|
@@ -557,36 +562,79 @@ Allow users to upload custom avatar decorations locally and through Decor API. S
 Improved and updated version of HideCallButtons by Wing. Hides them in more places than profile sheet and adds a DM-only /call command.
 
 ### Fixes
-Fixes essential features that are broken in Discord 126.21. Every fix can be turned on or off in the plugin settings. Automatically uninstalls the separate plugins it replaces.
-- **Font scaling:** fixes the font scaling option not working. Replaces FontScaleFix.
-- **Sending friend requests:** fixes sending friend requests (by TsyQax). Replaces FriendFix.
-- **Accepting friend requests:** fixes accepting friend requests. Replaces FriendRequestFix.
+Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have three tabs, Essential, Backports and Other, and every option can be turned on or off there. Essential and Backports options are on by default, Other options are off until you turn them on. Many options replace a separate plugin: after installing Fixes and restarting, a popup lists the plugins it will replace and with which option; tap it to uninstall them. Turning on an option in the settings also uninstalls the plugin it replaces.
+
+<details markdown="1">
+<summary>Essential</summary>
+
+- **GitHub updater:** replaces Aliucord's updater, for both plugins and Aliucord itself. Updates come straight from GitHub instead of jsDelivr, so new versions show up right away, and each download is checked before it replaces the old version, which fixes plugins asking to restart over and over. When updates are found, a popup at the top of the app lists them: tap it to update, or swipe it away. It asks to restart after updating, and says what was updated after the restart, with its changelog. You can also get a phone notification, or turn the popups off. Updates and changelogs show when each version was released, tapping an up-to-date plugin shows its changelog, and plugins you don't want updates for can be ignored. Replaces the Raw GitHub updater.
+- **Voice and video calls:** makes voice calls, server voice channels, camera video and screen sharing work again, with the end-to-end encryption (DAVE) Discord now requires. Also adds the soundboard: you hear sounds others play, and the soundboard button in the call controls opens a picker with search and previews (Discord's default sounds, the server's own, and other servers' sounds, which need Nitro). Voice channel statuses show in the channel list and in calls, and you can set one by tapping the channel name at the top of the call screen. The soundboard panel also has Mute Soundboard, Soundboard Volume and a Voice Changer, with pitch, robot, radio and echo effects, sliders to tune each one, effect strength, mic volume and a Hear yourself switch to try it. Type /davevoice in a call to see its status and the privacy code. Replaces DaveVoice. Don't use it together with Awoocord's VoiceE2EE.
+- **Font scaling:** fixes the font scaling option in Appearance not changing the size of text. Replaces FontScaleFix.
+- **Friend requests:** fixes sending friend requests by username and accepting friend requests. Replaces FriendFix and FriendRequestFix.
+- **Settings:** fixes who can send you friend requests (Privacy & Safety) and the options in Text & Images and Accessibility, like playing GIFs and animated emojis, not saving or going back after a restart. Replaces SettingsFix.
+- **Message links:** opens message, channel, forum post and server links in Aliucord instead of the browser, opens messages in threads and forum posts that aren't loaded yet, and fixes jumping to a message sometimes scrolling to the end of the chat instead. Replaces MessageLinkFix.
+- **Mentioned users:** fixes mentions of users Discord hasn't loaded yet showing as @invalid-user. They show the user's server nickname or display name, and users that don't exist anymore show as @unknown-user. Replaces ValidUser.
+- **Search history:** fixes cleared search history coming back after an app restart. Replaces SearchHistoryFix.
+- **Server sheet:** fixes the server sheet sometimes opening scrolled down, with its buttons over the banner, or see-through. Replaces ServerSheetFix.
+- **Server nickname:** fixes not being able to change your server nickname without Nitro. Replaces ServerNicknameFix.
+- **Server settings:** fixes the bans list and audit log not loading in server settings, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Replaces ServerSettingsFix.
+- **Delete server:** fixes deleting a server failing with "You are unauthorized to perform this request" when you have 2FA.
+- **Server long press:** fixes the menu from holding a server or folder closing by itself when you let go. Moving your finger still starts dragging it.
+- **QR code login:** fixes logging in on a computer by scanning its QR code when your account has 2FA or asks for your password. Replaces QRCodeLogin.
+- **Message width:** lets embeds and stickers use the full chat width, so you can long-press beside them like other messages. Replaces MessageWidthFix.
 - **GIF downloads:** fixes downloading GIFs from Tenor, Klipy and Giphy. Replaces GifDownloadFix.
 - **GIF sticker animation:** makes GIF stickers follow the sticker animation setting in Text & Images instead of always animating.
-- **Markdown:** backports newer Discord markdown: #, ##, ### headers, -# subtext, hyperlinks, bulleted, numbered and nested lists, and ```diff code blocks highlighted like on desktop. Also fixes code blocks and broken posts in forums, and lets each heading have its own color. Replaces MarkdownFix.
-- **Message links:** opens message, channel and forum post links in Aliucord instead of the Discord app/web, and fixes sometimes being redirected to the end of the chat. Replaces MessageLinkFix.
-- **Search history:** fixes cleared search history being restored after an app restart. Replaces SearchHistoryFix.
-- **Server sheet:** fixes weird behavior that sometimes happens when opening the server sheet. Replaces ServerSheetFix.
-- **Settings:** fixes settings such as who can send you friend requests and accessibility options not applying correctly. Replaces SettingsFix.
-- **GitHub updater:** replaces Aliucord's updater, for both plugins and Aliucord itself. Updates come straight from GitHub instead of jsDelivr, so new versions show up right away, and each download is checked before it replaces the old version, which fixes plugins asking to restart over and over. When updates are found, a popup at the top of the app lists them: tap it to update, or swipe it away. It asks to restart after updating, and says what was updated after the restart, with its changelog. You can also get a phone notification, or turn the popups off. Updates and changelogs show when each version was released, tapping an up-to-date plugin shows its changelog, and plugins you don't want updates for can be ignored. Replaces the Raw GitHub updater.
-- **Forum tags:** fixes not being able to select a tag in a forum, and adds Change Tags to a post's long-press menu (by TsyQax). Replaces ForumTagFix.
-- **Server nickname:** fixes not being able to change your server nickname (by TsyQax). Replaces ServerNicknameFix.
-- **QR code login:** fixes QR code scanning to log in on other devices (by secp192k1). Replaces QRCodeLogin.
-- **Message width:** lets embeds and stickers use the full chat width, so you can long-press beside them like other messages (by zt64). Replaces MessageWidthFix.
-- **Server settings:** fixes the bans list and audit log not loading in server settings, and shows invite durations properly (by pilotbellyt-spec). Replaces ServerSettingsFix.
-- **Mentioned users:** fetches users that mentions show as invalid-user because Discord has not loaded them yet (by js6pak). Replaces ValidUser.
-- **Plugin menus:** fixes menus and popups from plugins doing nothing after you open and close another screen, like settings, search or an image.
-- **Message menu in search:** holding a message in search opens its menu, like in chat, instead of jumping to it. Tapping still jumps to the message.
-- **Server long press:** fixes the menu from holding a server or folder closing by itself when you let go. Moving your finger still starts dragging it.
+- **GIF picker animation:** makes the GIF picker follow "Automatically play GIFs" in Accessibility, including the category previews: with it off, GIFs in the picker stay still instead of all playing at once.
+- **GIF picker cache:** keeps the GIFs you see in the GIF picker on your phone, so they show right away next time instead of downloading again. Uses up to 100MB of the app's cache.
+- **Sticker picker animation:** makes the sticker picker follow "Sticker animation" in Text & Images: set it to animate on interaction or never, and stickers in the picker stay still.
+- **Markdown while typing:** shows Markdown in the chat box as you type, like Discord on desktop: bold, italics, underline, strikethrough, code, spoilers and headings, with the formatting characters faded. Escaped characters (like \*this\*) stay plain.
+- **Media access:** fixes "Media access denied" when picking a file or picture (like a new profile picture) while the camera permission is off.
+- **Attachment previews:** fixes the preview of a file you add to a message (like a .zip) sometimes showing an image you added before.
+- **Videos loading forever:** fixes some videos (often tall, high-resolution screen recordings) never starting to play, by trying the phone's other video decoders when the first one can't play them, like newer Discord.
 - **Slow uploads and downloads:** fixes uploads and media loading very slowly on networks without IPv6, where the app first waited for IPv6 connections to time out before using IPv4.
 - **Screen refresh:** fixes the app reloading and jumping back to the start of the chat or settings after you close an image, a video or a settings page, on some phones.
+- **Plugin menus:** fixes menus and popups from plugins doing nothing after you open and close another screen, like settings, search or an image.
+
+
+</details>
+
+<details markdown="1">
+<summary>Backports</summary>
+
+- **Slash commands:** brings back bot slash commands: type / to see and use the commands of the server's bots, of a bot in its DM, and of apps added to your account or to a group DM, like newer Discord. Aliucord's own commands keep their section. Replaces SlashCommandsFixBeta.
+- **Bot message layouts:** shows the newer layouts bots send messages with (Components v2): text, images and galleries, files, separators, and boxes with a colored bar, with their buttons. Link previews made the same way, like a card with buttons under a link, show too. Replaces ComponentsV2Beta.
+- **Forms:** shows the forms bots open in the current format: fields with labels and descriptions, choices, radio buttons, checkboxes and text.
+- **Markdown:** newer Discord markdown: #, ##, ### headers, -# subtext, hyperlinks, bulleted, numbered and nested lists, ```ansi and ```diff code blocks with their colors, hex colors, command mentions, and game mentions that open the game's profile. Also fixes code blocks and broken posts in forums, and lets each heading have its own color (from Discord's color picker) and size (with a slider). Replaces MarkdownFix.
+- **Discord links:** shows links to Discord channels, messages and files as mentions with their names, like newer Discord. Replaces NewLinks.
+- **@game mentions:** type @game and a game's name in the chat box to mention a game. Replaces GameMentions.
+- **@time timestamps:** type @time (optionally followed by a time, like @time 5pm) to insert a timestamp that shows in everyone's own time zone. Replaces Time.
+- **Image descriptions:** shows image descriptions (alt text) on images and lets you add one to images you send. Replaces ImageDescriptions.
+- **Forum tags:** lets you pick tags when creating a forum post, and change a post's tags from its long-press menu. Replaces ForumTagFix.
+- **Notification settings:** the Notifications settings page has newer Discord's options: reactions, friends, events, badges and waking the screen. Replaces Notifications.
+- **Report menus:** reports messages with Discord's current report categories and questions instead of the old report form. Replaces ReportForm.
+- **Report Raid:** adds Report Raid to the server menu of Community servers you moderate, to tell Discord your server is being raided. Replaces ReportRaid.
+- **Profile connections:** shows connection details (member since, Steam games, Reddit karma, followers) and icons for newer connection types on profiles. Replaces ConnectionInfo.
+- **300-character bios:** lets your About Me and server profile bios be up to 300 characters instead of 190. Replaces Bio300.
+- **Leaderboard messages:** shows the server gaming leaderboard's messages (a new week, a new 1st place, the weekly winner) instead of "Original message was deleted".
+- **Yourself in voice channels:** shows you in a voice channel's member list when you're in it on another device.
+- **Voice channel menu:** long-pressing a voice channel opens the channel menu like a text channel, with Copy Link, for everyone. Replaces VoiceChannelMenu.
 - **Paste images:** lets you paste images from the clipboard into the chat box as attachments.
+- More backports coming soon...
+
+
+</details>
+
+<details markdown="1">
+<summary>Other (off until you turn them on)</summary>
+
+- **Instant messages:** messages you send show up right away, without animations, flickering or jumping while they're sent. Replaces InstantMessages.
+- **Paste stickers:** picking a sticker puts it in the chat box instead of sending it right away, so you can add a message. Replaces StickerPaste.
+- **Message menu in search:** holding a message in search opens its menu, like in chat, instead of jumping to it. Tapping still jumps to the message.
+- **Darker images in search:** fixes images and videos in search results looking darker when searching in DMs.
+- **Keep channel list scroll:** remembers how far each server's channel list was scrolled, even after restarting, and opens it there again. Replaces KeepChannelScroll.
 - **New badges:** shows newer Discord badges on profiles, like Account Age, which Discord doesn't send to Aliucord otherwise. Turned off for now, since it could log you out of Discord.
-- **Attachment previews:** fixes the preview of a file you add to a message (like a .zip) sometimes showing an image you added before.
-- **Voice and video calls:** makes voice calls, server voice channels, camera video and screen sharing work again, with the end-to-end encryption (DAVE) Discord now requires. Also adds the soundboard: you hear sounds others play, and the soundboard button in the call controls opens a picker with search and previews (Discord's default sounds, the server's own, and other servers' sounds, which need Nitro). Voice channel statuses show in the channel list and in calls, and you can set one by tapping the channel name at the top of the call screen. Type /davevoice in a call to see its status and the privacy code. Replaces DaveVoice. Don't use it together with Awoocord's VoiceE2EE.
-- **Videos loading forever:** fixes some videos (often tall, high-resolution screen recordings) never starting to play, by trying the phone's other video decoders when the first one can't play them, like newer Discord.
-- **Yourself in voice channels:** shows you in a voice channel's member list when you're in it on another device, like newer Discord.
-- **Delete server:** fixes deleting a server failing with "You are unauthorized to perform this request" when you have 2FA.
+
+</details>
 
 ### ReadAll
 Read all notifications.
@@ -609,19 +657,12 @@ Allows you to set a custom rich presence through plugin settings. Thanks to &lt;
 ### VoiceMessages
 Fixed fork of VoiceMessages by Mantikafasi with redesigned voice button and added compatibility with Android 7. Also adds ability to send audio files as voice messages.
 
-### InstantMessages
-Send messages instantly, without any animation. Also fixes flickering bug when sending a new message.
-
 ### IRC
 IRC Layout.
 
 ### PlayEmbeds
 Plays video and audio embeds from anywhere (youtube, soundcloud, spotify, fxtwitter, etc.)
 Replaces PlayableEmbeds/Fluff.
-
-### NewLinks
-Compacts Discord links like new Discord does.
-Replaces CompactLinks and does not require MoreHighlight/MarkdownFix.
 
 ### ServerDiscovery
 Replaces old Discovery plugin.
@@ -635,20 +676,8 @@ Backports Onboarding & "Channels & Roles" button.
 ### ProfileBoard
 Backports "Board" and "Wishlist" sections in profiles.
 
-### ReportRaid
-Backports "Report Raid" button in guild sheets.
-
 ### NewThemes
 Backports themes from new Discord with sync support.
-
-### Bio300
-Backports the new 300 character limit when editing your bio.
-
-### Notifications
-Backports new notification types.
-
-### ReportForm
-Backports new report message categories.
 
 ### MessageApps
 Backports "Apps" button in message context menu.
@@ -656,26 +685,8 @@ Backports "Apps" button in message context menu.
 ### Shop
 Backports browsing Discord Shop collections and collectibles from User Settings.
 
-### ConnectionInfo
-Backports connection info such as Steam games count, Reddit karma count, etc. Replaces UnknownConnectionIcons
-
-### ImageDescriptions
-Backports seeing and setting image descriptions (alt text).
-
-### Time
-Backports `@time` from desktop.
-
 ### QuickReactions
 Allows editing which emojis appear in reaction row from plugin settings.
-
-### GameMentions
-Backports `@game` from desktop. Requires the Markdown fix in Fixes to display and open the mentions.
-
-### VoiceChannelMenu
-Adds context menu for vcs in channel list with options to edit channel (if you have the perm), copy link and copy id. Interferes with MuteStageAndVoiceChannels.
-
-### KeepChannelScroll
-Keeps channel list scroll position per-server even when switching servers and restarting app.
 
 ### TranslateMessages
 New and better replacement for Translate plugin (not a fork). Has option to auto-translate messages and choose your own API (uses Google API by default).
@@ -689,9 +700,6 @@ Lets you pick your own font file (TTF/OTF) to use for characters your device can
 ### MessageLatency
 Port of Vencord plugin.
 EXPLANATION: <https://vencord.dev/plugins/MessageLatency>
-
-### StickerPaste
-Paste stickers instead of directly sending them (nitro only).
 
 ### DMButtonIcon
 Allows you to change the DM icon to any Discord icon through plugin settings.
