@@ -127,7 +127,7 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Pasting images|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Copying messages with their markdown|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Videos continuing in fullscreen|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Voice messages|[VoiceMessages](https://github.com/yutaplug/yutaplugins/raw/builds/VoiceMessages.zip)|
+|Voice messages|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Playing audio files and voice messages|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Quests|[ViewQuests](https://github.com/nyxiereal/AliucordPlugins/raw/builds/ViewQuests.zip) 🚧|
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
@@ -136,7 +136,7 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Nick command|[SlashNick](https://github.com/rushiiMachine/aliucord-plugins/raw/builds/SlashNick.zip)|
 |Duplicate channel|[CloneChannels](https://github.com/DiamondMiner88/aliucord-plugins/raw/builds/CloneChannels.zip)|
 |Discovery|[ServerDiscovery](https://github.com/yutaplug/yutaplugins/raw/builds/ServerDiscovery.zip)|
-|Devices page|[Devices](https://github.com/yutaplug/yutaplugins/raw/builds/Devices.zip)|
+|Devices page|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Webhooks|[EditWebhooks](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/EditWebhooks.zip)|
 |Sorted searching|[Scout](https://github.com/LavaDesu/Awoocord/raw/builds/Scout.zip)|
 |Copy message link|[MessageLinkContext](https://github.com/wingio/plugins/raw/builds/MessageLinkContext.zip)|
@@ -159,7 +159,7 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Showing mentions inside muted-hidden channels|[ShowHiddenMutedChannelsWithMentions](https://github.com/Ushie/Aliucord-Plugins/raw/builds/ShowHiddenMutedChannelsWithMentions.zip)|
 |Media channels|[MediaChannelFix](https://github.com/tsyqax/aliucord_plugins_tsq/raw/builds/MediaChannelFix.zip)|
 |Media remix|[PhotoEditor](https://github.com/mantikafasi/AliucordPlugins/raw/builds/PhotoEditor.zip)|
-|Compact images|[GroupMedia](https://github.com/yutaplug/yutaplugins/raw/builds/GroupMedia.zip)|
+|Compact images|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Gradient role colors and styled display names|[ProfileEffects](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileEffects.zip)|
 |New icons|[NewIcons](https://github.com/mantikafasi/AliucordPlugins/raw/builds/NewIcons.zip)|
 |Ignoring users|[IgnoreFeature](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/IgnoreFeature.zip)|
@@ -586,9 +586,9 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **GIF downloads:** fixes downloading GIFs from Tenor, Klipy and Giphy. Replaces GifDownloadFix.
 - **GIF sticker animation:** makes GIF stickers follow the sticker animation setting in Text & Images instead of always animating.
 - **GIF picker animation:** makes the GIF picker follow "Automatically play GIFs" in Accessibility, including the category previews: with it off, GIFs in the picker stay still instead of all playing at once.
-- **GIF picker cache:** keeps the GIFs you see in the GIF picker on your phone, so they show right away next time instead of downloading again. Uses up to 100MB of the app's cache.
+- **GIF and sticker cache:** keeps the GIFs you see in the GIF picker and stickers (in chat and the sticker picker) on your phone, so they show right away next time instead of downloading again. Its options set how much space it uses (100MB to 2GB, or unlimited), how long it keeps what you haven't seen (forever, or a day to 3 months), and have a Clear cache button.
 - **Sticker picker animation:** makes the sticker picker follow "Sticker animation" in Text & Images: set it to animate on interaction or never, and stickers in the picker stay still.
-- **Markdown while typing:** shows Markdown in the chat box as you type, like Discord on desktop: bold, italics, underline, strikethrough, code, spoilers and headings, with the formatting characters faded. Escaped characters (like \*this\*) stay plain.
+- **Markdown while typing:** shows Markdown in the chat box as you type, like Discord on desktop: bold, italics, underline, strikethrough, code, spoilers and headings, with the formatting characters faded. Escaped characters (like \*this\*) stay plain. Replaces BetterMarkdown.
 - **Media access:** fixes "Media access denied" when picking a file or picture (like a new profile picture) while the camera permission is off.
 - **Attachment previews:** fixes the preview of a file you add to a message (like a .zip) sometimes showing an image you added before.
 - **Videos loading forever:** fixes some videos (often tall, high-resolution screen recordings) never starting to play, by trying the phone's other video decoders when the first one can't play them, like newer Discord.
@@ -602,6 +602,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Full bios:** shows the whole About Me in profiles and the profile editor, instead of cutting it off after six lines. Replaces FullBio.
 - **Swiping out of forum posts:** forum posts opened from their forum swipe to the channel list, like posts opened from the channel list.
 - **Archived threads:** fixes archived threads showing as #deleted-channel after restarting the app, and not opening when tapped.
+- **In-app notifications:** tapping a notification at the top of the screen (a message from a server or DM while you use the app) opens it, and they no longer close as soon as they show up with Battery saver or animations turned off.
+- **Plugins page filter:** adds All, Enabled and Disabled tabs under the search bar of Aliucord's Plugins page, to see only the plugins you have on or off.
 
 
 </details>
@@ -629,17 +631,21 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Paste images:** lets you paste images from the clipboard into the chat box as attachments.
 - **Fullscreen videos:** opening a video in fullscreen carries on from where it was playing in the chat, or where you left it the last time you opened it, instead of starting over.
 - **Text file previews:** shows the first lines of text files sent in chat (like .txt, .log, code and config files) under their card. Tap the preview to see more, and scroll it. Replaces TextFilePreview.
-- **Audio player:** play audio files and voice messages sent in chat right in the chat, with play/pause, a seek bar and their length. One plays at a time, and it keeps playing while you scroll. Replaces AudioPlayer.
+- **Audio player:** play audio files and voice messages sent in chat right in the chat, like newer Discord: a round play button, a seek bar and the time, with the file's name, size and download button under it. One plays at a time, and it keeps playing while you scroll. Its "Old layout" option shows the file card with a player bar instead. Replaces AudioPlayer.
 - **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Replaces NewEmojis.
 - **Forward messages:** adds Forward to the message menu: send a message on to one or more DMs and channels at once, with an optional message. Star DMs and channels there to keep them at the top. Replaces ForwardMessages.
 - **Message bookmarks:** Bookmark Message in the message long-press menu, and a bookmark button in Recent Mentions' top bar that shows your bookmarks as messages (tap one to jump to it). Bookmarks are saved to your account, like on newer Discord. Replaces MessageBookmarks.
 - **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one. Pins are saved to your account, like on newer Discord. Replaces DMPins.
-- **Favorite channels:** favorite channels from the sheet that opens when you hold one; they're shown in a Favorites category at the top of the server. Favorites are saved to your account, like on newer Discord. Replaces FavoriteChannels.
+- **Favorite channels:** favorite channels from the sheet that opens when you hold one; they're shown in a Favorites category at the top of the server (its X hides it in that server; Show Favorites in the server's sheet brings it back). A Favorites server under the Direct Messages button lists the favorite channels of all your servers; hold it to hide it or reset your favorites. Favorites are saved to your account, like on newer Discord. Replaces FavoriteChannels.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces NativeFriendNicknames.
 - **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Replaces AccountSwitcher.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
+- **Devices:** a Devices page in User Settings, like newer Discord: see every device logged in to your account (its system, app or browser, approximate location and when it was last used) and log out of any of them, or of all of them except this one. Asks for your 2FA code (or password) when Discord wants you to confirm. Replaces Devices.
+- **Voice messages:** a microphone button by the chat box opens a sheet to record a voice message, or to turn an audio file into one, sent as a real voice message (with its length and waveform, and as a reply when you're replying). The button can sit inside the chat box instead, or be hidden and replaced by the /voice command. Replaces VoiceMessages.
+- **Media groups:** a message's images and videos are shown together in a grid instead of one under another, like newer Discord. Opening one shows them all as thumbnails along the bottom, and you can swipe between them. Spoilered ones stay covered until you tap them. Replaces GroupMedia.
+- **Emoji skin tones:** pick a skin tone from the hand next to the emoji picker's search bar, like newer Discord. Emojis with skin tones are shown, sent and suggested while typing in it, and it's saved to your account.
 - More backports coming soon...
 
 
@@ -654,6 +660,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Darker images in search:** fixes images and videos in search results looking darker when searching in DMs.
 - **Keep channel list scroll:** remembers how far each server's channel list was scrolled, even after restarting, and opens it there again. Replaces KeepChannelScroll.
 - **New badges:** shows newer Discord badges on profiles, like Account Age, which Discord doesn't send to Aliucord otherwise. Turned off for now, since it could log you out of Discord.
+- **Open menus fully:** menus that slide up from the bottom, like a message's long-press actions, open all the way instead of half-way, so you don't have to swipe them up. Handy with a mouse or keyboard.
+- **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, and double-tap to zoom in or out.
 
 </details>
 
@@ -687,9 +695,6 @@ Replaces PlayableEmbeds/Fluff.
 
 ### ServerDiscovery
 Replaces old Discovery plugin.
-
-### Devices
-Manage devices from Aliucord. Replaces old Sessions plugin.
 
 ### Onboarding
 Backports Onboarding & "Channels & Roles" button.
