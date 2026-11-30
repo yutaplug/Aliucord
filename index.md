@@ -76,7 +76,7 @@ If you already have the plugin `.zip`, just follow two last steps.
 # Backports
 
 <div class="doc-card doc-callout fixes-callout" markdown="1">
-**Get [Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip) first.** It brings most of these backports in one plugin, like bot slash commands, bot message layouts and forms, E2EE voice and video calls, the soundboard, new Discord markdown, `@game` and `@time`, image descriptions, message bookmarks and reminders, an account switcher, friend nicknames, pinned DMs and favorite channels, new notification settings and the new report form, and fixes what is broken in Discord 126.21. Everything in it can be turned on or off in its settings. See [Fixes](#fixes) for the full list.
+**Get [Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip) first.** It brings most of these backports in one plugin, like bot slash commands, bot message layouts and forms, E2EE voice and video calls, the soundboard, new Discord markdown, `@game` and `@time`, image descriptions, message bookmarks and reminders, an audio player, an account switcher, friend nicknames, pinned DMs and favorite channels, new notification settings and the new report form, and fixes what is broken in Discord 126.21. Everything in it can be turned on or off in its settings. See [Fixes](#fixes) for the full list.
 </div>
 
 <details class="status-legend">
@@ -127,7 +127,7 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Copying messages with their markdown|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Videos continuing in fullscreen|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Voice messages|[VoiceMessages](https://github.com/yutaplug/yutaplugins/raw/builds/VoiceMessages.zip)|
-|Playing Audio files|[AudioPlayer](https://github.com/mantikafasi/AliucordPlugins/raw/builds/AudioPlayer.zip)|
+|Playing audio files and voice messages|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Quests|[ViewQuests](https://github.com/nyxiereal/AliucordPlugins/raw/builds/ViewQuests.zip) 🚧|
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
@@ -601,6 +601,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Emojis with the same name:** fixes typed emojis like :Cat: being sent as text when another emoji has the same name with other capitals (:cat:), or the same name as a built-in emoji. Replaces FixEmotes.
 - **Full bios:** shows the whole About Me in profiles and the profile editor, instead of cutting it off after six lines. Replaces FullBio.
 - **Swiping out of forum posts:** forum posts opened from their forum swipe to the channel list, like posts opened from the channel list.
+- **Archived threads:** fixes archived threads showing as #deleted-channel after restarting the app, and not opening when tapped.
 
 
 </details>
@@ -628,6 +629,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Paste images:** lets you paste images from the clipboard into the chat box as attachments.
 - **Fullscreen videos:** opening a video in fullscreen carries on from where it was playing in the chat, or where you left it the last time you opened it, instead of starting over.
 - **Text file previews:** shows the first lines of text files sent in chat (like .txt, .log, code and config files) under their card. Tap the preview to see more, and scroll it. Replaces TextFilePreview.
+- **Audio player:** play audio files and voice messages sent in chat right in the chat, with play/pause, a seek bar and their length. One plays at a time, and it keeps playing while you scroll. Replaces AudioPlayer.
 - **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Replaces NewEmojis.
 - **Forward messages:** adds Forward to the message menu: send a message on to one or more DMs and channels at once, with an optional message. Star DMs and channels there to keep them at the top. Replaces ForwardMessages.
 - **Message bookmarks:** Bookmark Message in the message long-press menu, and a bookmark button in Recent Mentions' top bar that shows your bookmarks as messages (tap one to jump to it). Bookmarks are saved to your account, like on newer Discord. Replaces MessageBookmarks.
@@ -636,7 +638,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one. Pins are saved to your account, like on newer Discord. Replaces DMPins.
 - **Favorite channels:** favorite channels from the sheet that opens when you hold one; they're shown in a Favorites category at the top of the server. Favorites are saved to your account, like on newer Discord. Replaces FavoriteChannels.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces NativeFriendNicknames.
-- **Account switcher:** switch between your accounts from the button in the settings' top bar. Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Replaces AccountSwitcher.
+- **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Replaces AccountSwitcher.
 - More backports coming soon...
 
 
