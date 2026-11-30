@@ -1,3 +1,4 @@
+|Changing display name and pronouns|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 # Aliucord documentation
 
 <link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-13">
@@ -76,7 +77,7 @@ If you already have the plugin `.zip`, just follow two last steps.
 # Backports
 
 <div class="doc-card doc-callout fixes-callout" markdown="1">
-**Get [Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip) first.** It brings most of these backports in one plugin, like bot slash commands, bot message layouts and forms, E2EE voice and video calls, the soundboard, new Discord markdown, `@game` and `@time`, image descriptions, message bookmarks and reminders, an audio player, an account switcher, friend nicknames, pinned DMs and favorite channels, new notification settings and the new report form, and fixes what is broken in Discord 126.21. Everything in it can be turned on or off in its settings. See [Fixes](#fixes) for the full list.
+**Get [Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip) first.** It brings most of these backports in one plugin, like bot slash commands, bot message layouts and forms, E2EE voice and video calls, the soundboard, new Discord markdown, `@game` and `@time`, image descriptions, message bookmarks and reminders, an audio player, an account switcher, display names and pronouns, friend nicknames, pinned DMs and favorite channels, new notification settings and the new report form, and fixes what is broken in Discord 126.21. Everything in it can be turned on or off in its settings. See [Fixes](#fixes) for the full list.
 </div>
 
 <details class="status-legend">
@@ -133,7 +134,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
 |Swiping to reply and edit|[SwipeToReplyAndEdit](https://github.com/yutaplug/yutaplugins/raw/builds/SwipeToReplyAndEdit.zip) ([TapTap](https://github.com/Vendicated/AliucordPlugins/raw/builds/TapTap.zip) is recommended instead)|
 |Nick command|[SlashNick](https://github.com/rushiiMachine/aliucord-plugins/raw/builds/SlashNick.zip)|
-|Changing pronouns & display name|[ProfileIdentity](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileIdentity.zip)|
 |Duplicate channel|[CloneChannels](https://github.com/DiamondMiner88/aliucord-plugins/raw/builds/CloneChannels.zip)|
 |Discovery|[ServerDiscovery](https://github.com/yutaplug/yutaplugins/raw/builds/ServerDiscovery.zip)|
 |Devices page|[Devices](https://github.com/yutaplug/yutaplugins/raw/builds/Devices.zip)|
@@ -563,7 +563,7 @@ Allow users to upload custom avatar decorations locally and through Decor API. S
 Improved and updated version of HideCallButtons by Wing. Hides them in more places than profile sheet and adds a DM-only /call command.
 
 ### Fixes
-Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports and Other options, and every option can be turned on or off there. Essential and Backports options are on by default, Other options are off until you turn them on. A fourth tab, Logs, lets you share or save the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Many options replace a separate plugin: after installing Fixes and restarting, a dialog lists the plugins it can replace, each with a switch (all off) and the option replacing it; switch on the ones to uninstall and tap Uninstall. An option stays off while the plugin it replaces is installed, and plugins you keep aren't asked about again. Turning on an option in the settings also uninstalls the plugin it replaces.
+Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports and Other options, and every option can be turned on or off there. Essential and Backports options are on by default, Other options are off until you turn them on. A fourth tab, Logs, lets you share or save the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Many options replace a separate plugin, and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces.
 
 <details markdown="1">
 <summary>Essential</summary>
@@ -639,6 +639,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Favorite channels:** favorite channels from the sheet that opens when you hold one; they're shown in a Favorites category at the top of the server. Favorites are saved to your account, like on newer Discord. Replaces FavoriteChannels.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces NativeFriendNicknames.
 - **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Replaces AccountSwitcher.
+- **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
 - More backports coming soon...
 
 
@@ -726,9 +727,6 @@ Allows you to change the DM icon to any Discord icon through plugin settings.
 
 ### SquareServers
 Make server icons square like the new Discord app.
-
-### ProfileIdentity
-Allows changing your display name and pronouns from "User Profile" settings. Replaces MoreProfile.
 
 ### Themes
 Better version of Themer.
