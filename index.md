@@ -1,4 +1,3 @@
-|Changing display name and pronouns|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 # Aliucord documentation
 
 <link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-13">
@@ -129,6 +128,7 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Videos continuing in fullscreen|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Voice messages|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Playing audio files and voice messages|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Changing display name and pronouns|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Quests|[ViewQuests](https://github.com/nyxiereal/AliucordPlugins/raw/builds/ViewQuests.zip) 🚧|
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
