@@ -754,9 +754,6 @@ Adds several options to copy user info when pressing the three dots inside a pro
 ### LargeUploads
 Uploads files to https://pomf.lain.la if it exceeds Discord limit.
 
-### GroupMedia
-Group media if there's more than one in a message and allows switching between them in fullscreen. Replaces MosaicFork & SwipeMediaViewer.
-
 # FAQ
 
 ### Can Aliucord be used with the new Discord UI?
