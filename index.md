@@ -76,7 +76,7 @@ If you already have the plugin `.zip`, just follow two last steps.
 # Backports
 
 <div class="doc-card doc-callout fixes-callout" markdown="1">
-**Get [Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip) first.** It brings most of these backports in one plugin, like bot slash commands, bot message layouts and forms, E2EE voice and video calls, the soundboard, new Discord markdown, `@game` and `@time`, image descriptions, new notification settings and the new report form, and fixes what is broken in Discord 126.21. Everything in it can be turned on or off in its settings. See [Fixes](#fixes) for the full list.
+**Get [Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip) first.** It brings most of these backports in one plugin, like bot slash commands, bot message layouts and forms, E2EE voice and video calls, the soundboard, new Discord markdown, `@game` and `@time`, image descriptions, message bookmarks and reminders, an account switcher, friend nicknames, pinned DMs and favorite channels, new notification settings and the new report form, and fixes what is broken in Discord 126.21. Everything in it can be turned on or off in its settings. See [Fixes](#fixes) for the full list.
 </div>
 
 <details class="status-legend">
@@ -94,10 +94,40 @@ These plugins are recommended to get and fix features from new Discord. To insta
 
 |Feature|Plugin Name|
 |-|-|
-|E2EE voice and video calls, soundboard, voice changer, voice channel statuses, bot commands, bot message layouts, link previews with buttons and forms, new Discord markdown (with copyable code blocks), new Discord link style, `@game` and `@time`, image descriptions, forwarding messages (to several DMs and channels at once), newer emojis (Emoji 13.1 to 17.0), text file previews, full bios, 300 bio character limit, connection info, adding tags to forums, new notification types, new report form, Report Raid button, adding friends by username, QR login, opening Discord links in app, pasting images, copying messages with their markdown, videos continuing in fullscreen|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|E2EE voice and video calls|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Soundboard and voice changer|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Voice channel statuses|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Bot commands|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Bot message layouts, link previews with buttons, and videos playing in chat|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Bot forms|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|New Discord markdown (with copyable code blocks)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|New Discord link style|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|`@game` and `@time`|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Image descriptions (images and embeds)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Message bookmarks|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Message reminders|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Forwarding messages (to several DMs and channels at once)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Account switcher|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Friend nicknames|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Closing DMs from bottomsheet|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|DM pins|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Favorite channels|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Swiping out of forum posts|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Newer emojis (Emoji 13.1 to 17.0)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Text file previews|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Full bios and 300 bio character limit|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Connection info|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Adding tags to forums|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|New notification types|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|New report form and Report Raid button|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Adding friends by username|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|QR login|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Opening Discord links in app|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Pasting images|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Copying messages with their markdown|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Videos continuing in fullscreen|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Voice messages|[VoiceMessages](https://github.com/yutaplug/yutaplugins/raw/builds/VoiceMessages.zip)|
 |Playing Audio files|[AudioPlayer](https://github.com/mantikafasi/AliucordPlugins/raw/builds/AudioPlayer.zip)|
-|Closing DMs from bottomsheet|[CloseDMs](https://github.com/DiamondMiner88/aliucord-plugins/raw/builds/CloseDMs.zip)|
 |Quests|[ViewQuests](https://github.com/nyxiereal/AliucordPlugins/raw/builds/ViewQuests.zip) 🚧|
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
@@ -111,7 +141,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Sorted searching|[Scout](https://github.com/LavaDesu/Awoocord/raw/builds/Scout.zip)|
 |Copy message link|[MessageLinkContext](https://github.com/wingio/plugins/raw/builds/MessageLinkContext.zip)|
 |Delete embed|[DeleteEmbeds](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/DeleteEmbeds.zip)|
-|Favorite channels|[FavoriteChannels](https://github.com/zt64/aliucord-plugins/raw/builds/FavoriteChannels.zip)|
 |Favorite GIFs|[Frecents](https://github.com/zt64/aliucord-plugins/raw/builds/Frecents.zip)|
 |Member since|[BetterUserDetails](https://github.com/Ushie/Aliucord-Plugins/raw/builds/BetterUserDetails.zip)|
 |DMTabsV2|[DMTabs](https://github.com/OmegaSunkey/awesomeplugins/raw/builds/DMTabs.zip)|
@@ -123,7 +152,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |DM previews|[Glance](https://github.com/cillynder/Awoocord/raw/builds/Glance.zip)|
 |Profile colors|[ProfileEffects](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileEffects.zip)|
 |New member badge|[NewMemberBadge](https://github.com/Ushie/Aliucord-Plugins/raw/builds/NewMemberBadge.zip)|
-|Friend nicknames|[NativeFriendNicknames](https://github.com/miaaaa0a/aliucord-plugins/raw/builds/NativeFriendNicknames.zip)|
 |Muting voice channels|[MuteVoiceAndStageChannels](https://github.com/Ushie/Aliucord-Plugins/raw/builds/MuteVoiceAndStageChannels.zip)|
 |Avatar in dm header|[AvatarInHeader](https://github.com/Ushie/Aliucord-Plugins/raw/builds/AvatarInHeader.zip)|
 |Persist message drafts|[PersistMessageDrafts](https://github.com/Ushie/Aliucord-Plugins/raw/builds/PersistMessageDrafts.zip)|
@@ -134,7 +162,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Compact images|[GroupMedia](https://github.com/yutaplug/yutaplugins/raw/builds/GroupMedia.zip)|
 |Gradient role colors and styled display names|[ProfileEffects](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileEffects.zip)|
 |New icons|[NewIcons](https://github.com/mantikafasi/AliucordPlugins/raw/builds/NewIcons.zip)|
-|Bookmarks/reminders for messages|[MessageBookmarks](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/MessageBookmarks.zip)|
 |Ignoring users|[IgnoreFeature](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/IgnoreFeature.zip)|
 |Message requests|[MessageRequests](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/MessageRequests.zip)|
 |Jump to top in forums|[JumpToTop](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/JumpToTop.zip)|
@@ -142,7 +169,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Managing stickers in server settings|[ManageStickers](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/ManageStickers.zip)|
 |Activities V2|[ActivitiesV2](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/ActivitiesV2.zip)|
 |Keep video playing when scrolling|[KeepVideoPlaying](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/KeepVideoPlaying.zip)|
-|DM pins|[DMPins](https://github.com/bappitybup/aliucord-plugins/raw/builds/DMPins.zip)|
 |Six most recent profile pictures|[RecentProfilePictures](https://github.com/yutaplug/yutaplugins/raw/builds/RecentProfilePictures.zip)|
 |Super reactions|[SuperReactions](https://github.com/yutaplug/yutaplugins/raw/builds/SuperReactions.zip)|
 |Profile effects and frames|[ProfileEffects](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileEffects.zip)|
@@ -155,7 +181,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |DM activities|[DMActivities](https://github.com/yutaplug/yutaplugins/raw/builds/DMActivities.zip)|
 |Square server icons|[SquareServers](https://github.com/yutaplug/yutaplugins/raw/builds/SquareServers.zip)|
 |Custom typing indicators|[CustomTypingIndicator](https://github.com/yutaplug/yutaplugins/raw/builds/CustomTypingIndicator.zip)|
-|Message reminders|[MessageReminders](https://github.com/yutaplug/yutaplugins/raw/builds/MessageReminders.zip)|
 
 ### Built-in to Aliucord
 
@@ -538,7 +563,7 @@ Allow users to upload custom avatar decorations locally and through Decor API. S
 Improved and updated version of HideCallButtons by Wing. Hides them in more places than profile sheet and adds a DM-only /call command.
 
 ### Fixes
-Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports and Other options, and every option can be turned on or off there. Essential and Backports options are on by default, Other options are off until you turn them on. A fourth tab, Logs, lets you share or save the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Many options replace a separate plugin: after installing Fixes and restarting, a popup lists the plugins it will replace and with which option; tap it to uninstall them. Turning on an option in the settings also uninstalls the plugin it replaces.
+Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports and Other options, and every option can be turned on or off there. Essential and Backports options are on by default, Other options are off until you turn them on. A fourth tab, Logs, lets you share or save the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Many options replace a separate plugin: after installing Fixes and restarting, a dialog lists the plugins it can replace, each with a switch (all off) and the option replacing it; switch on the ones to uninstall and tap Uninstall. An option stays off while the plugin it replaces is installed, and plugins you keep aren't asked about again. Turning on an option in the settings also uninstalls the plugin it replaces.
 
 <details markdown="1">
 <summary>Essential</summary>
@@ -575,6 +600,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Copy text:** "Copy Text" copies messages as they were written, with their Markdown, mentions and emojis, instead of the plain text you see. Replaces CopyWithMarkdown.
 - **Emojis with the same name:** fixes typed emojis like :Cat: being sent as text when another emoji has the same name with other capitals (:cat:), or the same name as a built-in emoji. Replaces FixEmotes.
 - **Full bios:** shows the whole About Me in profiles and the profile editor, instead of cutting it off after six lines. Replaces FullBio.
+- **Swiping out of forum posts:** forum posts opened from their forum swipe to the channel list, like posts opened from the channel list.
 
 
 </details>
@@ -583,13 +609,13 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 <summary>Backports</summary>
 
 - **Slash commands:** brings back bot slash commands: type / to see and use the commands of the server's bots, of a bot in its DM, and of apps added to your account or to a group DM, like newer Discord. Aliucord's own commands keep their section. Replaces SlashCommandsFixBeta.
-- **Bot message layouts:** shows the newer layouts bots send messages with (Components v2): text, images, videos and galleries, files, separators, and boxes with a colored bar, with their buttons. Link previews made the same way, like a card with buttons under a link, show too, and so do forwarded bot messages. Replaces ComponentsV2Beta.
+- **Bot message layouts:** shows the newer layouts bots send messages with (Components v2): text, images, videos and galleries, files, separators, and boxes with a colored bar, with their buttons. Link previews made the same way, like a card with buttons under a link, show too, and so do forwarded bot messages. Videos in galleries play right in the chat: tap the play button, or anywhere else to open them fullscreen. Replaces ComponentsV2Beta.
 - **Forms:** shows the forms bots open in the current format: fields with labels and descriptions, choices, radio buttons, checkboxes and text.
 - **Markdown:** newer Discord markdown: #, ##, ### headers, -# subtext, hyperlinks, bulleted, numbered and nested lists, ```ansi and ```diff code blocks with their colors, hex colors, command mentions, and game mentions that open the game's profile. Also fixes code blocks and broken posts in forums, lets each heading have its own color (from Discord's color picker) and size (with a slider), and adds a copy button to code blocks: tap one to copy its code. Replaces MarkdownFix and CopyCodeBlocks.
 - **Discord links:** shows links to Discord channels, messages and files as mentions with their names, like newer Discord. Replaces NewLinks.
 - **@game mentions:** type @game and a game's name in the chat box to mention a game. Replaces GameMentions.
 - **@time timestamps:** type @time (optionally followed by a time, like @time 5pm) to insert a timestamp that shows in everyone's own time zone. Replaces Time.
-- **Image descriptions:** shows image descriptions (alt text) on images and lets you add one to images you send. Replaces ImageDescriptions.
+- **Image descriptions:** shows image descriptions (alt text) on images, and on the images of embeds and link previews, and lets you add one to images you send. Replaces ImageDescriptions.
 - **Forum tags:** lets you pick tags when creating a forum post, and change a post's tags from its long-press menu. Replaces ForumTagFix.
 - **Notification settings:** the Notifications settings page has newer Discord's options: reactions, friends, events, badges and waking the screen. Replaces Notifications.
 - **Report menus:** reports messages with Discord's current report categories and questions instead of the old report form. Replaces ReportForm.
@@ -604,6 +630,13 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Text file previews:** shows the first lines of text files sent in chat (like .txt, .log, code and config files) under their card. Tap the preview to see more, and scroll it. Replaces TextFilePreview.
 - **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Replaces NewEmojis.
 - **Forward messages:** adds Forward to the message menu: send a message on to one or more DMs and channels at once, with an optional message. Star DMs and channels there to keep them at the top. Replaces ForwardMessages.
+- **Message bookmarks:** Bookmark Message in the message long-press menu, and a bookmark button in Recent Mentions' top bar that shows your bookmarks as messages (tap one to jump to it). Bookmarks are saved to your account, like on newer Discord. Replaces MessageBookmarks.
+- **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
+- **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
+- **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one. Pins are saved to your account, like on newer Discord. Replaces DMPins.
+- **Favorite channels:** favorite channels from the sheet that opens when you hold one; they're shown in a Favorites category at the top of the server. Favorites are saved to your account, like on newer Discord. Replaces FavoriteChannels.
+- **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces NativeFriendNicknames.
+- **Account switcher:** switch between your accounts from the button in the settings' top bar. Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Replaces AccountSwitcher.
 - More backports coming soon...
 
 
@@ -715,9 +748,6 @@ Adds several options to copy user info when pressing the three dots inside a pro
 
 ### LargeUploads
 Uploads files to https://pomf.lain.la if it exceeds Discord limit.
-
-### MessageReminders
-Backport of message reminders, synced with official Discord.
 
 ### GroupMedia
 Group media if there's more than one in a message and allows switching between them in fullscreen. Replaces MosaicFork & SwipeMediaViewer.
