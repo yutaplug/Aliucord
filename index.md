@@ -587,7 +587,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **GIF sticker animation:** makes GIF stickers follow the sticker animation setting in Text & Images instead of always animating.
 - **GIF picker animation:** makes the GIF picker follow "Automatically play GIFs" in Accessibility, including the category previews: with it off, GIFs in the picker stay still instead of all playing at once.
 - **Sticker picker animation:** makes the sticker picker follow "Sticker animation" in Text & Images: set it to animate on interaction or never, and stickers in the picker stay still.
-- **Markdown while typing:** shows Markdown in the chat box as you type, like Discord on desktop: bold, italics, underline, strikethrough, code, spoilers and headings, with the formatting characters faded. Escaped characters (like \*this\*) stay plain. Replaces BetterMarkdown.
+- **Markdown while typing:** shows Markdown in the chat box as you type, like Discord on desktop: bold, italics, underline, strikethrough, code, spoilers, headings and links (in the link color, also [text](link)), with the formatting characters faded. Escaped characters (like \*this\*) stay plain. Replaces BetterMarkdown.
 - **Media access:** fixes "Media access denied" when picking a file or picture (like a new profile picture) while the camera permission is off.
 - **Attachment previews:** fixes the preview of a file you add to a message (like a .zip) sometimes showing an image you added before.
 - **Videos loading forever:** fixes some videos (often tall, high-resolution screen recordings) never starting to play, by trying the phone's other video decoders when the first one can't play them, like newer Discord.
