@@ -111,7 +111,7 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Friend nicknames|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Closing DMs from bottomsheet|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |DM pins|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Favorite channels|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
+|Pinned and favorite channels|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Swiping out of forum posts|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Newer emojis (Emoji 13.1 to 17.0)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Text file previews|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
@@ -563,7 +563,7 @@ Allow users to upload custom avatar decorations locally and through Decor API. S
 Improved and updated version of HideCallButtons by Wing. Hides them in more places than profile sheet and adds a DM-only /call command.
 
 ### Fixes
-Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports and Other options, and every option can be turned on or off there. Essential and Backports options are on by default, Other options are off until you turn them on. A fourth tab, Logs, lets you share or save the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Many options replace a separate plugin, and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces.
+Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports, Other and Layout options, with a search box above them to find any option, and every option can be turned on or off there. Essential and Backports options are on by default, Other and Layout options are off until you turn them on. The Logs tab lets you read the app's log or Discord's debug log in the app (with search, a level filter and a copy button on each entry), and share, save or copy the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs. Many options replace a separate plugin, and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces.
 
 <details markdown="1">
 <summary>Essential</summary>
@@ -586,7 +586,6 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **GIF downloads:** fixes downloading GIFs from Tenor, Klipy and Giphy. Replaces GifDownloadFix.
 - **GIF sticker animation:** makes GIF stickers follow the sticker animation setting in Text & Images instead of always animating.
 - **GIF picker animation:** makes the GIF picker follow "Automatically play GIFs" in Accessibility, including the category previews: with it off, GIFs in the picker stay still instead of all playing at once.
-- **GIF and sticker cache:** keeps the GIFs you see in the GIF picker and stickers (in chat and the sticker picker) on your phone, so they show right away next time instead of downloading again. Its options set how much space it uses (100MB to 2GB, or unlimited), how long it keeps what you haven't seen (forever, or a day to 3 months), and have a Clear cache button.
 - **Sticker picker animation:** makes the sticker picker follow "Sticker animation" in Text & Images: set it to animate on interaction or never, and stickers in the picker stay still.
 - **Markdown while typing:** shows Markdown in the chat box as you type, like Discord on desktop: bold, italics, underline, strikethrough, code, spoilers and headings, with the formatting characters faded. Escaped characters (like \*this\*) stay plain. Replaces BetterMarkdown.
 - **Media access:** fixes "Media access denied" when picking a file or picture (like a new profile picture) while the camera permission is off.
@@ -604,6 +603,9 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Archived threads:** fixes archived threads showing as #deleted-channel after restarting the app, and not opening when tapped.
 - **In-app notifications:** tapping a notification at the top of the screen (a message from a server or DM while you use the app) opens it, and they no longer close as soon as they show up with Battery saver or animations turned off.
 - **Plugins page filter:** adds All, Enabled and Disabled tabs under the search bar of Aliucord's Plugins page, to see only the plugins you have on or off.
+- **Debug log:** Aliucord's Open Debug Log opens a debug log you can search, narrow down to warnings or errors, and share, save or copy with private data hidden. Tap an entry to see all of it. Replaces Logcat.
+- **Images stuck loading:** fixes images and videos staying empty until you restart the app: a download that stalls (often on mobile data) now gives up after 20 seconds instead of blocking every image after it.
+- **Tapping emojis and links:** fixes tapping an emoji, link or mention in a message opening the one next to it.
 
 
 </details>
@@ -632,19 +634,18 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Fullscreen videos:** opening a video in fullscreen carries on from where it was playing in the chat, or where you left it the last time you opened it, instead of starting over.
 - **Text file previews:** shows the first lines of text files sent in chat (like .txt, .log, code and config files) under their card. Tap the preview to see more, and scroll it. Replaces TextFilePreview.
 - **Audio player:** play audio files and voice messages sent in chat right in the chat, like newer Discord: a round play button, a seek bar and the time, with the file's name, size and download button under it. One plays at a time, and it keeps playing while you scroll. Its "Old layout" option shows the file card with a player bar instead. Replaces AudioPlayer.
-- **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Replaces NewEmojis.
+- **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Options choose the newer or older look of 🥺 and 🥹. Replaces NewEmojis.
 - **Forward messages:** adds Forward to the message menu: send a message on to one or more DMs and channels at once, with an optional message. Star DMs and channels there to keep them at the top. Replaces ForwardMessages.
 - **Message bookmarks:** Bookmark Message in the message long-press menu, and a bookmark button in Recent Mentions' top bar that shows your bookmarks as messages (tap one to jump to it). Bookmarks are saved to your account, like on newer Discord. Replaces MessageBookmarks.
 - **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
-- **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one. Pins are saved to your account, like on newer Discord. Replaces DMPins.
-- **Favorite channels:** favorite channels from the sheet that opens when you hold one; they're shown in a Favorites category at the top of the server (its X hides it in that server; Show Favorites in the server's sheet brings it back). A Favorites server under the Direct Messages button lists the favorite channels of all your servers; hold it to hide it or reset your favorites. Favorites are saved to your account, like on newer Discord. Replaces FavoriteChannels.
+- **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
+- **Pinned and favorite channels:** kept apart like desktop Discord, from the sheet that opens when you hold a channel. Pinned channels show in a Pinned category at the top of their server (its X hides it in that server; Show Pinned in the server's sheet brings it back). Favorite channels show in a Favorites server under the Direct Messages button, with the favorites of all your servers; hold it to hide it or reset your favorites. An option makes favorites also pinned. Both are saved to your account and sync with desktop. Replaces FavoriteChannels.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces NativeFriendNicknames.
 - **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Replaces AccountSwitcher.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
 - **Devices:** a Devices page in User Settings, like newer Discord: see every device logged in to your account (its system, app or browser, approximate location and when it was last used) and log out of any of them, or of all of them except this one. Asks for your 2FA code (or password) when Discord wants you to confirm. Replaces Devices.
 - **Voice messages:** a microphone button by the chat box opens a sheet to record a voice message, or to turn an audio file into one, sent as a real voice message (with its length and waveform, and as a reply when you're replying). The button can sit inside the chat box instead, or be hidden and replaced by the /voice command. Replaces VoiceMessages.
-- **Media groups:** a message's images and videos are shown together in a grid instead of one under another, like newer Discord. Opening one shows them all as thumbnails along the bottom, and you can swipe between them. Spoilered ones stay covered until you tap them. Replaces GroupMedia.
 - **Emoji skin tones:** pick a skin tone from the hand next to the emoji picker's search bar, like newer Discord. Emojis with skin tones are shown, sent and suggested while typing in it, and it's saved to your account.
 - More backports coming soon...
 
@@ -662,6 +663,18 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **New badges:** shows newer Discord badges on profiles, like Account Age, which Discord doesn't send to Aliucord otherwise. Turned off for now, since it could log you out of Discord.
 - **Open menus fully:** menus that slide up from the bottom, like a message's long-press actions, open all the way instead of half-way, so you don't have to swipe them up. Handy with a mouse or keyboard.
 - **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, and double-tap to zoom in or out.
+- **GIF and sticker cache:** keeps the GIFs you see in the GIF picker and stickers (in chat and the sticker picker) on your phone, so they show right away next time instead of downloading again. Its options set how much space it uses (100MB to 2GB, or unlimited), how long it keeps what you haven't seen (forever, or a day to 3 months), and have a Clear cache button.
+
+</details>
+
+<details markdown="1">
+<summary>Layout (off until you turn them on)</summary>
+
+- **Media groups:** a message's images and videos are shown together in a grid instead of one under another, like newer Discord. Opening one shows them all as thumbnails along the bottom, and you can swipe between them. Spoilered ones stay covered until you tap them. Off for now while a bug where media disappears is looked into; only turn it on to help test it. Replaces GroupMedia.
+- **Hide gift button:** hides the Nitro gift button next to the chat box. Replaces LayoutController.
+- **Hide invite button:** hides the Invite members button at the top of a server's channel list. Replaces LayoutController.
+- **Hide Find your friends:** hides the Find your friends card at the top of the friends list. Replaces LayoutController.
+- **Old audio player layout:** shows audio files as their file card with a player bar under it, instead of the round play button.
 
 </details>
 
