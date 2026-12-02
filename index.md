@@ -76,7 +76,15 @@ If you already have the plugin `.zip`, just follow two last steps.
 # Backports
 
 <div class="doc-card doc-callout fixes-callout" markdown="1">
-**Get [Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip) first.** It brings most of these backports in one plugin, like bot slash commands, bot message layouts and forms, E2EE voice and video calls, the soundboard, new Discord markdown, `@game` and `@time`, image descriptions, message bookmarks and reminders, an audio player, an account switcher, display names and pronouns, friend nicknames, pinned DMs and favorite channels, new notification settings and the new report form, and fixes what is broken in Discord 126.21. Everything in it can be turned on or off in its settings. See [Fixes](#fixes) for the full list.
+### Start with Fixes
+
+**[Download Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)** before anything on this list. It's one plugin that brings Discord 126.21 up to date: it fixes what's broken in this old version or stopped working with Discord's newer servers, and it backports a long list of features from newer Discord, so you don't need a separate plugin for each.
+
+Among them: E2EE voice and video calls with the soundboard and a voice changer, bot slash commands, bot message layouts and forms, new Discord markdown, `@game` and `@time`, image descriptions, voice messages and an audio player, media groups, message bookmarks and reminders, forwarding messages, an account switcher, display names and pronouns, friend nicknames, pinned DMs and favorite channels, newer emojis with skin tones, the Devices page, new notification settings and the new report form, adding friends by username, QR code login and much more.
+
+Every option can be turned on or off in its settings, sorted into Essential, Backports, Other and Layout tabs with a search box. Many options replace a separate plugin, and Fixes offers to disable those for you. The plugins below are for features Fixes doesn't have yet.
+
+**See [Fixes in My plugins](#fixes) for everything it does.**
 </div>
 
 <details class="status-legend">
@@ -94,41 +102,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 
 |Feature|Plugin Name|
 |-|-|
-|E2EE voice and video calls|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Soundboard and voice changer|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Voice channel statuses|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Bot commands|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Bot message layouts, link previews with buttons, and videos playing in chat|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Bot forms|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|New Discord markdown (with copyable code blocks)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|New Discord link style|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|`@game` and `@time`|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Image descriptions (images and embeds)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Message bookmarks|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Message reminders|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Forwarding messages (to several DMs and channels at once)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Account switcher|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Friend nicknames|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Closing DMs from bottomsheet|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|DM pins|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Pinned and favorite channels|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Swiping out of forum posts|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Newer emojis (Emoji 13.1 to 17.0)|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Text file previews|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Full bios and 300 bio character limit|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Connection info|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Adding tags to forums|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|New notification types|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|New report form and Report Raid button|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Adding friends by username|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|QR login|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Opening Discord links in app|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Pasting images|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Copying messages with their markdown|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Videos continuing in fullscreen|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Voice messages|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Playing audio files and voice messages|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
-|Changing display name and pronouns|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Quests|[ViewQuests](https://github.com/nyxiereal/AliucordPlugins/raw/builds/ViewQuests.zip) 🚧|
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
@@ -136,7 +109,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Nick command|[SlashNick](https://github.com/rushiiMachine/aliucord-plugins/raw/builds/SlashNick.zip)|
 |Duplicate channel|[CloneChannels](https://github.com/DiamondMiner88/aliucord-plugins/raw/builds/CloneChannels.zip)|
 |Discovery|[ServerDiscovery](https://github.com/yutaplug/yutaplugins/raw/builds/ServerDiscovery.zip)|
-|Devices page|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Webhooks|[EditWebhooks](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/EditWebhooks.zip)|
 |Sorted searching|[Scout](https://github.com/LavaDesu/Awoocord/raw/builds/Scout.zip)|
 |Copy message link|[MessageLinkContext](https://github.com/wingio/plugins/raw/builds/MessageLinkContext.zip)|
@@ -159,7 +131,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Showing mentions inside muted-hidden channels|[ShowHiddenMutedChannelsWithMentions](https://github.com/Ushie/Aliucord-Plugins/raw/builds/ShowHiddenMutedChannelsWithMentions.zip)|
 |Media channels|[MediaChannelFix](https://github.com/tsyqax/aliucord_plugins_tsq/raw/builds/MediaChannelFix.zip)|
 |Media remix|[PhotoEditor](https://github.com/mantikafasi/AliucordPlugins/raw/builds/PhotoEditor.zip)|
-|Compact images|[Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)|
 |Gradient role colors and styled display names|[ProfileEffects](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileEffects.zip)|
 |New icons|[NewIcons](https://github.com/mantikafasi/AliucordPlugins/raw/builds/NewIcons.zip)|
 |Ignoring users|[IgnoreFeature](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/IgnoreFeature.zip)|
