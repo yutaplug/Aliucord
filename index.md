@@ -80,9 +80,9 @@ If you already have the plugin `.zip`, just follow two last steps.
 
 **[Download Fixes](https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip)** before anything on this list. It's one plugin that brings Discord 126.21 up to date: it fixes what's broken in this old version or stopped working with Discord's newer servers, and it backports a long list of features from newer Discord, so you don't need a separate plugin for each.
 
-Among them: E2EE voice and video calls with the soundboard and a voice changer, bot slash commands, bot message layouts and forms, new Discord markdown, `@game` and `@time`, image descriptions, voice messages and an audio player, media groups, message bookmarks and reminders, forwarding messages, an account switcher, display names and pronouns, friend nicknames, pinned DMs and favorite channels, newer emojis with skin tones, the Devices page, new notification settings and the new report form, adding friends by username, QR code login and much more.
+Among them: E2EE voice and video calls with the soundboard and a voice changer, bot slash commands, bot message layouts and forms, new Discord markdown, `@game` and `@time`, image descriptions, voice messages and an audio player, media groups, message bookmarks and reminders, forwarding messages, an account switcher, display names and pronouns, friend nicknames, pinned DMs and favorite channels, newer emojis with skin tones, the Devices page, call time in voice channels, new notification settings and the new report form, adding friends by username, QR code login, tap tap and swipe to reply, and much more.
 
-Every option can be turned on or off in its settings, sorted into Essential, Backports, Other and Layout tabs with a search box. Many options replace a separate plugin, and Fixes offers to disable those for you. The plugins below are for features Fixes doesn't have yet.
+Every option can be turned on or off in its settings, sorted into Essential, Backports, Other and Layout tabs with a search box. Many options replace a separate plugin, and Fixes offers to disable or uninstall those for you. The plugins below are for features Fixes doesn't have yet.
 
 **See [Fixes in My plugins](#fixes) for everything it does.**
 </div>
@@ -105,7 +105,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Quests|[ViewQuests](https://github.com/nyxiereal/AliucordPlugins/raw/builds/ViewQuests.zip) 🚧|
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
-|Swiping to reply and edit|[SwipeToReplyAndEdit](https://github.com/yutaplug/yutaplugins/raw/builds/SwipeToReplyAndEdit.zip) ([TapTap](https://github.com/Vendicated/AliucordPlugins/raw/builds/TapTap.zip) is recommended instead)|
 |Nick command|[SlashNick](https://github.com/rushiiMachine/aliucord-plugins/raw/builds/SlashNick.zip)|
 |Duplicate channel|[CloneChannels](https://github.com/DiamondMiner88/aliucord-plugins/raw/builds/CloneChannels.zip)|
 |Discovery|[ServerDiscovery](https://github.com/yutaplug/yutaplugins/raw/builds/ServerDiscovery.zip)|
@@ -531,7 +530,7 @@ See edit history by long pressing the message.
 Allow users to upload custom avatar decorations locally and through Decor API. Shares API with Vencord, meaning you can also see Vencord users avatar decorations.
 
 ### Fixes
-Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports, Other and Layout options, with a search box above them to find any option, and every option can be turned on or off there. Essential and Backports options are on by default, Other and Layout options are off until you turn them on (except Fixes in settings). The Logs tab lets you read the app's log or Discord's debug log in the app (with search, a level filter and a copy button on each entry), and share, save or copy the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs. Many options replace a separate plugin (it says "Replaces" and the plugin's name in bold under the option), and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces.
+Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports, Other and Layout options, with a search box above them to find any option, and every option can be turned on or off there. Essential and Backports options are on by default, Other and Layout options are off until you turn them on (except Fixes in settings). The Logs tab lets you read the app's log or Discord's debug log in the app (with search, a level filter and a copy button on each entry), and share, save or copy the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs. Many options replace a separate plugin (it says "Replaces" and the plugin's name in bold under the option), and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces. At the top of the settings, "Uninstall replaced plugins" makes that (and the dialog's first choice) uninstall the plugin instead, and the red "Remove all replaced plugins" button uninstalls every installed plugin Fixes replaces at once, after a warning listing them.
 
 <details markdown="1">
 <summary>Essential</summary>
@@ -609,12 +608,13 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
 - **Favorite channels:** favorite a channel from the sheet that opens when you hold it, like desktop Discord. It moves to a Favorites category at the top of its server (its X hides it in that server; Show Favorites in the server's sheet brings it back) and shows in a Favorites server under the Direct Messages button, with the favorites of all your servers; hold it to hide it or reset your favorites. The "Pinned channels" option also lets you pin channels: pins show in a Pinned category under Favorites, only in their own server. Both are saved to your account and sync with desktop. Replaces FavoriteChannels.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces FriendNicknames and NativeFriendNicknames.
-- **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Replaces AccountSwitcher.
+- **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Its options can export your accounts to a file (with a warning, since it holds their login tokens) and import them on another device. Replaces AccountSwitcher.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
 - **Devices:** a Devices page in User Settings, like newer Discord: see every device logged in to your account (its system, app or browser, approximate location and when it was last used) and log out of any of them, or of all of them except this one. Asks for your 2FA code (or password) when Discord wants you to confirm. Replaces Devices.
 - **Voice messages:** a microphone button by the chat box opens a sheet to record a voice message, or to turn an audio file into one, sent as a real voice message (with its length and waveform, and as a reply when you're replying). The button can sit inside the chat box instead, or be hidden and replaced by the /voice command. Replaces VoiceMessages.
 - **Emoji skin tones:** pick a skin tone from the hand next to the emoji picker's search bar, like newer Discord. Emojis with skin tones are shown, sent and suggested while typing in it, recently used emojis included, and it's saved to your account.
 - **Media groups:** a message's images and videos are shown together in a grid instead of one under another, like newer Discord, and GIFs play in it. Opening one shows them all as thumbnails along the bottom, and you can swipe between them. Spoilered ones stay covered until you tap them. Replaces GroupMedia.
+- **Call time:** shows how long the call in a server voice channel has been going, under its name in the channel list, counting up every second. Replaces TotalCallTime.
 - More backports coming soon...
 
 
@@ -638,6 +638,11 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Hide blocked messages:** messages from people you blocked are hidden completely, instead of showing as "blocked messages" you can tap to see. Replaces HideBlockedMessages.
 - **No number highlighting:** numbers in messages aren't turned into blue phone number links. Links and emails still work. Replaces NoLinkify.
 - **No embed copying:** holding the text of an embed, like a link preview, no longer copies it. Replaces NoCopyEmbeds.
+- **Tap tap:** double-tap a message to reply to it, or to edit it when it's yours. Options: "Edit your own messages" (on; off replies instead) and "Open the keyboard" after the double tap. Replaces TapTap.
+- **Swipe to reply and edit:** swipe a message from right to left to reply to it, or to edit it when it's yours. Replaces SwipeToReplyAndEdit.
+- **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
+- **Hide incoming calls:** incoming calls don't ring: no ringing screen, sound or notification. You can still join a call from its DM. Replaces BlockCalls.
+- **Copy user info:** adds Copy User Info to the ⋮ menu of profiles, opening a menu to copy their username, display name, bio, or profile picture or banner link, or download those pictures. In a server, their server nickname, bio, profile picture and banner too, when they have them. Replaces CopyUserInfo.
 
 </details>
 
@@ -649,7 +654,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Hide Find your friends:** hides the Find your friends card at the top of the friends list.
 - **Hide DM search bar:** hides the search bar at the top of the DM list. Replaces LayoutController.
 - **Hide call buttons:** hides the voice and video call buttons, with a switch for each place: the DM top bar, the DM member list, profiles and the friends list. Replaces HideCallButtons and LayoutController.
-- **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
+- **Hide moderation buttons:** hides Manage User, Timeout, Kick and Ban from profiles, and Remove From Group in group DMs, each with its own switch (all on). When nothing is left, the empty card goes too. Replaces HideModActions.
+- **Bigger media picker:** makes the media picker (the + button by the chat box) cover half, two thirds or almost all of the screen, so you see more photos and files at once.
 - **Old audio player layout:** shows audio files as their file card with a player bar under it, instead of the round play button.
 - **Fixes in settings:** adds Fixes to the Aliucord section of User Settings, under Plugins, to open its settings in one tap. On by default.
 
@@ -660,9 +666,6 @@ Read all notifications.
 
 ### RecentProfilePictures
 Backports viewing your six most recent uploaded profile pictures and being able to apply them.
-
-### HideModActions
-Hides "Kick/Ban/Timeout" actions on user profile sheet.
 
 ### SuperReactions
 Backports sending (nitro only) and viewing super reactions.
@@ -734,12 +737,6 @@ Adds a button in media previews (images/videos) and gifs to easily download with
 
 ### CustomTypingIndicator
 Allows seeing and setting a custom typing indicator. This feature is beta and nitro-only.
-
-### SwipeToReplyAndEdit
-Replaces SwipeToReply/SwipeActions. Hold your swipe in your own message to edit it like in React Native. Toggle option to instantly edit in plugin settings.
-
-### CopyUserInfo
-Adds several options to copy user info when pressing the three dots inside a profile. Replaces CopyPlease.
 
 ### LargeUploads
 Uploads files to https://pomf.lain.la if it exceeds Discord limit.
