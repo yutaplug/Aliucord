@@ -107,7 +107,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
 |Nick command|[SlashNick](https://github.com/rushiiMachine/aliucord-plugins/raw/builds/SlashNick.zip)|
 |Duplicate channel|[CloneChannels](https://github.com/DiamondMiner88/aliucord-plugins/raw/builds/CloneChannels.zip)|
-|Discovery|[ServerDiscovery](https://github.com/yutaplug/yutaplugins/raw/builds/ServerDiscovery.zip)|
 |Webhooks|[EditWebhooks](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/EditWebhooks.zip)|
 |Sorted searching|[Scout](https://github.com/LavaDesu/Awoocord/raw/builds/Scout.zip)|
 |Copy message link|[MessageLinkContext](https://github.com/wingio/plugins/raw/builds/MessageLinkContext.zip)|
@@ -140,13 +139,11 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Activities V2|[ActivitiesV2](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/ActivitiesV2.zip)|
 |Keep video playing when scrolling|[KeepVideoPlaying](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/KeepVideoPlaying.zip)|
 |Six most recent profile pictures|[RecentProfilePictures](https://github.com/yutaplug/yutaplugins/raw/builds/RecentProfilePictures.zip)|
-|Super reactions|[SuperReactions](https://github.com/yutaplug/yutaplugins/raw/builds/SuperReactions.zip)|
 |Profile effects and frames|[ProfileEffects](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileEffects.zip)|
 |Onboarding|[Onboarding](https://github.com/yutaplug/yutaplugins/raw/builds/Onboarding.zip)|
 |Profile board and wishlist|[ProfileBoard](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileBoard.zip)|
 |Friend request codes|[FriendCodes](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/FriendCodes.zip)|
 |Dark and onyx themes|[NewThemes](https://github.com/yutaplug/yutaplugins/raw/builds/NewThemes.zip)|
-|Apps button|[MessageApps](https://github.com/yutaplug/yutaplugins/raw/builds/MessageApps.zip)|
 |Shop|[Shop](https://github.com/yutaplug/yutaplugins/raw/builds/Shop.zip)|
 |DM activities|[DMActivities](https://github.com/yutaplug/yutaplugins/raw/builds/DMActivities.zip)|
 |Square server icons|[SquareServers](https://github.com/yutaplug/yutaplugins/raw/builds/SquareServers.zip)|
@@ -530,7 +527,7 @@ See edit history by long pressing the message.
 Allow users to upload custom avatar decorations locally and through Decor API. Shares API with Vencord, meaning you can also see Vencord users avatar decorations.
 
 ### Fixes
-Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports, Other and Layout options, with a search box above them to find any option, and every option can be turned on or off there. Essential and Backports options are on by default, Other and Layout options are off until you turn them on (except Fixes in settings). The Logs tab lets you read the app's log or Discord's debug log in the app (with search, a level filter and a copy button on each entry), and share, save or copy the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs. Many options replace a separate plugin (it says "Replaces" and the plugin's name in bold under the option), and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces. At the top of the settings, "Uninstall replaced plugins" makes that (and the dialog's first choice) uninstall the plugin instead, and the red "Remove all replaced plugins" button uninstalls every installed plugin Fixes replaces at once, after a warning listing them.
+Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports, Other and Layout options, with a search box above them to find any option, and every option can be turned on or off there. Essential and Backports options are on by default, Other and Layout options are off until you turn them on (except Fixes in settings and Reactions sheet). The Logs tab lets you read the app's log or Discord's debug log in the app (with search, a level filter and a copy button on each entry), and share, save or copy the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs. Many options replace a separate plugin (it says "Replaces" and the plugin's name in bold under the option), and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces. At the top of the settings, "Uninstall replaced plugins" makes that (and the dialog's first choice) uninstall the plugin instead, and the red "Remove all replaced plugins" button uninstalls every installed plugin Fixes replaces at once, after a warning listing them.
 
 <details markdown="1">
 <summary>Essential</summary>
@@ -611,10 +608,13 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Its options can export your accounts to a file (with a warning, since it holds their login tokens) and import them on another device. Replaces AccountSwitcher.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
 - **Devices:** a Devices page in User Settings, like newer Discord: see every device logged in to your account (its system, app or browser, approximate location and when it was last used) and log out of any of them, or of all of them except this one. Asks for your 2FA code (or password) when Discord wants you to confirm. Replaces Devices.
-- **Voice messages:** a microphone button by the chat box opens a sheet to record a voice message, or to turn an audio file into one, sent as a real voice message (with its length and waveform, and as a reply when you're replying). The button can sit inside the chat box instead, or be hidden and replaced by the /voice command. Replaces VoiceMessages.
+- **Voice messages:** a microphone button by the chat box opens a sheet to record a voice message, or to turn an audio file into one, sent as a real voice message (with its length and waveform, and as a reply when you're replying). The button can sit inside the chat box instead, or be hidden and replaced by the /voice command. A Quality option picks 32, 64 (default) or 96 kbps. Replaces VoiceMessages.
 - **Emoji skin tones:** pick a skin tone from the hand next to the emoji picker's search bar, like newer Discord. Emojis with skin tones are shown, sent and suggested while typing in it, recently used emojis included, and it's saved to your account.
 - **Media groups:** a message's images and videos are shown together in a grid instead of one under another, like newer Discord, and GIFs play in it. Opening one shows them all as thumbnails along the bottom, and you can swipe between them. Spoilered ones stay covered until you tap them. Replaces GroupMedia.
 - **Call time:** shows how long the call in a server voice channel has been going, under its name in the channel list, counting up every second. Replaces TotalCallTime.
+- **Message apps:** Apps in a message's menu and in the ⋮ menu of profiles lists the apps' message and user commands you can use there (in servers, DMs and group DMs, also apps added to your account), in a sheet. Apps with two or more actions are one row that opens to list them (an option), and a search bar at the bottom finds apps and actions. Replaces MessageApps.
+- **Server discovery:** a Discover button (a compass) under Add a Server in the server list: browse featured servers and categories, search for public servers, preview them and join them. Replaces ServerDiscovery.
+- **Super reactions:** super reactions show as their own chips, before the normal ones, in their colors (outlined when one is yours), and tapping one adds or removes your super reaction. When reacting, a button next to the emoji picker's search bar sends the emoji you pick as a super reaction. Sending needs Nitro. Replaces SuperReactions.
 - More backports coming soon...
 
 
@@ -647,7 +647,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 </details>
 
 <details markdown="1">
-<summary>Layout (off until you turn them on, except Fixes in settings)</summary>
+<summary>Layout (off until you turn them on, except Fixes in settings and Reactions sheet)</summary>
 
 - **Hide gift button:** hides the Nitro gift button next to the chat box. Replaces LayoutController.
 - **Hide invite button:** hides the Invite members button at the top of a server's channel list. Replaces LayoutController.
@@ -658,6 +658,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Bigger media picker:** makes the media picker (the + button by the chat box) cover half, two thirds or almost all of the screen, so you see more photos and files at once.
 - **Old audio player layout:** shows audio files as their file card with a player bar under it, instead of the round play button.
 - **Fixes in settings:** adds Fixes to the Aliucord section of User Settings, under Plugins, to open its settings in one tap. On by default.
+- **Hide invite in member list:** hides the Invite members button at the top of a server's member list.
+- **Reactions sheet:** shows who reacted to a message (hold a reaction, or Reactions in the message menu) in a sheet instead of a full screen, with tabs for each reaction and its super reactions. Tap someone to open their profile. On by default. Replaces OpenProfileInReactions.
 
 </details>
 
@@ -666,9 +668,6 @@ Read all notifications.
 
 ### RecentProfilePictures
 Backports viewing your six most recent uploaded profile pictures and being able to apply them.
-
-### SuperReactions
-Backports sending (nitro only) and viewing super reactions.
 
 ### ProfileEffects
 Backports viewing Discord Nitro profile effects, profile frames, profile theme colors, gradient role colors and display name styles (fonts, colors and effects). Each one can be turned off in the plugin settings. Replaces ModernProfiles and ModernUserStyles.
@@ -686,9 +685,6 @@ IRC Layout.
 Plays video and audio embeds from anywhere (youtube, soundcloud, spotify, fxtwitter, etc.)
 Replaces PlayableEmbeds/Fluff.
 
-### ServerDiscovery
-Replaces old Discovery plugin.
-
 ### Onboarding
 Backports Onboarding & "Channels & Roles" button.
 
@@ -697,9 +693,6 @@ Backports "Board" and "Wishlist" sections in profiles.
 
 ### NewThemes
 Backports themes from new Discord with sync support.
-
-### MessageApps
-Backports "Apps" button in message context menu.
 
 ### Shop
 Backports browsing Discord Shop collections and collectibles from User Settings.
