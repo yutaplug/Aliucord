@@ -649,7 +649,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Hide incoming calls:** incoming calls don't ring: no ringing screen, sound or notification. You can still join a call from its DM. Replaces BlockCalls.
 - **Copy user info:** adds Copy User Info to the ⋮ menu of profiles, opening a menu to copy their username, display name, bio, custom status, or profile picture or banner link, or download those pictures. In a server, their server nickname, bio, profile picture and banner too, when they have them. Replaces CopyUserInfo.
 - **Reverse image search:** hold a picture in the fullscreen viewer, or pick Search Image in a message's menu, to find where it comes from with TinEye, in a sheet in the app. Tap a result to open its page, or hold it to copy the link. Replaces ReverseImageSearch.
-- **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers, as read. Replaces ReadAll and ReadAllButton.
+- **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers (with their threads and forum posts), as read. Replaces ReadAll and ReadAllButton.
 
 </details>
 
