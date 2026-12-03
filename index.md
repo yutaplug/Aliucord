@@ -572,6 +572,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Role names in the member list:** fixes a renamed role keeping its old name in the member list until the app is restarted.
 - **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare.
 - **Plugin browser:** adds Browse Plugins to the Aliucord section of User Settings: every plugin in Aliucord's plugin repository, on the same cards as the Plugins page. Search them, filter by status (installed, not installed, updates available) or developer (tap a developer's name on a card to see only their plugins), sort them by name, developer or repository, and install, update or uninstall them in one tap, without restarting. Plugins whose feature a Fixes option that's on already has are hidden (a switch shows them). Replaces PluginRepo and PluginWeb.
+- **Scroll position when loading older messages:** scrolling up in a long chat no longer jumps you down to messages you've already read when older messages load.
 
 
 </details>
@@ -618,7 +619,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Message apps:** Apps in a message's menu and in the ⋮ menu of profiles lists the apps' message and user commands you can use there (in servers, DMs and group DMs, also apps added to your account), in a sheet. Apps with two or more actions are one row that opens to list them (an option), and a search bar at the bottom finds apps and actions. Replaces MessageApps.
 - **Server discovery:** a Discover button (a compass) under Add a Server in the server list: browse featured servers and categories, search for public servers, preview them and join them. Replaces ServerDiscovery.
 - **Super reactions:** super reactions show as their own chips, before the normal ones, in their colors (outlined when one is yours), and tapping one adds or removes your super reaction. When reacting, a button next to the emoji picker's search bar sends the emoji you pick as a super reaction. Sending needs Nitro. Replaces SuperReactions.
-- **Activities:** play activities like Wordle with others. Tap the controller in the chat box, in a call or in a voice channel's sheet to start one or join one that's running, and minimize it to keep using the app while it runs in a small window you can move around. Hold any of the controller buttons to hide the chat box or call buttons (with the chat box one hidden, the /activities command opens them). Replaces ActivitiesV2.
+- **Activities:** play activities like Wordle with others. Start one or join one that's running from the controller in the chat box, the Activities tab in the chat box's + menu, Activities in a call's controls (after Invite) or the controller in a voice channel's sheet, or from the app itself in a chat (its Play button or its command, like /wordle). Minimize it to keep using the app while it runs in a small window you can move around. The activities sheet has a Grid / List switch and Favorites (hold an activity to add it). Hold any of the Activities buttons to hide the chat box button, the call row or the + menu tab (with the chat box button hidden, the /activities command opens them). Replaces ActivitiesV2.
 - More backports coming soon...
 
 
@@ -640,9 +641,9 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Silent typing:** others don't see "is typing..." while you type. Replaces BetterSilentTyping and BestSilentTyping.
 - **No delete confirmation:** Delete Message in a message's menu deletes it right away, without asking if you're sure. Replaces 1ClickDelete.
 - **Hide blocked messages:** messages from people you blocked are hidden completely, instead of showing as "blocked messages" you can tap to see. Replaces HideBlockedMessages.
-- **No number highlighting:** numbers in messages aren't turned into blue phone number links. Links and emails still work. Replaces NoLinkify.
+- **No number highlighting:** numbers in messages and channel topics aren't turned into blue phone number links. Links and emails still work. Replaces NoLinkify.
 - **No embed copying:** holding the text of an embed, like a link preview, no longer copies it. Replaces NoCopyEmbeds.
-- **Tap tap:** double-tap a message to reply to it, or to edit it when it's yours. Options: "Edit your own messages" (on; off replies instead) and "Open the keyboard" after the double tap. Replaces TapTap.
+- **Tap tap:** double-tap a message to reply to it, or to edit it when it's yours. Options: "Edit your own messages" (on; off replies instead), "Open the keyboard" after the double tap, and "Delete messages" (off), which makes a double tap on a message you can delete ask to delete it instead. Replaces TapTap.
 - **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead, and "Only my own messages" leaves other people's alone). Replaces SwipeToReplyAndEdit.
 - **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
 - **Hide incoming calls:** incoming calls don't ring: no ringing screen, sound or notification. You can still join a call from its DM. Replaces BlockCalls.
