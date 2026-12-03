@@ -138,7 +138,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Managing stickers in server settings|[ManageStickers](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/ManageStickers.zip)|
 |Activities V2|[ActivitiesV2](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/ActivitiesV2.zip)|
 |Keep video playing when scrolling|[KeepVideoPlaying](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/KeepVideoPlaying.zip)|
-|Six most recent profile pictures|[RecentProfilePictures](https://github.com/yutaplug/yutaplugins/raw/builds/RecentProfilePictures.zip)|
 |Profile effects and frames|[ProfileEffects](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileEffects.zip)|
 |Onboarding|[Onboarding](https://github.com/yutaplug/yutaplugins/raw/builds/Onboarding.zip)|
 |Profile board and wishlist|[ProfileBoard](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileBoard.zip)|
@@ -533,7 +532,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 <summary>Essential</summary>
 
 - **GitHub updater:** replaces Aliucord's updater, for both plugins and Aliucord itself. Updates come straight from GitHub instead of jsDelivr, so new versions show up right away, and each download is checked before it replaces the old version, which fixes plugins asking to restart over and over. When updates are found, a popup at the top of the app lists them: tap it to update, or swipe it away. It asks to restart after updating, and says what was updated after the restart, with its changelog. You can also get a phone notification, or turn the popups off. Updates and changelogs show when each version was released, tapping an up-to-date plugin shows its changelog, and plugins you don't want updates for can be ignored. Replaces RawGitHubUpdater.
-- **Voice and video calls:** makes voice calls, server voice channels, camera video and screen sharing work again, with the end-to-end encryption (DAVE) Discord now requires. Also adds the soundboard: you hear sounds others play, and the soundboard button in the call controls opens a picker with search and previews (Discord's default sounds, the server's own, and other servers' sounds, which need Nitro). Voice channel statuses show in the channel list and in calls, and you can set one by tapping the channel name at the top of the call screen. The soundboard panel also has Mute Soundboard, Soundboard Volume and a Voice Changer, with pitch, robot, radio and echo effects, sliders to tune each one, effect strength, mic volume and a Hear yourself switch to try it. Type /davevoice in a call to see its status and the privacy code. Replaces DaveVoice. Don't use it together with Awoocord's VoiceE2EE.
+- **Voice and video calls:** makes voice calls, server voice channels, camera video and screen sharing work again, with the end-to-end encryption (DAVE) Discord now requires. Also adds the soundboard: you hear sounds others play, and the soundboard button in the call controls opens a picker with search and previews (Discord's default sounds, the server's own, and other servers' sounds, which need Nitro). Voice channel statuses show in the channel list and in calls, and you can set one by tapping the channel name at the top of the call screen. Mute Soundboard and Soundboard Volume are in Voice settings, and you can mute one person's sounds from their profile in a call. The call controls have a Voice Changer, with pitch, robot, radio and echo effects, sliders to tune each one, effect strength, mic volume and a Hear yourself switch to try it. Type /davevoice in a call to see its status and the privacy code. Replaces DaveVoice. Don't use it together with Awoocord's VoiceE2EE.
 - **Font scaling:** fixes the font scaling option in Appearance not changing the size of text. Replaces FontScaleFix.
 - **Friend requests:** fixes sending friend requests by username and accepting friend requests. Replaces FriendFix and FriendRequestFix.
 - **Settings:** fixes who can send you friend requests (Privacy & Safety) and the options in Text & Images and Accessibility, like playing GIFs and animated emojis, not saving or going back after a restart. Replaces SettingsFix.
@@ -573,6 +572,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare.
 - **Plugin browser:** adds Browse Plugins to the Aliucord section of User Settings: every plugin in Aliucord's plugin repository, on the same cards as the Plugins page. Search them, filter by status (installed, not installed, updates available) or developer (tap a developer's name on a card to see only their plugins), sort them by name, developer or repository, and install, update or uninstall them in one tap, without restarting. Plugins whose feature a Fixes option that's on already has are hidden (a switch shows them). Replaces PluginRepo and PluginWeb.
 - **Scroll position when loading older messages:** scrolling up in a long chat no longer jumps you down to messages you've already read when older messages load.
+- **Creating threads:** create threads whenever you have the permission, also in read-only channels, where the Create button was missing. Messages in threads follow the Send Messages in Threads permission, like Discord today.
 
 
 </details>
@@ -619,7 +619,9 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Message apps:** Apps in a message's menu and in the ⋮ menu of profiles lists the apps' message and user commands you can use there (in servers, DMs and group DMs, also apps added to your account), in a sheet. Apps with two or more actions are one row that opens to list them (an option), and a search bar at the bottom finds apps and actions. Replaces MessageApps.
 - **Server discovery:** a Discover button (a compass) under Add a Server in the server list: browse featured servers and categories, search for public servers, preview them and join them. Replaces ServerDiscovery.
 - **Super reactions:** super reactions show as their own chips, before the normal ones, in their colors (outlined when one is yours), and tapping one adds or removes your super reaction. When reacting, a button next to the emoji picker's search bar sends the emoji you pick as a super reaction. Sending needs Nitro. Replaces SuperReactions.
-- **Activities:** play activities like Wordle with others. Start one or join one that's running from the controller in the chat box, the Activities tab in the chat box's + menu, Activities in a call's controls (after Invite) or the controller in a voice channel's sheet, or from the app itself in a chat (its Play button or its command, like /wordle). Minimize it to keep using the app while it runs in a small window you can move around. The activities sheet has a Grid / List switch and Favorites (hold an activity to add it). Hold any of the Activities buttons to hide the chat box button, the call row or the + menu tab (with the chat box button hidden, the /activities command opens them). Replaces ActivitiesV2.
+- **Activities:** play activities like Wordle with others. Start one or join one that's running from the controller in the chat box, the Activities tab in the chat box's + menu, Activities in a call's controls (after Invite) or the controller in a voice channel's sheet, or from the app itself in a chat (its Play button or its command, like /wordle). Its bar shows who's playing, as small avatars next to the leave button. Minimize it to keep using the app while it runs in a small window you can move around. The activities sheet has a Grid / List switch and Favorites (hold an activity to add it). Hold any of the Activities buttons to hide the chat box button, the call row or the + menu tab (with the chat box button hidden, the /activities command opens them). Replaces ActivitiesV2.
+- **Recent avatars:** changing your avatar in User Profile shows your six most recent profile pictures, synced with Discord. Tap one to use it again (saved with Save, like a picked picture), or hold it to remove it from the list. Replaces RecentProfilePictures.
+- **Delete app replies:** delete an app's reply to a command or app you used, in servers and DMs, like in newer Discord.
 - More backports coming soon...
 
 
@@ -635,7 +637,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Keep channel list scroll:** remembers how far each server's channel list was scrolled, even after restarting, and opens it there again. Replaces KeepChannelScroll.
 - **New badges:** shows newer Discord badges on profiles, like Account Age, which Discord doesn't send to Aliucord otherwise. Turned off for now, since it could log you out of Discord.
 - **Open menus fully:** menus that slide up from the bottom, like a message's long-press actions, open all the way instead of half-way, so you don't have to swipe them up. Handy with a mouse or keyboard.
-- **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, and double-tap to zoom in or out.
+- **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, double-tap to zoom in or out, or use the zoom buttons in the video's controls.
 - **GIF and sticker cache:** keeps the GIFs you see in the GIF picker and stickers (in chat and the sticker picker) on your phone, so they show right away next time instead of downloading again. Its options set how much space it uses (100MB to 2GB, or unlimited), how long it keeps what you haven't seen (forever, or a day to 3 months), and have a Clear cache button.
 - **Paste GIFs into the chat box:** picking a GIF puts its link in the chat box instead of sending it right away, so you can add a message, and the GIF picker stays open. Replaces AppendGifAsUrl.
 - **Silent typing:** others don't see "is typing..." while you type. Replaces BetterSilentTyping and BestSilentTyping.
@@ -647,7 +649,9 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead, and "Only my own messages" leaves other people's alone). Replaces SwipeToReplyAndEdit.
 - **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
 - **Hide incoming calls:** incoming calls don't ring: no ringing screen, sound or notification. You can still join a call from its DM. Replaces BlockCalls.
-- **Copy user info:** adds Copy User Info to the ⋮ menu of profiles, opening a menu to copy their username, display name, bio, or profile picture or banner link, or download those pictures. In a server, their server nickname, bio, profile picture and banner too, when they have them. Replaces CopyUserInfo.
+- **Copy user info:** adds Copy User Info to the ⋮ menu of profiles, opening a menu to copy their username, display name, bio, custom status, or profile picture or banner link, or download those pictures. In a server, their server nickname, bio, profile picture and banner too, when they have them. Replaces CopyUserInfo.
+- **Reverse image search:** hold a picture in the fullscreen viewer, or pick Search Image in a message's menu, to find where it comes from with TinEye, in a sheet in the app. Tap a result to open its page, or hold it to copy the link. Replaces ReverseImageSearch.
+- **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers, as read. Replaces ReadAll and ReadAllButton.
 
 </details>
 
@@ -665,14 +669,10 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Fixes in settings:** adds Fixes to the Aliucord section of User Settings, under Plugins, to open its settings in one tap. On by default.
 - **Hide invite in member list:** hides the Invite members button at the top of a server's member list.
 - **Reactions sheet:** shows who reacted to a message (hold a reaction, or Reactions in the message menu) in a sheet instead of a full screen, with tabs for each reaction and its super reactions. Tap someone to open their profile, or tap the open reaction's emoji (or hold any) to see the emoji's details. On by default. Replaces OpenProfileInReactions.
+- **Channel list spacing:** less space between categories and between channels in the channel list, each set on its own.
+- **Fully collapse categories:** collapsed categories also hide their voice channels with people in them (the one you're in stays), with an optional small voice icon on the category while someone's there.
 
 </details>
-
-### ReadAll
-Read all notifications.
-
-### RecentProfilePictures
-Backports viewing your six most recent uploaded profile pictures and being able to apply them.
 
 ### ProfileEffects
 Backports viewing Discord Nitro profile effects, profile frames, profile theme colors, gradient role colors and display name styles (fonts, colors and effects). Each one can be turned off in the plugin settings. Replaces ModernProfiles and ModernUserStyles.
