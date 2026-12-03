@@ -569,6 +569,9 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Plugins page filter:** adds All, Enabled and Disabled tabs under the search bar of Aliucord's Plugins page, to see only the plugins you have on or off.
 - **Debug log:** Aliucord's Open Debug Log opens a debug log you can search, narrow down to warnings or errors, and share, save or copy with private data hidden. Tap an entry to see all of it. Replaces Logcat.
 - **Tapping emojis and links:** fixes tapping an emoji, link or mention in a message opening the one next to it.
+- **Role names in the member list:** fixes a renamed role keeping its old name in the member list until the app is restarted.
+- **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare.
+- **Plugin browser:** adds Browse Plugins to the Aliucord section of User Settings: every plugin in Aliucord's plugin repository, on the same cards as the Plugins page. Search them, filter by status (installed, not installed, updates available) or developer (tap a developer's name on a card to see only their plugins), sort them by name, developer or repository, and install, update or uninstall them in one tap, without restarting. Plugins whose feature a Fixes option that's on already has are hidden (a switch shows them). Replaces PluginRepo and PluginWeb.
 
 
 </details>
@@ -598,7 +601,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Text file previews:** shows the first lines of text files sent in chat (like .txt, .log, code and config files) under their card. Tap the preview to see more, and scroll it. Replaces TextFilePreviews.
 - **Audio player:** play audio files and voice messages sent in chat right in the chat, like newer Discord: a round play button, a seek bar and the time, with the file's name, size and download button under it. One plays at a time, and it keeps playing while you scroll. Its "Old layout" option shows the file card with a player bar instead. Replaces AudioPlayer.
 - **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Options choose the newer or older look of 🥺 and 🥹. Replaces NewEmojis.
-- **Forward messages:** adds Forward to the message menu: send a message on to one or more DMs and channels at once, with an optional message. Star DMs and channels there to keep them at the top. Replaces ForwardMessages.
+- **Forward messages:** adds Forward to the message menu: send a message on to one or more DMs and channels at once, with an optional message. Star DMs and channels there to keep them at the top; after them come the ones you opened most recently. Replaces ForwardMessages.
 - **Message bookmarks:** Bookmark Message in the message long-press menu, and a bookmark button in Recent Mentions' top bar that shows your bookmarks as messages (tap one to jump to it). Bookmarks are saved to your account, like on newer Discord. Replaces MessageBookmarks.
 - **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
@@ -610,11 +613,12 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Devices:** a Devices page in User Settings, like newer Discord: see every device logged in to your account (its system, app or browser, approximate location and when it was last used) and log out of any of them, or of all of them except this one. Asks for your 2FA code (or password) when Discord wants you to confirm. Replaces Devices.
 - **Voice messages:** a microphone button by the chat box opens a sheet to record a voice message, or to turn an audio file into one, sent as a real voice message (with its length and waveform, and as a reply when you're replying). The button can sit inside the chat box instead, or be hidden and replaced by the /voice command. A Quality option picks 32, 64 (default) or 96 kbps. Replaces VoiceMessages.
 - **Emoji skin tones:** pick a skin tone from the hand next to the emoji picker's search bar, like newer Discord. Emojis with skin tones are shown, sent and suggested while typing in it, recently used emojis included, and it's saved to your account.
-- **Media groups:** a message's images and videos are shown together in a grid instead of one under another, like newer Discord, and GIFs play in it. Opening one shows them all as thumbnails along the bottom, and you can swipe between them. Spoilered ones stay covered until you tap them. Replaces GroupMedia.
+- **Media groups:** a message's images and videos are shown together in a grid instead of one under another, like newer Discord, and GIFs play in it. Opening one shows them all as thumbnails along the bottom (they hide with the top bar when you tap the picture), and you can swipe between them. Spoilered ones stay covered until you tap them. Replaces GroupMedia.
 - **Call time:** shows how long the call in a server voice channel has been going, under its name in the channel list, counting up every second. Replaces TotalCallTime.
 - **Message apps:** Apps in a message's menu and in the ⋮ menu of profiles lists the apps' message and user commands you can use there (in servers, DMs and group DMs, also apps added to your account), in a sheet. Apps with two or more actions are one row that opens to list them (an option), and a search bar at the bottom finds apps and actions. Replaces MessageApps.
 - **Server discovery:** a Discover button (a compass) under Add a Server in the server list: browse featured servers and categories, search for public servers, preview them and join them. Replaces ServerDiscovery.
 - **Super reactions:** super reactions show as their own chips, before the normal ones, in their colors (outlined when one is yours), and tapping one adds or removes your super reaction. When reacting, a button next to the emoji picker's search bar sends the emoji you pick as a super reaction. Sending needs Nitro. Replaces SuperReactions.
+- **Activities:** play activities like Wordle with others. Tap the controller in the chat box, in a call or in a voice channel's sheet to start one or join one that's running, and minimize it to keep using the app while it runs in a small window you can move around. Hold any of the controller buttons to hide the chat box or call buttons (with the chat box one hidden, the /activities command opens them). Replaces ActivitiesV2.
 - More backports coming soon...
 
 
@@ -639,7 +643,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **No number highlighting:** numbers in messages aren't turned into blue phone number links. Links and emails still work. Replaces NoLinkify.
 - **No embed copying:** holding the text of an embed, like a link preview, no longer copies it. Replaces NoCopyEmbeds.
 - **Tap tap:** double-tap a message to reply to it, or to edit it when it's yours. Options: "Edit your own messages" (on; off replies instead) and "Open the keyboard" after the double tap. Replaces TapTap.
-- **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead). Replaces SwipeToReplyAndEdit.
+- **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead, and "Only my own messages" leaves other people's alone). Replaces SwipeToReplyAndEdit.
 - **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
 - **Hide incoming calls:** incoming calls don't ring: no ringing screen, sound or notification. You can still join a call from its DM. Replaces BlockCalls.
 - **Copy user info:** adds Copy User Info to the ⋮ menu of profiles, opening a menu to copy their username, display name, bio, or profile picture or banner link, or download those pictures. In a server, their server nickname, bio, profile picture and banner too, when they have them. Replaces CopyUserInfo.
@@ -659,7 +663,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Old audio player layout:** shows audio files as their file card with a player bar under it, instead of the round play button.
 - **Fixes in settings:** adds Fixes to the Aliucord section of User Settings, under Plugins, to open its settings in one tap. On by default.
 - **Hide invite in member list:** hides the Invite members button at the top of a server's member list.
-- **Reactions sheet:** shows who reacted to a message (hold a reaction, or Reactions in the message menu) in a sheet instead of a full screen, with tabs for each reaction and its super reactions. Tap someone to open their profile. On by default. Replaces OpenProfileInReactions.
+- **Reactions sheet:** shows who reacted to a message (hold a reaction, or Reactions in the message menu) in a sheet instead of a full screen, with tabs for each reaction and its super reactions. Tap someone to open their profile, or tap the open reaction's emoji (or hold any) to see the emoji's details. On by default. Replaces OpenProfileInReactions.
 
 </details>
 
