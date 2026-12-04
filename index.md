@@ -567,7 +567,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Plugin install buttons:** plugin zips sent in chat get an Install button under the file, and links to a plugin zip on GitHub get a plugin card with one under the message, so you don't have to hold the message and use its menu. Like Aliucord's menu, only in the Aliucord server's plugin channels, unless "Install plugins from anywhere" is on.
 - **Screen sharing prompt:** on Android 14 and newer, sharing your screen no longer asks "Share your screen with Aliucord?" again whenever you move around the app or turn your phone during the stream.
 - **View raw messages:** adds View Raw to the message menu: a page with the message's text as it was typed (markdown, mentions and emoji codes included) and all of its data as JSON, with buttons to copy either. Replaces ViewRaw.
-- **New badges:** shows the icons of newer Discord badges on profiles, like Account Age, which were blank.
+- **New badges:** profiles show all their badges, like Quest, Orbs and Account Age, with their icons, plus Aliucord's developer, contributor and donor badges. Without it, current Aliucord shows only the three oldest Discord badges and newer badges are blank.
 
 
 </details>
@@ -619,7 +619,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Delete app replies:** delete an app's reply to a command or app you used, in servers and DMs, like in newer Discord.
 - **Profile effects:** names show the font, colors and effect people picked (display name styles) in DMs, the friends list and profiles, and role gradients in servers; profiles show their profile colors, profile frame and animated profile effect. Each can be turned off in its options. Replaces ProfileEffects.
 - **Member since:** profiles get a Member Since section after the bio, like newer Discord: when the account was made and, in a server, when they joined it. Its "Last message" option adds when they last wrote in that server or DM. Replaces UserDetails and BetterUserDetails.
-- **Profile board:** profiles with a board get Profile and Board tabs, in the profile's colors. The Board tab shows their favorite game and games in rotation (with comments and tags), the games they like and want to play (with box art), and app widgets like a Steam profile or anime list with their stats. Replaces ProfileBoard.
+- **Profile board:** profiles with a board get Profile and Board tabs, in the profile's colors. The Board tab shows their favorite game and games in rotation (with comments and tags), the games they like and want to play (as a grid of box art, like newer Discord), and app widgets like a Steam profile or anime list with their stats. Replaces ProfileBoard.
 - More backports coming soon...
 
 
