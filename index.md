@@ -143,7 +143,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Dark and onyx themes|[NewThemes](https://github.com/yutaplug/yutaplugins/raw/builds/NewThemes.zip)|
 |Shop|[Shop](https://github.com/yutaplug/yutaplugins/raw/builds/Shop.zip)|
 |DM activities|[DMActivities](https://github.com/yutaplug/yutaplugins/raw/builds/DMActivities.zip)|
-|Square server icons|[SquareServers](https://github.com/yutaplug/yutaplugins/raw/builds/SquareServers.zip)|
 |Custom typing indicators|[CustomTypingIndicator](https://github.com/yutaplug/yutaplugins/raw/builds/CustomTypingIndicator.zip)|
 
 ### Built-in to Aliucord
@@ -541,7 +540,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Server nickname:** fixes not being able to change your server nickname without Nitro. Replaces ServerNicknameFix.
 - **Server settings:** fixes the bans list and audit log not loading in server settings, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Replaces ServerSettingsFix.
 - **Delete server:** fixes deleting a server failing with "You are unauthorized to perform this request" when you have 2FA.
-- **Server long press:** fixes the menu from holding a server or folder closing by itself when you let go. Moving your finger still starts dragging it.
+- **Server long press:** fixes holding a server or folder: its menu no longer closes by itself when you let go, and moving your finger after the menu opens drags it, instead of sliding the server list with the menu still open.
 - **QR code login:** fixes logging in on a computer by scanning its QR code when your account has 2FA or asks for your password. Replaces QRCodeLogin.
 - **Message width:** lets embeds and stickers use the full chat width, so you can long-press beside them like other messages. Replaces MessageWidthFix.
 - **GIF downloads:** fixes downloading GIFs from Tenor, Klipy and Giphy. Replaces GifDownloadFix.
@@ -571,6 +570,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Plugin browser:** adds Browse Plugins to the Aliucord section of User Settings: every plugin in Aliucord's plugin repository, on the same cards as the Plugins page. Search them, filter by status (installed, not installed, updates available) or developer (tap a developer's name on a card to see only their plugins), sort them by name, developer or repository, and install, update or uninstall them in one tap, without restarting. Plugins whose feature a Fixes option that's on already has are hidden (a switch shows them). Replaces PluginRepo and PluginWeb.
 - **Scroll position when loading older messages:** scrolling up in a long chat no longer jumps you down to messages you've already read when older messages load.
 - **Creating threads:** create threads whenever you have the permission, also in read-only channels, where the Create button was missing. Messages in threads follow the Send Messages in Threads permission, like Discord today.
+- **Plugin install buttons:** plugin zips sent in chat get an Install button under the file, and links to a plugin zip on GitHub get a plugin card with one under the message, so you don't have to hold the message and use its menu. Like Aliucord's menu, only in the Aliucord server's plugin channels, unless "Install plugins from anywhere" is on.
+- **Screen sharing prompt:** on Android 14 and newer, sharing your screen no longer asks "Share your screen with Aliucord?" again whenever you move around the app or turn your phone during the stream.
 
 
 </details>
@@ -605,7 +606,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
-- **Favorite channels:** favorite a channel from the sheet that opens when you hold it, like desktop Discord. It moves to a Favorites category at the top of its server (its X hides it in that server; Show Favorites in the server's sheet brings it back) and shows in a Favorites server under the Direct Messages button, with the favorites of all your servers; hold it to hide it or reset your favorites. The "Pinned channels" option also lets you pin channels: pins show in a Pinned category under Favorites, only in their own server. Both are saved to your account and sync with desktop. Replaces FavoriteChannels.
+- **Favorite channels:** favorite a channel from the sheet that opens when you hold it, like desktop Discord. It moves to a Favorites category at the top of its server (its X hides it in that server; Show Favorites in the server's sheet brings it back) and shows in a Favorites server under the Direct Messages button, with the favorites of all your servers; hold it to hide it or reset your favorites. The "Pinned channels" option also lets you pin channels: pins show in a Pinned category under Favorites in their own server, and "Pinned channels in Favorites server" lists them in the Favorites server too. Both are saved to your account and sync with desktop. Replaces FavoriteChannels.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces FriendNicknames and NativeFriendNicknames.
 - **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, and the login screen has a Saved Accounts button. Its options can export your accounts to a file (with a warning, since it holds their login tokens) and import them on another device. Replaces AccountSwitcher.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
@@ -650,6 +651,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Copy user info:** adds Copy User Info to the ⋮ menu of profiles, opening a menu to copy their username, display name, bio, custom status, or profile picture or banner link, or download those pictures. In a server, their server nickname, bio, profile picture and banner too, when they have them. Replaces CopyUserInfo.
 - **Reverse image search:** hold a picture in the fullscreen viewer, or pick Search Image in a message's menu, to find where it comes from with TinEye, in a sheet in the app. Tap a result to open its page, or hold it to copy the link. Replaces ReverseImageSearch.
 - **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers (with their threads and forum posts), as read. Replaces ReadAll and ReadAllButton.
+- **Install plugins from anywhere:** install plugin zips and links from any server, channel or DM, not only the Aliucord server's plugin channels: from the message and link menus, and with Plugin install buttons, which ask first for plugins nobody there has checked. Replaces PluginDownloaderEverywhere.
 
 </details>
 
@@ -668,7 +670,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Hide invite in member list:** hides the Invite members button at the top of a server's member list.
 - **Reactions sheet:** shows who reacted to a message (hold a reaction, or Reactions in the message menu) in a sheet instead of a full screen, with tabs for each reaction and its super reactions. Tap someone to open their profile, or tap the open reaction's emoji (or hold any) to see the emoji's details. On by default. Replaces OpenProfileInReactions.
 - **Channel list spacing:** less space between categories and between channels in the channel list, each set on its own.
-- **Fully collapse categories:** collapsed categories also hide their voice channels with people in them (the one you're in stays), with an optional small voice icon on the category while someone's there.
+- **Fully collapse categories:** collapsed muted categories also hide their voice channels with people in them (the one you're in stays), like they hide unread channels, with an optional small voice icon on the category while someone's there. Turn off "Only muted categories" to do it in every collapsed category.
+- **Square server icons:** server icons in the server list are rounded squares like in newer Discord instead of circles, along with Direct Messages and folders. Pick how rounded their corners are, from square to very rounded, and whether unread DMs get them too. Replaces SquareServers.
 
 </details>
 
@@ -718,9 +721,6 @@ EXPLANATION: <https://vencord.dev/plugins/MessageLatency>
 
 ### DMButtonIcon
 Allows you to change the DM icon to any Discord icon through plugin settings.
-
-### SquareServers
-Make server icons square like the new Discord app.
 
 ### Themes
 Better version of Themer.
