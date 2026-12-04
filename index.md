@@ -111,7 +111,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Sorted searching|[Scout](https://github.com/LavaDesu/Awoocord/raw/builds/Scout.zip)|
 |Delete embed|[DeleteEmbeds](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/DeleteEmbeds.zip)|
 |Favorite GIFs|[Frecents](https://github.com/zt64/aliucord-plugins/raw/builds/Frecents.zip)|
-|Member since|[BetterUserDetails](https://github.com/Ushie/Aliucord-Plugins/raw/builds/BetterUserDetails.zip)|
 |DMTabsV2|[DMTabs](https://github.com/OmegaSunkey/awesomeplugins/raw/builds/DMTabs.zip)|
 |Remove attachments individually|[AttachmentRemover](https://github.com/RazerTexz/My-plugins/raw/builds/AttachmentRemover.zip)|
 |Silent messages|[SilentMessages](https://github.com/RazerTexz/My-plugins/raw/builds/SilentMessages.zip)|
@@ -119,7 +118,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Copy channel link|[CopyLinks](https://github.com/LampDelivery/AliucordPlugins/raw/builds/CopyLinks.zip)|
 |Message grouping|[Clump](https://github.com/LavaDesu/Awoocord/raw/builds/Clump.zip)|
 |DM previews|[Glance](https://github.com/cillynder/Awoocord/raw/builds/Glance.zip)|
-|Profile colors, effects and frames, gradient role colors and styled display names|[ProfileEffects](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileEffects.zip)|
 |New member badge|[NewMemberBadge](https://github.com/Ushie/Aliucord-Plugins/raw/builds/NewMemberBadge.zip)|
 |Muting voice channels|[MuteVoiceAndStageChannels](https://github.com/Ushie/Aliucord-Plugins/raw/builds/MuteVoiceAndStageChannels.zip)|
 |Avatar in dm header|[AvatarInHeader](https://github.com/Ushie/Aliucord-Plugins/raw/builds/AvatarInHeader.zip)|
@@ -135,7 +133,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Auto idle status|[AutoIdle](https://github.com/autodistries/aliucord-plugins/raw/builds/AutoIdle.zip)|
 |Managing stickers in server settings|[ManageStickers](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/ManageStickers.zip)|
 |Keep video playing when scrolling|[KeepVideoPlaying](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/KeepVideoPlaying.zip)|
-|Profile board and wishlist|[ProfileBoard](https://github.com/yutaplug/yutaplugins/raw/builds/ProfileBoard.zip)|
 |Friend request codes|[FriendCodes](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/FriendCodes.zip)|
 |Dark and onyx themes|[NewThemes](https://github.com/yutaplug/yutaplugins/raw/builds/NewThemes.zip)|
 |Shop|[Shop](https://github.com/yutaplug/yutaplugins/raw/builds/Shop.zip)|
@@ -520,7 +517,7 @@ See edit history by long pressing the message.
 Allow users to upload custom avatar decorations locally and through Decor API. Shares API with Vencord, meaning you can also see Vencord users avatar decorations.
 
 ### Fixes
-Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports, Other and Layout options, with a search box above them to find any option, and every option can be turned on or off there. Essential options are on by default, Backports, Other and Layout options are off until you turn them on (except Fixes in settings and Reactions sheet). After installing or updating, a popup asks which backports you want, each with a switch, and "Select all" picks all or none: tap Save to turn them on (if you're updating, the ones you were using are already picked, and ones whose plugin you kept stay off, so Save keeps your plugins). Turning on a backport that replaces a plugin you have disables that plugin, or uninstalls it if you tick the box. Later asks again next time. The Logs tab lets you read the app's log or Discord's debug log in the app (with search, a level filter and a copy button on each entry), and share, save or copy the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs. Many options replace a separate plugin (it says "Replaces" and the plugin's name in bold under the option), and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces. At the top of the settings, "Uninstall replaced plugins" makes that (and the dialog's first choice) uninstall the plugin instead, and the red "Remove all replaced plugins" button uninstalls every installed plugin Fixes replaces at once, after a warning listing them.
+Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports, Other and Layout options, with a search box above them to find any option, and every option can be turned on or off there. Essential options are on by default, Backports, Other and Layout options are off until you turn them on (except Fixes in settings and Reactions sheet). After installing or updating, a popup asks which backports you want, each with a switch, and "Select all" picks all or none: tap Save to turn them on (if you're updating, the ones you were using are already picked, and ones whose plugin you kept stay off, so Save keeps your plugins). Turning on a backport that replaces a plugin you have disables that plugin, or uninstalls it if you tick the box. Later asks again next time. When an update brings new backports, the popup shows up again with just those. The Logs tab lets you read the app's log or Discord's debug log in the app (with search, a level filter and a copy button on each entry), and share, save or copy the app's log (with your phone, versions, options and plugins at the top) to send when something doesn't work. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs. Many options replace a separate plugin (it says "Replaces" and the plugin's name in bold under the option), and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces. At the top of the settings, "Uninstall replaced plugins" makes that (and the dialog's first choice) uninstall the plugin instead, and the red "Remove all replaced plugins" button uninstalls every installed plugin Fixes replaces at once, after a warning listing them.
 
 <details markdown="1">
 <summary>Essential</summary>
@@ -570,6 +567,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Plugin install buttons:** plugin zips sent in chat get an Install button under the file, and links to a plugin zip on GitHub get a plugin card with one under the message, so you don't have to hold the message and use its menu. Like Aliucord's menu, only in the Aliucord server's plugin channels, unless "Install plugins from anywhere" is on.
 - **Screen sharing prompt:** on Android 14 and newer, sharing your screen no longer asks "Share your screen with Aliucord?" again whenever you move around the app or turn your phone during the stream.
 - **View raw messages:** adds View Raw to the message menu: a page with the message's text as it was typed (markdown, mentions and emoji codes included) and all of its data as JSON, with buttons to copy either. Replaces ViewRaw.
+- **New badges:** shows the icons of newer Discord badges on profiles, like Account Age, which were blank.
 
 
 </details>
@@ -619,6 +617,9 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Activities:** play activities like Wordle with others. Start one or join one that's running from the controller in the chat box, the Activities tab in the chat box's + menu, Activities in a call's controls (after Invite) or the controller in a voice channel's sheet, or from the app itself in a chat (its Play button or its command, like /wordle). Its bar shows who's playing, as small avatars next to the leave button. Minimize it to keep using the app while it runs in a small window you can move around. The activities sheet has a Grid / List switch and Favorites (hold an activity to add it). Hold any of the Activities buttons to hide the chat box button, the call row or the + menu tab (with the chat box button hidden, the /activities command opens them). Replaces ActivitiesV2.
 - **Recent avatars:** changing your avatar in User Profile shows your six most recent profile pictures, synced with Discord. Tap one to use it again (saved with Save, like a picked picture), or hold it to remove it from the list. Replaces RecentProfilePictures.
 - **Delete app replies:** delete an app's reply to a command or app you used, in servers and DMs, like in newer Discord.
+- **Profile effects:** names show the font, colors and effect people picked (display name styles) in DMs, the friends list and profiles, and role gradients in servers; profiles show their profile colors, profile frame and animated profile effect. Each can be turned off in its options. Replaces ProfileEffects.
+- **Member since:** profiles get a Member Since section after the bio, like newer Discord: when the account was made and, in a server, when they joined it. Its "Last message" option adds when they last wrote in that server or DM. Replaces UserDetails and BetterUserDetails.
+- **Profile board:** profiles with a board get Profile and Board tabs, in the profile's colors. The Board tab shows their favorite game and games in rotation (with comments and tags), the games they like and want to play (with box art), and app widgets like a Steam profile or anime list with their stats. Replaces ProfileBoard.
 - More backports coming soon...
 
 
@@ -632,17 +633,16 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Message menu in search:** holding a message in search opens its menu, like in chat, instead of jumping to it. Tapping still jumps to the message.
 - **Darker images in search:** fixes images and videos in search results looking darker when searching in DMs.
 - **Keep channel list scroll:** remembers how far each server's channel list was scrolled, even after restarting, and opens it there again. Replaces KeepChannelScroll.
-- **New badges:** shows newer Discord badges on profiles, like Account Age, which Discord doesn't send to Aliucord otherwise. Turned off for now, since it could log you out of Discord.
 - **Open menus fully:** menus that slide up from the bottom, like a message's long-press actions, open all the way instead of half-way, so you don't have to swipe them up. Handy with a mouse or keyboard.
 - **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, double-tap to zoom in or out, or use the zoom buttons in the video's controls.
 - **GIF and sticker cache:** keeps the GIFs you see in the GIF picker and stickers (in chat and the sticker picker) on your phone, so they show right away next time instead of downloading again. Its options set how much space it uses (100MB to 2GB, or unlimited), how long it keeps what you haven't seen (forever, or a day to 3 months), and have a Clear cache button.
-- **Paste GIFs into the chat box:** picking a GIF puts its link in the chat box instead of sending it right away, so you can add a message, and the GIF picker stays open. Replaces AppendGifAsUrl.
+- **Paste GIFs into the chat box:** picking a GIF puts its link in the chat box instead of sending it right away, so you can add a message. The GIF picker stays open, or closes after picking (always, or only after a search) with the "After picking a GIF" option. Replaces AppendGifAsUrl.
 - **Silent typing:** others don't see "is typing..." while you type. Replaces BetterSilentTyping and BestSilentTyping.
 - **No delete confirmation:** Delete Message in a message's menu deletes it right away, without asking if you're sure. Replaces 1ClickDelete.
 - **Hide blocked messages:** messages from people you blocked are hidden completely, instead of showing as "blocked messages" you can tap to see. Replaces HideBlockedMessages.
 - **No number highlighting:** numbers in messages and channel topics aren't turned into blue phone number links. Links and emails still work. Replaces NoLinkify.
 - **No embed copying:** holding the text of an embed, like a link preview, no longer copies it. Replaces NoCopyEmbeds.
-- **Tap tap:** double-tap a message to reply to it, or to edit it when it's yours. Options: "Edit your own messages" (on; off replies instead), "Open the keyboard" after the double tap, and "Delete messages" (off), which makes a double tap on a message you can delete ask to delete it instead. Replaces TapTap.
+- **Tap tap:** double-tap a message to reply to it, or to edit it when it's yours. Options: "Edit your own messages" (on; off replies instead), "Open the keyboard" after the double tap, and "Delete messages" (off), which makes a double tap on a message you can delete ask to delete it instead (only your own messages, unless you turn off "Delete only your own messages"). Replaces TapTap.
 - **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead, and "Only my own messages" leaves other people's alone). Replaces SwipeToReplyAndEdit.
 - **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
 - **Hide incoming calls:** incoming calls don't ring: no ringing screen, sound or notification. You can still join a call from its DM. Replaces BlockCalls.
@@ -650,6 +650,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Reverse image search:** hold a picture in the fullscreen viewer, or pick Search Image in a message's menu, to find where it comes from with TinEye, in a sheet in the app. Tap a result to open its page, or hold it to copy the link. Replaces ReverseImageSearch.
 - **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers (with their threads and forum posts), as read. Replaces ReadAll and ReadAllButton.
 - **Install plugins from anywhere:** install plugin zips and links from any server, channel or DM, not only the Aliucord server's plugin channels: from the message and link menus, and with Plugin install buttons, which ask first for plugins nobody there has checked. Replaces PluginDownloaderEverywhere.
+- **Device status:** status dots show the device someone is on (a phone, a computer or a browser) in their status's color. Replaces BetterStatusIndicators.
+- **View profile pictures:** tap the avatar or banner in someone's profile to see it in full screen. Replaces ViewProfileImages.
 
 </details>
 
@@ -673,9 +675,6 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 
 </details>
 
-### ProfileEffects
-Backports viewing Discord Nitro profile effects, profile frames, profile theme colors, gradient role colors and display name styles (fonts, colors and effects). Each one can be turned off in the plugin settings. Replaces ModernProfiles and ModernUserStyles.
-
 ### CustomRPC
 Allows you to set a custom rich presence through plugin settings. Thanks to &lt;@477497542205243392&gt; for helping!
 
@@ -688,9 +687,6 @@ Replaces PlayableEmbeds/Fluff.
 
 ### Onboarding
 Backports Onboarding & "Channels & Roles" button.
-
-### ProfileBoard
-Backports "Board" and "Wishlist" sections in profiles.
 
 ### NewThemes
 Backports themes from new Discord with sync support.
