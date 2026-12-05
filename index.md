@@ -568,6 +568,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Screen sharing prompt:** on Android 14 and newer, sharing your screen no longer asks "Share your screen with Aliucord?" again whenever you move around the app or turn your phone during the stream.
 - **View raw messages:** adds View Raw to the message menu: a page with the message's text as it was typed (markdown, mentions and emoji codes included) and all of its data as JSON, with buttons to copy either. Replaces ViewRaw.
 - **New badges:** profiles show all their badges, like Quest, Orbs and Account Age, with their icons, plus Aliucord's developer, contributor and donor badges. Without it, current Aliucord shows only the three oldest Discord badges and newer badges are blank.
+- **View main profile:** adds View Main Profile to the ⋮ menu of a profile opened in a server, to see the person's own profile instead of their server profile.
 
 
 </details>
@@ -652,6 +653,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Install plugins from anywhere:** install plugin zips and links from any server, channel or DM, not only the Aliucord server's plugin channels: from the message and link menus, and with Plugin install buttons, which ask first for plugins nobody there has checked. Replaces PluginDownloaderEverywhere.
 - **Device status:** status dots show the device someone is on (a phone, a computer or a browser) in their status's color. Replaces BetterStatusIndicators.
 - **View profile pictures:** tap the avatar or banner in someone's profile to see it in full screen. Replaces ViewProfileImages.
+- **Hide server banners:** profiles show the person's own banner instead of the banner they set for that server.
 
 </details>
 
