@@ -664,6 +664,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Hide invite button:** hides the Invite members button at the top of a server's channel list. Replaces LayoutController.
 - **Hide Find your friends:** hides the Find your friends card at the top of the friends list.
 - **Hide DM search bar:** hides the search bar at the top of the DM list. Replaces LayoutController.
+- **Hide server banners in the channel list:** hides the server's banner at the top of its channel list.
 - **Hide call buttons:** hides the voice and video call buttons, with a switch for each place: the DM top bar, the DM member list, profiles and the friends list. Replaces HideCallButtons and LayoutController.
 - **Hide moderation buttons:** hides Manage User, Timeout, Kick and Ban from profiles, and Remove From Group in group DMs, each with its own switch (all on). When nothing is left, the empty card goes too. Replaces HideModActions.
 - **Bigger media picker:** makes the media picker (the + button by the chat box) cover half, two thirds or almost all of the screen, so you see more photos and files at once.
