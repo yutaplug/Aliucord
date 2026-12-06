@@ -742,7 +742,7 @@ Uploads files to https://pomf.lain.la if it exceeds Discord limit.
 ### Suggest something for Fixes
 Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion. Everyone can see the suggestions below, and they're marked done once they're in Fixes.
 
-<form class="suggestion-form" id="suggestion-form" data-api="https://aliucord-suggestions.yutaplug.workers.dev" novalidate>
+<form class="suggestion-form" id="suggestion-form" data-api="https://aliucord-suggestions.pages.dev" novalidate>
   <p class="suggestion-warning" role="note"><strong>No NSFW content.</strong> Suggestions or screenshots with NSFW content are deleted, and whoever sent them is banned from sending suggestions.</p>
   <label class="suggestion-label" for="suggestion-text">Your suggestion</label>
   <textarea id="suggestion-text" name="text" rows="5" minlength="5" maxlength="2000" required placeholder="Describe the fix or feature. For something broken, say what happens and what you expected instead."></textarea>

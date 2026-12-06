@@ -1,5 +1,8 @@
+# Cloudflare Pages project serving the suggestions API at
+# https://aliucord-suggestions.pages.dev
+# Deploy from this folder with: npx wrangler@4 pages deploy --branch main
 name = "aliucord-suggestions"
-main = "src/index.js"
+pages_build_output_dir = "dist"
 compatibility_date = "2025-09-01"
 
 [vars]
@@ -11,6 +14,7 @@ binding = "DB"
 database_name = "aliucord-suggestions"
 database_id = "041eb061-c61a-46ab-a6e9-d72f801c64f2"
 
-# Secrets, set with `npx wrangler secret put <NAME>`:
+# Secrets, set with `npx wrangler@4 pages secret put <NAME> --project-name aliucord-suggestions`
+# (then deploy again):
 #   ADMIN_PASSWORD  the password for managing suggestions on the site
 #   IP_SALT         random text used to hash senders' IPs for rate limits and bans
