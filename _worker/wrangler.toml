@@ -1,0 +1,16 @@
+name = "aliucord-suggestions"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[vars]
+# Sites allowed to call this API from the browser, separated by spaces.
+ALLOWED_ORIGINS = "https://yutaplug.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aliucord-suggestions"
+database_id = "041eb061-c61a-46ab-a6e9-d72f801c64f2"
+
+# Secrets, set with `npx wrangler secret put <NAME>`:
+#   ADMIN_PASSWORD  the password for managing suggestions on the site
+#   IP_SALT         random text used to hash senders' IPs for rate limits and bans
