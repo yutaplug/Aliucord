@@ -1,8 +1,9 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-13">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-14">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=1" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
   <span class="section-selector-label">Choose a section</span>
@@ -20,6 +21,7 @@
     <a href="#how-to-logcat">How to logcat</a>
     <a href="#themer-fixer">Themer Fixer</a>
     <a href="#my-plugins">My plugins</a>
+    <a href="#suggestions">Suggestions</a>
     <a href="#faq">FAQ</a>
   </div>
 </nav>
@@ -734,6 +736,51 @@ Allows seeing and setting a custom typing indicator. This feature is beta and ni
 
 ### LargeUploads
 Uploads files to https://pomf.lain.la if it exceeds Discord limit.
+
+# Suggestions
+
+### Suggest something for Fixes
+Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion. Everyone can see the suggestions below, and they're marked done once they're in Fixes.
+
+<form class="suggestion-form" id="suggestion-form" data-api="https://aliucord-suggestions.yutaplug.workers.dev" novalidate>
+  <p class="suggestion-warning" role="note"><strong>No NSFW content.</strong> Suggestions or screenshots with NSFW content are deleted, and whoever sent them is banned from sending suggestions.</p>
+  <label class="suggestion-label" for="suggestion-text">Your suggestion</label>
+  <textarea id="suggestion-text" name="text" rows="5" minlength="5" maxlength="2000" required placeholder="Describe the fix or feature. For something broken, say what happens and what you expected instead."></textarea>
+  <div class="suggestion-toolbar">
+    <label class="suggestion-button" for="suggestion-images"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Add screenshots</label>
+    <input class="suggestion-file" id="suggestion-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+    <span class="suggestion-count" id="suggestion-count">0 / 2000</span>
+  </div>
+  <p class="suggestion-hint">Up to 3 screenshots.</p>
+  <ul class="suggestion-previews" id="suggestion-previews"></ul>
+  <div class="suggestion-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="suggestion-actions">
+    <button class="suggestion-button suggestion-button-primary" type="submit">Send suggestion</button>
+    <p class="suggestion-status" id="suggestion-form-status" role="status"></p>
+  </div>
+</form>
+
+### All suggestions
+<div class="suggestion-browser" id="suggestion-browser">
+  <div class="suggestion-tabs" role="group" aria-label="Show suggestions">
+    <button type="button" data-status="open" aria-pressed="true">Open <span class="suggestion-tab-count" data-count="open"></span></button>
+    <button type="button" data-status="done" aria-pressed="false">Done <span class="suggestion-tab-count" data-count="done"></span></button>
+    <button type="button" data-status="all" aria-pressed="false">All <span class="suggestion-tab-count" data-count="all"></span></button>
+  </div>
+  <div class="suggestion-admin-bar" id="suggestion-admin-bar" hidden>Managing suggestions <button type="button" class="suggestion-link" id="suggestion-logout">Log out</button></div>
+  <p class="suggestion-status" id="suggestion-list-status" role="status">Loading suggestions…</p>
+  <ol class="suggestion-list" id="suggestion-list"></ol>
+  <button type="button" class="suggestion-button" id="suggestion-more" hidden>Load more</button>
+  <details class="suggestion-manage" id="suggestion-manage">
+    <summary>Manage</summary>
+    <form class="suggestion-login" id="suggestion-login">
+      <label class="suggestion-label" for="suggestion-password">Password</label>
+      <input id="suggestion-password" type="password" autocomplete="current-password" required>
+      <button class="suggestion-button" type="submit">Log in</button>
+      <p class="suggestion-status" id="suggestion-login-status" role="status"></p>
+    </form>
+  </details>
+</div>
 
 # FAQ
 
