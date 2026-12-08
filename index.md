@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-14">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=1" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=2" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
   <span class="section-selector-label">Choose a section</span>
@@ -740,10 +740,12 @@ Uploads files to https://pomf.lain.la if it exceeds Discord limit.
 # Suggestions
 
 ### Suggest something for Fixes
-Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion. Everyone can see the suggestions below, and they're marked done once they're in Fixes.
+Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion unless you add a name. Everyone can see the suggestions below and vote on them, and they're marked done once they're in Fixes.
 
 <form class="suggestion-form" id="suggestion-form" data-api="https://aliucord-suggestions.pages.dev" novalidate>
   <p class="suggestion-warning" role="note"><strong>No NSFW content.</strong> Suggestions or screenshots with NSFW content are deleted, and whoever sent them is banned from sending suggestions.</p>
+  <label class="suggestion-label" for="suggestion-name">Name <span class="suggestion-optional">(optional)</span></label>
+  <input class="suggestion-input" id="suggestion-name" name="name" type="text" maxlength="32" autocomplete="nickname" placeholder="Anonymous">
   <label class="suggestion-label" for="suggestion-text">Your suggestion</label>
   <textarea id="suggestion-text" name="text" rows="5" minlength="5" maxlength="2000" required placeholder="Describe the fix or feature. For something broken, say what happens and what you expected instead."></textarea>
   <div class="suggestion-toolbar">
@@ -766,6 +768,11 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
     <button type="button" data-status="open" aria-pressed="true">Open <span class="suggestion-tab-count" data-count="open"></span></button>
     <button type="button" data-status="done" aria-pressed="false">Done <span class="suggestion-tab-count" data-count="done"></span></button>
     <button type="button" data-status="all" aria-pressed="false">All <span class="suggestion-tab-count" data-count="all"></span></button>
+  </div>
+  <div class="suggestion-sort" role="group" aria-label="Sort suggestions">
+    <span>Sort by</span>
+    <button type="button" data-sort="new" aria-pressed="true">Newest</button>
+    <button type="button" data-sort="top" aria-pressed="false">Top voted</button>
   </div>
   <div class="suggestion-admin-bar" id="suggestion-admin-bar" hidden>Managing suggestions <button type="button" class="suggestion-link" id="suggestion-logout">Log out</button></div>
   <p class="suggestion-status" id="suggestion-list-status" role="status">Loading suggestions…</p>
