@@ -9,7 +9,8 @@
 //   GET    /logs/<id>          admin: a log file (text/plain, or application/gzip as the browser packed it)
 //   GET    /videos/<id>        a video (from R2; supports Range)
 //   GET    /admin              204 if the Authorization password is right
-//   PATCH  /suggestions/<id>   admin: JSON {"status": "open" | "done"}
+//   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin), {"text": "..."} (admin or its sender), or both
+//   PATCH  /replies/<id>       JSON {"text": "..."}: its writer, or the site owner (who alone edits their own replies)
 //   DELETE /suggestions/<id>   admin: ?ban=1 also bans the sender and removes all their suggestions, replies and votes
 //   DELETE /replies/<id>       admin: ?ban=1 also bans the writer and removes everything they sent
 
@@ -64,6 +65,10 @@ async function route(request, env) {
   }
   if (action) return notFound();
 
+  if (resource === 'replies' && id && method === 'PATCH') {
+    const replyId = parseId(id);
+    return replyId ? editReply(request, env, replyId) : notFound();
+  }
   if (resource === 'replies' && id && method === 'DELETE') {
     const replyId = parseId(id);
     if (!replyId) return notFound();
@@ -84,9 +89,10 @@ async function route(request, env) {
   if (resource === 'suggestions' && id) {
     const suggestionId = parseId(id);
     if (!suggestionId) return notFound();
-    if (method !== 'PATCH' && method !== 'DELETE') return notFound();
-    if (!(await isAdmin(request, env))) return json({ error: 'Wrong password.' }, 401);
+    // PATCH checks for itself who may change what: the sender can edit the text too.
     if (method === 'PATCH') return updateSuggestion(request, env, suggestionId);
+    if (method !== 'DELETE') return notFound();
+    if (!(await isAdmin(request, env))) return json({ error: 'Wrong password.' }, 401);
     return deleteSuggestion(url, env, suggestionId);
   }
   if (resource === 'videos' && id && method === 'GET') {
@@ -120,7 +126,7 @@ async function listSuggestions(request, url, env) {
     args.push(cursor);
   }
   const offset = top && cursor ? cursor : 0;
-  const sql = 'SELECT s.id, s.text, s.name, s.status, s.created_at, s.done_at,' +
+  const sql = 'SELECT s.id, s.text, s.name, s.status, s.created_at, s.done_at, s.edited_at,' +
     ' COALESCE((SELECT SUM(value) FROM votes WHERE suggestion_id = s.id), 0) AS score,' +
     ' COALESCE((SELECT value FROM votes WHERE suggestion_id = s.id AND sender = ?), 0) AS my_vote,' +
     // Whether the one asking sent it: never the sender's hash itself.
@@ -149,7 +155,7 @@ async function listSuggestions(request, url, env) {
     const [{ results: images }, { results: replies }, { results: logs }, { results: videos }] = await env.DB.batch([
       env.DB.prepare(`SELECT id, suggestion_id FROM images WHERE suggestion_id IN (${marks}) ORDER BY id`).bind(...byId.keys()),
       // Like a suggestion's "mine", the writers' hashes are only compared here, never sent.
-      env.DB.prepare('SELECT r.id, r.suggestion_id, r.from_owner, r.name, r.text, r.created_at,' +
+      env.DB.prepare('SELECT r.id, r.suggestion_id, r.from_owner, r.name, r.text, r.created_at, r.edited_at,' +
         ' (r.sender = s.sender) AS by_sender, (r.sender = ?) AS mine' +
         ` FROM replies r JOIN suggestions s ON s.id = r.suggestion_id WHERE r.suggestion_id IN (${marks}) ORDER BY r.id`)
         .bind(sender, ...byId.keys()),
@@ -396,12 +402,66 @@ async function updateSuggestion(request, env, id) {
   } catch {
     return json({ error: 'Invalid request.' }, 400);
   }
-  if (body?.status !== 'open' && body?.status !== 'done') return json({ error: 'Invalid status.' }, 400);
-  const result = await env.DB
-    .prepare('UPDATE suggestions SET status = ?, done_at = ? WHERE id = ?')
-    .bind(body.status, body.status === 'done' ? Date.now() : null, id)
-    .run();
-  return result.meta.changes ? new Response(null, { status: 204 }) : notFound();
+  if (!body || (!('status' in body) && !('text' in body))) return json({ error: 'Nothing to change.' }, 400);
+  const admin = await isAdmin(request, env);
+  const row = await env.DB.prepare('SELECT sender, text FROM suggestions WHERE id = ?').bind(id).first();
+  if (!row) return notFound();
+  const sets = [];
+  const args = [];
+  if ('status' in body) {
+    if (!admin) return json({ error: 'Wrong password.' }, 401);
+    if (body.status !== 'open' && body.status !== 'done') return json({ error: 'Invalid status.' }, 400);
+    sets.push('status = ?', 'done_at = ?');
+    args.push(body.status, body.status === 'done' ? Date.now() : null);
+  }
+  if ('text' in body) {
+    if (!admin && !(await mayEdit(request, env, row.sender))) {
+      return json({ error: 'Only the one who sent this suggestion can edit it.' }, 403);
+    }
+    const text = typeof body.text === 'string' ? body.text.replace(/\r\n?/g, '\n').trim() : '';
+    if (text.length < MIN_TEXT) return json({ error: `Write at least ${MIN_TEXT} characters.` }, 400);
+    if (text.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters.` }, 400);
+    if (text !== row.text) {
+      sets.push('text = ?', 'edited_at = ?');
+      args.push(text, Date.now());
+    }
+  }
+  if (sets.length) await env.DB.prepare(`UPDATE suggestions SET ${sets.join(', ')} WHERE id = ?`).bind(...args, id).run();
+  return new Response(null, { status: 204 });
+}
+
+async function editReply(request, env, id) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: 'Invalid request.' }, 400);
+  }
+  if (typeof body?.text !== 'string') return json({ error: 'Invalid reply.' }, 400);
+  const row = await env.DB.prepare('SELECT from_owner, sender, text,' +
+    ' (SELECT COUNT(*) FROM logs WHERE reply_id = r.id) + (SELECT COUNT(*) FROM videos WHERE reply_id = r.id) AS files' +
+    ' FROM replies r WHERE id = ?').bind(id).first();
+  if (!row) return notFound();
+  const admin = await isAdmin(request, env);
+  // The site owner edits any reply; anyone else only their own.
+  if (!admin && (row.from_owner || !(await mayEdit(request, env, row.sender)))) {
+    return json({ error: 'You can only edit your own replies.' }, 403);
+  }
+  const text = body.text.replace(/\r\n?/g, '\n').trim();
+  if (!text && !row.files) return json({ error: 'Write a reply, or delete it instead.' }, 400);
+  if (text.length > MAX_TEXT) return json({ error: `Keep the reply under ${MAX_TEXT} characters.` }, 400);
+  if (text !== row.text) {
+    await env.DB.prepare('UPDATE replies SET text = ?, edited_at = ? WHERE id = ?').bind(text, Date.now(), id).run();
+  }
+  return new Response(null, { status: 204 });
+}
+
+/** Whether the one asking wrote something sent from [sender] and isn't banned. */
+async function mayEdit(request, env, sender) {
+  if (!sender) return false;
+  const asking = await senderHash(request, env);
+  if (asking !== sender) return false;
+  return !(await env.DB.prepare('SELECT 1 FROM bans WHERE sender = ?').bind(asking).first());
 }
 
 async function vote(request, env, id) {

@@ -689,3 +689,6 @@ button.suggestion-log:hover { border-color: var(--accent); }
 .suggestion-reply-editor .suggestion-toolbar { margin-top: 0.5rem; }
 .suggestion-thread .suggestion-reply + .suggestion-reply { margin-top: 0; }
 .suggestion-reply-actions { margin-top: 0.6rem; }
+.suggestion-edited { color: var(--muted); font-size: 0.8rem; font-style: italic; }
+.suggestion-body p[hidden] { display: none; }
+.suggestion-reply .suggestion-edit { margin-top: 0.4rem; }
