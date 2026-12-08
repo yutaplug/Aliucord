@@ -39,7 +39,6 @@
   let next = null;
   let videosOn = false; // the server says whether it can store videos
   let loadId = 0;
-  const attached = []; // { blob, url }
 
   function setStatus(element, message, tone) {
     element.textContent = message;
@@ -235,53 +234,81 @@
     };
   }
 
-  const formFiles = attachmentPicker(message => setStatus(formStatus, message, message ? 'error' : undefined));
-  fileInput.after(...formFiles.buttons);
-  previews.after(formFiles.list);
+  const IMAGE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>';
 
-  function renderPreviews() {
-    previews.replaceChildren(...attached.map((image, index) => {
-      const item = document.createElement('li');
-      const img = document.createElement('img');
-      img.src = image.url;
-      img.alt = `Screenshot ${index + 1}`;
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'suggestion-remove';
-      remove.setAttribute('aria-label', `Remove screenshot ${index + 1}`);
-      remove.textContent = '×';
-      remove.addEventListener('click', () => {
-        URL.revokeObjectURL(image.url);
-        attached.splice(index, 1);
-        renderPreviews();
-      });
-      item.append(img, remove);
-      return item;
-    }));
-    fileInput.disabled = attached.length >= MAX_IMAGES;
-    fileInput.labels[0]?.classList.toggle('is-disabled', fileInput.disabled);
+  /**
+   * Screenshots picked with [input] (a hidden file input) and shown as thumbnails in [shelf], for the
+   * suggestion form and the reply box. [control] is the label or button that opens the input.
+   * report(message) shows a problem (or '' to clear it); addTo(formData) adds the re-encoded images.
+   */
+  function screenshotPicker(input, control, shelf, report) {
+    const picked = []; // { blob, url }
+
+    function show() {
+      shelf.replaceChildren(...picked.map((shot, index) => {
+        const item = document.createElement('li');
+        const img = document.createElement('img');
+        img.src = shot.url;
+        img.alt = `Screenshot ${index + 1}`;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'suggestion-remove';
+        remove.setAttribute('aria-label', `Remove screenshot ${index + 1}`);
+        remove.textContent = '×';
+        remove.addEventListener('click', () => {
+          URL.revokeObjectURL(shot.url);
+          picked.splice(picked.indexOf(shot), 1);
+          show();
+        });
+        item.append(img, remove);
+        return item;
+      }));
+      const full = picked.length >= MAX_IMAGES;
+      input.disabled = full;
+      if (control instanceof HTMLButtonElement) control.disabled = full;
+      else control.classList.toggle('is-disabled', full);
+    }
+
+    input.addEventListener('change', async () => {
+      const files = [...input.files];
+      input.value = '';
+      const room = MAX_IMAGES - picked.length;
+      report(files.length > room ? `You can add up to ${MAX_IMAGES} screenshots.` : '');
+      for (const file of files.slice(0, room)) {
+        if (!file.type.startsWith('image/')) {
+          report(`${file.name} isn't an image.`);
+          continue;
+        }
+        try {
+          const blob = await prepareImage(file);
+          picked.push({ blob, url: URL.createObjectURL(blob) });
+        } catch {
+          report(`Couldn't add ${file.name}. Try a PNG or JPEG screenshot.`);
+        }
+      }
+      show();
+    });
+    show();
+
+    return {
+      get count() { return picked.length; },
+      addTo(data) {
+        picked.forEach((shot, index) => {
+          data.append('images', shot.blob, `screenshot-${index + 1}.${shot.blob.type.split('/')[1]}`);
+        });
+      },
+      clear() {
+        picked.splice(0).forEach(shot => URL.revokeObjectURL(shot.url));
+        show();
+      },
+    };
   }
 
-  fileInput.addEventListener('change', async () => {
-    const files = [...fileInput.files];
-    fileInput.value = '';
-    const room = MAX_IMAGES - attached.length;
-    if (files.length > room) setStatus(formStatus, `You can add up to ${MAX_IMAGES} screenshots.`, 'error');
-    else setStatus(formStatus, '');
-    for (const file of files.slice(0, room)) {
-      if (!file.type.startsWith('image/')) {
-        setStatus(formStatus, `${file.name} isn't an image.`, 'error');
-        continue;
-      }
-      try {
-        const blob = await prepareImage(file);
-        attached.push({ blob, url: URL.createObjectURL(blob) });
-      } catch {
-        setStatus(formStatus, `Couldn't add ${file.name}. Try a PNG or JPEG screenshot.`, 'error');
-      }
-    }
-    renderPreviews();
-  });
+  const reportForm = message => setStatus(formStatus, message, message ? 'error' : undefined);
+  const formShots = screenshotPicker(fileInput, fileInput.labels[0], previews, reportForm);
+  const formFiles = attachmentPicker(reportForm);
+  fileInput.after(...formFiles.buttons);
+  previews.after(formFiles.list);
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -296,9 +323,7 @@
     data.append('text', text);
     data.append('name', name);
     data.append('website', form.elements.website.value);
-    attached.forEach((image, index) => {
-      data.append('images', image.blob, `screenshot-${index + 1}.${image.blob.type.split('/')[1]}`);
-    });
+    formShots.addTo(data);
     formFiles.addTo(data);
 
     submitButton.disabled = true;
@@ -309,8 +334,7 @@
       else localStorage.removeItem(NAME_KEY);
       textField.value = '';
       updateCounter();
-      attached.splice(0).forEach(image => URL.revokeObjectURL(image.url));
-      renderPreviews();
+      formShots.clear();
       formFiles.clear();
       setStatus(formStatus, 'Thanks! Your suggestion was sent.', 'success');
       selectTab('open');
@@ -358,24 +382,6 @@
     body.className = 'suggestion-body';
     body.append(meta, text);
     li.append(renderVotes(item), body);
-
-    if (item.images.length) {
-      const images = document.createElement('div');
-      images.className = 'suggestion-images';
-      item.images.forEach((id, index) => {
-        const link = document.createElement('a');
-        link.href = `${api}/images/${id}`;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        const img = document.createElement('img');
-        img.src = link.href;
-        img.alt = `Screenshot ${index + 1}`;
-        img.loading = 'lazy';
-        link.append(img);
-        images.append(link);
-      });
-      body.append(images);
-    }
 
     body.append(...renderAttachments(item));
     if (item.replies.length) body.append(renderThread(item));
@@ -433,9 +439,29 @@
     return box;
   }
 
-  /** A message's videos (played in place) and logs (only the site owner gets their names and can open them). */
+  /**
+   * A message's screenshots (opened full size in a new tab), videos (played in place) and logs (only the site
+   * owner gets their names and can open them).
+   */
   function renderAttachments(entry) {
     const parts = [];
+    if (entry.images?.length) {
+      const box = document.createElement('div');
+      box.className = 'suggestion-images';
+      entry.images.forEach((id, index) => {
+        const link = document.createElement('a');
+        link.href = `${api}/images/${id}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const img = document.createElement('img');
+        img.src = link.href;
+        img.alt = `Screenshot ${index + 1}`;
+        img.loading = 'lazy';
+        link.append(img);
+        box.append(link);
+      });
+      parts.push(box);
+    }
     if (entry.videos?.length) {
       const box = document.createElement('div');
       box.className = 'suggestion-videos';
@@ -674,10 +700,27 @@
     const status = document.createElement('p');
     status.className = 'suggestion-status';
     status.setAttribute('role', 'status');
-    const files = attachmentPicker(message => setStatus(status, message, message ? 'error' : undefined));
+    const report = message => setStatus(status, message, message ? 'error' : undefined);
+    const shotInput = document.createElement('input');
+    shotInput.type = 'file';
+    shotInput.className = 'suggestion-file';
+    shotInput.accept = 'image/png,image/jpeg,image/webp,image/gif';
+    shotInput.multiple = true;
+    shotInput.tabIndex = -1;
+    shotInput.setAttribute('aria-hidden', 'true');
+    const shotButton = document.createElement('button');
+    shotButton.type = 'button';
+    shotButton.className = 'suggestion-button';
+    shotButton.innerHTML = IMAGE_ICON;
+    shotButton.append('Add screenshots');
+    shotButton.addEventListener('click', () => shotInput.click());
+    const shelf = document.createElement('ul');
+    shelf.className = 'suggestion-previews';
+    const shots = screenshotPicker(shotInput, shotButton, shelf, report);
+    const files = attachmentPicker(report);
     const tools = document.createElement('div');
     tools.className = 'suggestion-toolbar';
-    tools.append(...files.buttons);
+    tools.append(shotButton, shotInput, ...files.buttons);
     const row = document.createElement('div');
     row.className = 'suggestion-admin-actions';
     const send = document.createElement('button');
@@ -688,13 +731,13 @@
     cancel.type = 'button';
     cancel.className = 'suggestion-button';
     cancel.textContent = 'Cancel';
-    cancel.addEventListener('click', () => { editor.remove(); onClose(); });
+    cancel.addEventListener('click', () => { shots.clear(); editor.remove(); onClose(); });
     row.append(send, cancel);
-    editor.append(...(nameInput ? [nameInput] : []), field, tools, files.list, row, status);
+    editor.append(...(nameInput ? [nameInput] : []), field, tools, shelf, files.list, row, status);
     editor.addEventListener('submit', async event => {
       event.preventDefault();
       const text = field.value.trim();
-      if (!text && !files.count) {
+      if (!text && !files.count && !shots.count) {
         setStatus(status, 'Write a reply or attach a file.', 'error');
         field.focus();
         return;
@@ -703,6 +746,7 @@
       data.append('text', text);
       const name = nameInput ? nameInput.value.trim() : '';
       if (nameInput) data.append('name', name);
+      shots.addTo(data);
       files.addTo(data);
       send.disabled = cancel.disabled = true;
       setStatus(status, files.hasVideo ? 'Uploading the video…' : 'Sending…');
@@ -712,6 +756,7 @@
           if (name) localStorage.setItem(NAME_KEY, name);
           else localStorage.removeItem(NAME_KEY);
         }
+        shots.clear();
         loadSuggestions();
       } catch (error) {
         setStatus(status, error.message, 'error');

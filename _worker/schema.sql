@@ -21,14 +21,17 @@ CREATE TABLE IF NOT EXISTS suggestions (
 CREATE INDEX IF NOT EXISTS suggestions_status ON suggestions (status, id);
 CREATE INDEX IF NOT EXISTS suggestions_sender ON suggestions (sender, created_at);
 
--- Screenshots, re-encoded in the browser (which also strips their metadata).
+-- Screenshots, re-encoded in the browser (which also strips their metadata), sent with a suggestion
+-- or, when reply_id is set, with a reply.
 CREATE TABLE IF NOT EXISTS images (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   suggestion_id INTEGER NOT NULL REFERENCES suggestions (id) ON DELETE CASCADE,
   type TEXT NOT NULL,
-  data BLOB NOT NULL
+  data BLOB NOT NULL,
+  reply_id INTEGER REFERENCES replies (id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS images_suggestion ON images (suggestion_id);
+CREATE INDEX IF NOT EXISTS images_reply ON images (reply_id);
 
 CREATE TABLE IF NOT EXISTS bans (
   sender TEXT PRIMARY KEY,
