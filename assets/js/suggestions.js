@@ -344,6 +344,7 @@
     author.className = 'suggestion-author' + (item.name ? '' : ' is-anonymous');
     author.textContent = item.name || 'Anonymous';
     meta.append(badge, author, time);
+    if (item.edited_at) meta.append(editedMark(item.edited_at));
     if (item.status === 'done' && item.done_at) {
       const done = document.createElement('span');
       done.textContent = `· done ${dateFormat.format(item.done_at)}`;
@@ -378,8 +379,8 @@
 
     body.append(...renderAttachments(item));
     if (item.replies.length) body.append(renderThread(item));
-    if (password) body.append(renderAdminActions(item, li));
-    else body.append(renderReplyButton(item));
+    if (password) body.append(renderAdminActions(item, li, text));
+    else body.append(renderReplyButton(item, text));
     return li;
   }
 
@@ -509,6 +510,72 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
   }
 
+  function editedMark(at) {
+    const mark = document.createElement('span');
+    mark.className = 'suggestion-edited';
+    mark.textContent = '(edited)';
+    mark.title = `Edited ${dateFormat.format(at)}`;
+    return mark;
+  }
+
+  /**
+   * Swaps [shown] (a message's text) for a box to edit it in place, saved with PATCH [path]. [min] is the
+   * shortest text allowed (0 for replies, which can be just files).
+   */
+  function editText(shown, value, path, min) {
+    if (shown.nextElementSibling?.classList.contains('suggestion-edit')) return;
+    const editor = document.createElement('form');
+    editor.className = 'suggestion-reply-editor suggestion-edit';
+    const field = document.createElement('textarea');
+    field.rows = Math.min(10, Math.max(3, value.split('\n').length + 1));
+    field.maxLength = MAX_TEXT;
+    field.value = value;
+    field.setAttribute('aria-label', 'Edit text');
+    const row = document.createElement('div');
+    row.className = 'suggestion-admin-actions';
+    const save = document.createElement('button');
+    save.type = 'submit';
+    save.className = 'suggestion-button suggestion-button-primary';
+    save.textContent = 'Save';
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'suggestion-button';
+    cancel.textContent = 'Cancel';
+    const status = document.createElement('p');
+    status.className = 'suggestion-status';
+    status.setAttribute('role', 'status');
+    const wasHidden = shown.hidden;
+    cancel.addEventListener('click', () => { editor.remove(); shown.hidden = wasHidden; });
+    row.append(save, cancel);
+    editor.append(field, row, status);
+    editor.addEventListener('submit', async event => {
+      event.preventDefault();
+      const text = field.value.trim();
+      if (text.length < min) {
+        setStatus(status, `Write at least ${min} characters.`, 'error');
+        return;
+      }
+      save.disabled = cancel.disabled = true;
+      setStatus(status, 'Saving…');
+      try {
+        await request(path, {
+          method: 'PATCH',
+          admin: Boolean(password),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }),
+        });
+        loadSuggestions();
+      } catch (error) {
+        setStatus(status, error.message, 'error');
+        save.disabled = cancel.disabled = false;
+      }
+    });
+    shown.hidden = true;
+    shown.after(editor);
+    field.focus();
+    field.setSelectionRange(field.value.length, field.value.length);
+  }
+
   /** The replies under a suggestion: the developer's and everyone else's. */
   function renderThread(item) {
     const thread = document.createElement('div');
@@ -538,6 +605,20 @@
       time.dateTime = new Date(reply.created_at).toISOString();
       time.textContent = dateFormat.format(reply.created_at);
       heading.append(time);
+      if (reply.edited_at) heading.append(editedMark(reply.edited_at));
+      const text = document.createElement('p');
+      text.textContent = reply.text;
+      text.hidden = !reply.text;
+      const tools = document.createElement('span');
+      tools.className = 'suggestion-reply-tools';
+      if (reply.id && (reply.mine || password)) {
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'suggestion-link';
+        edit.textContent = 'Edit';
+        edit.addEventListener('click', () => editText(text, reply.text, `/replies/${reply.id}`, 0));
+        tools.append(edit);
+      }
       if (password && reply.id) {
         const link = (text, question, query) => {
           const button = document.createElement('button');
@@ -557,20 +638,13 @@
           });
           return button;
         };
-        const tools = document.createElement('span');
-        tools.className = 'suggestion-reply-tools';
         tools.append(link('Delete', 'Delete this reply?', ''));
         if (!reply.from_owner) {
           tools.append(link('Delete and ban', 'Delete everything this person sent (suggestions, replies and votes), and ban them from sending more?', '?ban=1'));
         }
-        heading.append(tools);
       }
-      message.append(heading);
-      if (reply.text) {
-        const text = document.createElement('p');
-        text.textContent = reply.text;
-        message.append(text);
-      }
+      if (tools.childNodes.length) heading.append(tools);
+      message.append(heading, text);
       message.append(...renderAttachments(reply));
       thread.append(message);
     }
@@ -648,7 +722,7 @@
   }
 
   /** The Reply button under a suggestion, for everyone who isn't managing. */
-  function renderReplyButton(item) {
+  function renderReplyButton(item, text) {
     const actions = document.createElement('div');
     actions.className = 'suggestion-admin-actions suggestion-reply-actions';
     const button = document.createElement('button');
@@ -662,10 +736,18 @@
       editor.querySelector('textarea').focus();
     });
     actions.append(button);
+    if (item.mine) {
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'suggestion-link';
+      edit.textContent = 'Edit';
+      edit.addEventListener('click', () => editText(text, item.text, `/suggestions/${item.id}`, MIN_TEXT));
+      actions.append(edit);
+    }
     return actions;
   }
 
-  function renderAdminActions(item, li) {
+  function renderAdminActions(item, li, text) {
     const actions = document.createElement('div');
     actions.className = 'suggestion-admin-actions';
     const button = (label, className, action) => {
@@ -693,6 +775,7 @@
         actions.after(editor);
         editor.querySelector('textarea').focus();
       }),
+      button('Edit', '', async () => editText(text, item.text, `/suggestions/${item.id}`, MIN_TEXT)),
       button(nextStatus === 'done' ? 'Mark done' : 'Reopen', '', async () => {
         await request(`/suggestions/${item.id}`, {
           method: 'PATCH',

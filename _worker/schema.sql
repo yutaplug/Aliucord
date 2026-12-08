@@ -7,13 +7,15 @@ CREATE TABLE IF NOT EXISTS suggestions (
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
   created_at INTEGER NOT NULL,
   done_at INTEGER,
+  -- When the text was last edited (by its sender or the site owner).
+  edited_at INTEGER,
   -- Optional name the sender chose to show. NULL means anonymous.
   name TEXT,
   -- The site owner's single reply from before reply threads; migrate-3.sql copied it into replies. Unused now.
   reply TEXT,
   reply_at INTEGER,
   -- Keyed hash of the sender's IP (HMAC with the IP_SALT secret), never the IP
-  -- itself. Used only for rate limiting and bans.
+  -- itself. Used for rate limits, bans, and to let the sender edit it.
   sender TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS suggestions_status ON suggestions (status, id);
@@ -52,7 +54,8 @@ CREATE TABLE IF NOT EXISTS replies (
   sender TEXT,
   name TEXT,
   text TEXT NOT NULL,
-  created_at INTEGER NOT NULL
+  created_at INTEGER NOT NULL,
+  edited_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS replies_suggestion ON replies (suggestion_id, id);
 
