@@ -1,9 +1,9 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-14">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-15">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=2" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
   <span class="section-selector-label">Choose a section</span>
@@ -740,10 +740,10 @@ Uploads files to https://pomf.lain.la if it exceeds Discord limit.
 # Suggestions
 
 ### Suggest something for Fixes
-Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion unless you add a name. Everyone can see the suggestions below and vote on them, and they're marked done once they're in Fixes.
+Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion unless you add a name. Everyone can see the suggestions below and vote on them, and they're marked done once they're in Fixes. When the developer replies to your suggestion, you can answer from the same network you sent it from.
 
 <form class="suggestion-form" id="suggestion-form" data-api="https://aliucord-suggestions.pages.dev" novalidate>
-  <p class="suggestion-warning" role="note"><strong>No NSFW content.</strong> Suggestions or screenshots with NSFW content are deleted, and whoever sent them is banned from sending suggestions.</p>
+  <p class="suggestion-warning" role="note"><strong>No NSFW content.</strong> Suggestions, replies, screenshots or videos with NSFW content are deleted, and whoever sent them is banned from sending suggestions.</p>
   <label class="suggestion-label" for="suggestion-name">Name <span class="suggestion-optional">(optional)</span></label>
   <input class="suggestion-input" id="suggestion-name" name="name" type="text" maxlength="32" autocomplete="nickname" placeholder="Anonymous">
   <label class="suggestion-label" for="suggestion-text">Your suggestion</label>
@@ -753,7 +753,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
     <input class="suggestion-file" id="suggestion-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
     <span class="suggestion-count" id="suggestion-count">0 / 2000</span>
   </div>
-  <p class="suggestion-hint">Up to 3 screenshots.</p>
+  <p class="suggestion-hint">Up to 3 screenshots, 2 log files (.txt or .log) and 1 video (MP4, WebM or MOV, up to 50 MB). Logs are only seen by the developer; everyone can see screenshots and videos.</p>
   <ul class="suggestion-previews" id="suggestion-previews"></ul>
   <div class="suggestion-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="suggestion-actions">
