@@ -37,6 +37,7 @@
   let status = 'open';
   let sort = 'new';
   let next = null;
+  let videosOn = false; // the server says whether it can store videos
   let loadId = 0;
   const attached = []; // { blob, url }
 
@@ -211,7 +212,7 @@
       }));
       logButton.button.disabled = logs.length >= MAX_LOGS;
       logButton.label.textContent = 'Attach logs';
-      videoButton.button.disabled = false;
+      videoButton.button.hidden = !videosOn && !videos.length;
       videoButton.label.textContent = videos.length ? 'Replace video' : 'Add a video';
     }
     render();
@@ -221,6 +222,7 @@
       list,
       get count() { return logs.length + videos.length; },
       get hasVideo() { return videos.length > 0; },
+      refresh: render,
       addTo(data) {
         logs.forEach(file => data.append('logs', file, file.name));
         videos.forEach(file => data.append('videos', file, file.name));
@@ -377,7 +379,7 @@
     body.append(...renderAttachments(item));
     if (item.replies.length) body.append(renderThread(item));
     if (password) body.append(renderAdminActions(item, li));
-    else if (item.can_reply) body.append(renderSenderActions(item));
+    else body.append(renderReplyButton(item));
     return li;
   }
 
@@ -507,40 +509,61 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
   }
 
-  /** The replies under a suggestion: the developer's, and the sender's answers to them. */
+  /** The replies under a suggestion: the developer's and everyone else's. */
   function renderThread(item) {
     const thread = document.createElement('div');
     thread.className = 'suggestion-thread';
     for (const reply of item.replies) {
       const message = document.createElement('div');
-      message.className = 'suggestion-reply' + (reply.from_owner ? '' : ' is-sender');
+      message.className = 'suggestion-reply' + (reply.from_owner ? '' : ' is-visitor');
       const heading = document.createElement('div');
       heading.className = 'suggestion-reply-meta';
       const label = document.createElement('strong');
-      label.textContent = reply.from_owner
-        ? 'Reply from the developer'
-        : item.mine ? 'Your reply' : `Reply from ${item.name || 'the sender'}`;
+      if (reply.from_owner) label.textContent = 'Reply from the developer';
+      else {
+        label.textContent = reply.name || (reply.by_sender ? item.name : '') || 'Anonymous';
+        label.classList.toggle('is-anonymous', label.textContent === 'Anonymous');
+      }
+      heading.append(label);
+      const tags = [];
+      if (reply.by_sender) tags.push('sent the suggestion');
+      if (reply.mine) tags.push('you');
+      if (tags.length) {
+        const tag = document.createElement('span');
+        tag.className = 'suggestion-reply-tag';
+        tag.textContent = tags.join(' · ');
+        heading.append(tag);
+      }
       const time = document.createElement('time');
       time.dateTime = new Date(reply.created_at).toISOString();
       time.textContent = dateFormat.format(reply.created_at);
-      heading.append(label, time);
-      if (password) {
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'suggestion-link';
-        remove.textContent = 'Delete';
-        remove.addEventListener('click', async () => {
-          if (!confirm('Delete this reply?')) return;
-          remove.disabled = true;
-          try {
-            await request(`/replies/${reply.id}`, { method: 'DELETE', admin: true });
-            loadSuggestions();
-          } catch (error) {
-            alert(error.message);
-            remove.disabled = false;
-          }
-        });
-        heading.append(remove);
+      heading.append(time);
+      if (password && reply.id) {
+        const link = (text, question, query) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'suggestion-link';
+          button.textContent = text;
+          button.addEventListener('click', async () => {
+            if (!confirm(question)) return;
+            button.disabled = true;
+            try {
+              await request(`/replies/${reply.id}${query}`, { method: 'DELETE', admin: true });
+              loadSuggestions();
+            } catch (error) {
+              alert(error.message);
+              button.disabled = false;
+            }
+          });
+          return button;
+        };
+        const tools = document.createElement('span');
+        tools.className = 'suggestion-reply-tools';
+        tools.append(link('Delete', 'Delete this reply?', ''));
+        if (!reply.from_owner) {
+          tools.append(link('Delete and ban', 'Delete everything this person sent (suggestions, replies and votes), and ban them from sending more?', '?ban=1'));
+        }
+        heading.append(tools);
       }
       message.append(heading);
       if (reply.text) {
@@ -554,16 +577,25 @@
     return thread;
   }
 
-  /** A box for writing a reply: the site owner's, or the sender's answer. onClose() runs when it is cancelled. */
+  /** A box for writing a reply, the site owner's or anyone's. onClose() runs when it is cancelled. */
   function renderReplyEditor(item, onClose) {
     const editor = document.createElement('form');
     editor.className = 'suggestion-reply-editor';
+    let nameInput = null;
+    if (!password) {
+      nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.className = 'suggestion-input';
+      nameInput.maxLength = 32;
+      nameInput.autocomplete = 'nickname';
+      nameInput.placeholder = 'Name (optional)';
+      nameInput.setAttribute('aria-label', 'Name (optional)');
+      nameInput.value = localStorage.getItem(NAME_KEY) || '';
+    }
     const field = document.createElement('textarea');
     field.rows = 3;
     field.maxLength = MAX_TEXT;
-    field.placeholder = password
-      ? 'Write a reply everyone can see. The sender can answer it.'
-      : 'Answer the developer. Everyone can see your reply.';
+    field.placeholder = password ? 'Write a reply as the developer.' : 'Write a reply. Everyone can see it.';
     field.setAttribute('aria-label', 'Reply');
     const status = document.createElement('p');
     status.className = 'suggestion-status';
@@ -584,7 +616,7 @@
     cancel.textContent = 'Cancel';
     cancel.addEventListener('click', () => { editor.remove(); onClose(); });
     row.append(send, cancel);
-    editor.append(field, tools, files.list, row, status);
+    editor.append(...(nameInput ? [nameInput] : []), field, tools, files.list, row, status);
     editor.addEventListener('submit', async event => {
       event.preventDefault();
       const text = field.value.trim();
@@ -595,11 +627,17 @@
       }
       const data = new FormData();
       data.append('text', text);
+      const name = nameInput ? nameInput.value.trim() : '';
+      if (nameInput) data.append('name', name);
       files.addTo(data);
       send.disabled = cancel.disabled = true;
       setStatus(status, files.hasVideo ? 'Uploading the video…' : 'Sending…');
       try {
         await request(`/suggestions/${item.id}/replies`, { method: 'POST', admin: Boolean(password), body: data });
+        if (nameInput) {
+          if (name) localStorage.setItem(NAME_KEY, name);
+          else localStorage.removeItem(NAME_KEY);
+        }
         loadSuggestions();
       } catch (error) {
         setStatus(status, error.message, 'error');
@@ -609,13 +647,13 @@
     return editor;
   }
 
-  /** The sender's "Reply" button, once the developer has replied to their suggestion. */
-  function renderSenderActions(item) {
+  /** The Reply button under a suggestion, for everyone who isn't managing. */
+  function renderReplyButton(item) {
     const actions = document.createElement('div');
-    actions.className = 'suggestion-admin-actions suggestion-sender-actions';
+    actions.className = 'suggestion-admin-actions suggestion-reply-actions';
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'suggestion-button';
+    button.className = 'suggestion-link';
     button.textContent = 'Reply';
     button.addEventListener('click', () => {
       const editor = renderReplyEditor(item, () => { actions.hidden = false; });
@@ -623,10 +661,7 @@
       actions.after(editor);
       editor.querySelector('textarea').focus();
     });
-    const hint = document.createElement('span');
-    hint.className = 'suggestion-hint';
-    hint.textContent = 'You sent this suggestion, so you can answer the developer.';
-    actions.append(button, hint);
+    actions.append(button);
     return actions;
   }
 
@@ -706,6 +741,10 @@
       if (append) list.append(...items);
       else list.replaceChildren(...items);
       next = page.next;
+      if (videosOn !== Boolean(page.videos)) {
+        videosOn = Boolean(page.videos);
+        formFiles.refresh();
+      }
       moreButton.hidden = !next;
       renderCounts(page.counts);
       const empty = { open: 'No open suggestions right now.', done: 'Nothing is marked done yet.', all: 'No suggestions yet. Be the first!' };

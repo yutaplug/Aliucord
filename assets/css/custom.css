@@ -679,10 +679,13 @@ img, .markdown-body img { max-width: 100%; height: auto; background: transparent
 button.suggestion-log:hover { border-color: var(--accent); }
 .suggestion-log.is-private { color: var(--muted); cursor: default; }
 .suggestion-thread { display: flex; flex-direction: column; gap: 0.5rem; }
-.suggestion-reply.is-sender { margin-left: 1.25rem; border-color: var(--border); border-left-color: var(--muted); background: #ffffff06; }
-.suggestion-reply.is-sender .suggestion-reply-meta strong { color: var(--text); }
-.suggestion-reply-meta .suggestion-link { margin-left: auto; }
+.suggestion-reply.is-visitor { margin-left: 1.25rem; border-color: var(--border); border-left-color: var(--muted); background: #ffffff06; }
+.suggestion-reply.is-visitor .suggestion-reply-meta strong { color: var(--text); }
+.suggestion-reply-meta strong.is-anonymous { color: var(--muted); font-weight: 400; font-style: italic; }
+.suggestion-reply-tag { padding: 0 0.45rem; border-radius: 999px; background: #b5a0ff1f; color: #d4c5ff; font-size: 0.75rem; line-height: 1.6; }
+.suggestion-reply-tools { display: inline-flex; gap: 0.75rem; margin-left: auto; }
+.suggestion-button[hidden] { display: none; }
+.suggestion-reply-editor > .suggestion-input { margin-bottom: 0.5rem; }
 .suggestion-reply-editor .suggestion-toolbar { margin-top: 0.5rem; }
-.suggestion-sender-actions { align-items: center; margin-top: 0.75rem; }
-.suggestion-sender-actions .suggestion-hint { margin: 0; color: var(--muted); font-size: 0.82rem; }
 .suggestion-thread .suggestion-reply + .suggestion-reply { margin-top: 0; }
+.suggestion-reply-actions { margin-top: 0.6rem; }

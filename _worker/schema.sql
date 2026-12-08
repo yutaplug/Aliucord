@@ -43,17 +43,20 @@ CREATE TABLE IF NOT EXISTS votes (
 );
 CREATE INDEX IF NOT EXISTS votes_sender ON votes (sender, created_at);
 
--- Reply threads: the site owner (from_owner 1) and the suggestion's sender (0).
+-- Replies under suggestions: the site owner (from_owner 1) and anyone else (0).
 CREATE TABLE IF NOT EXISTS replies (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   suggestion_id INTEGER NOT NULL REFERENCES suggestions (id) ON DELETE CASCADE,
   from_owner INTEGER NOT NULL CHECK (from_owner IN (0, 1)),
+  -- HMAC of the writer's IP, like suggestions.sender (NULL for the site owner), and the name they gave.
+  sender TEXT,
+  name TEXT,
   text TEXT NOT NULL,
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS replies_suggestion ON replies (suggestion_id, id);
 
--- Log files sent with a suggestion or a sender's reply; only the site owner can download them.
+-- Log files sent with a suggestion or a reply; only the site owner can download them.
 CREATE TABLE IF NOT EXISTS logs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   suggestion_id INTEGER NOT NULL REFERENCES suggestions (id) ON DELETE CASCADE,
@@ -76,3 +79,4 @@ CREATE TABLE IF NOT EXISTS videos (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS videos_suggestion ON videos (suggestion_id);
+CREATE INDEX IF NOT EXISTS replies_sender ON replies (sender, created_at);
