@@ -3,15 +3,15 @@
 //   GET    /suggestions?status=open|done|all&sort=new|top&cursor=<next>  public list, with each one's replies
 //   POST   /suggestions        multipart form: text, name (optional), images (up to 3), logs (up to 2), videos (1), website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
-//   POST   /suggestions/<id>/replies  multipart form: text, logs (up to 2), videos (1). The site owner (Authorization), or the
-//                              suggestion's own sender once the owner has replied
+//   POST   /suggestions/<id>/replies  multipart form: text, name (optional), logs (up to 2), videos (1), website (honeypot).
+//                              Anyone; with the Authorization password it's the site owner's reply
 //   GET    /images/<id>        a screenshot
 //   GET    /logs/<id>          admin: a log file (text/plain, or application/gzip as the browser packed it)
 //   GET    /videos/<id>        a video (from R2; supports Range)
 //   GET    /admin              204 if the Authorization password is right
 //   PATCH  /suggestions/<id>   admin: JSON {"status": "open" | "done"}
-//   DELETE /suggestions/<id>   admin: ?ban=1 also bans the sender and removes all their suggestions and votes
-//   DELETE /replies/<id>       admin
+//   DELETE /suggestions/<id>   admin: ?ban=1 also bans the sender and removes all their suggestions, replies and votes
+//   DELETE /replies/<id>       admin: ?ban=1 also bans the writer and removes everything they sent
 
 const MIN_TEXT = 5;
 const MAX_TEXT = 2000;
@@ -27,6 +27,7 @@ const MAX_LOGS = 2;
 const MAX_LOG_BYTES = 1_500_000; // as stored: the browser gzips logs first, so the text itself can be far larger
 const MAX_LOG_NAME = 100;
 const REPLIES_PER_HOUR = 10;
+const REPLIES_PER_DAY = 40;
 const MAX_VIDEOS = 1;
 const MAX_VIDEO_BYTES = 50_000_000; // stored in R2 (the MEDIA binding), not D1
 
@@ -67,7 +68,7 @@ async function route(request, env) {
     const replyId = parseId(id);
     if (!replyId) return notFound();
     if (!(await isAdmin(request, env))) return json({ error: 'Wrong password.' }, 401);
-    return deleteReply(env, replyId);
+    return deleteReply(url, env, replyId);
   }
   if (resource === 'logs' && id && method === 'GET') {
     const logId = parseId(id);
@@ -139,7 +140,6 @@ async function listSuggestions(request, url, env) {
     replies: [],
     logs: [],
     videos: [],
-    can_reply: false,
     mine: Boolean(mine),
   }));
   if (items.length) {
@@ -148,15 +148,25 @@ async function listSuggestions(request, url, env) {
     const marks = items.map(() => '?').join(',');
     const [{ results: images }, { results: replies }, { results: logs }, { results: videos }] = await env.DB.batch([
       env.DB.prepare(`SELECT id, suggestion_id FROM images WHERE suggestion_id IN (${marks}) ORDER BY id`).bind(...byId.keys()),
-      env.DB.prepare(`SELECT id, suggestion_id, from_owner, text, created_at FROM replies WHERE suggestion_id IN (${marks}) ORDER BY id`)
-        .bind(...byId.keys()),
+      // Like a suggestion's "mine", the writers' hashes are only compared here, never sent.
+      env.DB.prepare('SELECT r.id, r.suggestion_id, r.from_owner, r.name, r.text, r.created_at,' +
+        ' (r.sender = s.sender) AS by_sender, (r.sender = ?) AS mine' +
+        ` FROM replies r JOIN suggestions s ON s.id = r.suggestion_id WHERE r.suggestion_id IN (${marks}) ORDER BY r.id`)
+        .bind(sender, ...byId.keys()),
       env.DB.prepare(`SELECT id, suggestion_id, reply_id, name FROM logs WHERE suggestion_id IN (${marks}) ORDER BY id`).bind(...byId.keys()),
       env.DB.prepare(`SELECT id, suggestion_id, reply_id FROM videos WHERE suggestion_id IN (${marks}) ORDER BY id`).bind(...byId.keys()),
     ]);
     for (const image of images) byId.get(image.suggestion_id)?.images.push(image.id);
     const repliesById = new Map();
-    for (const { suggestion_id: suggestionId, from_owner: fromOwner, ...reply } of replies) {
-      const entry = { ...reply, from_owner: Boolean(fromOwner), logs: [], videos: [] };
+    for (const { suggestion_id: suggestionId, from_owner: fromOwner, by_sender: bySender, mine: ownReply, ...reply } of replies) {
+      const entry = {
+        ...reply,
+        from_owner: Boolean(fromOwner),
+        by_sender: !fromOwner && Boolean(bySender),
+        mine: !fromOwner && Boolean(ownReply),
+        logs: [],
+        videos: [],
+      };
       repliesById.set(reply.id, entry);
       byId.get(suggestionId)?.replies.push(entry);
     }
@@ -170,7 +180,6 @@ async function listSuggestions(request, url, env) {
       const owner = video.reply_id ? repliesById.get(video.reply_id) : byId.get(video.suggestion_id);
       owner?.videos.push(video.id);
     }
-    for (const item of items) item.can_reply = item.mine && item.replies.some(reply => reply.from_owner);
   }
 
   const counts = { open: 0, done: 0 };
@@ -179,6 +188,7 @@ async function listSuggestions(request, url, env) {
     items,
     next: rows.length <= PAGE_SIZE ? null : top ? offset + PAGE_SIZE : items[items.length - 1].id,
     counts,
+    videos: Boolean(env.MEDIA), // whether videos can be sent (they need the R2 bucket)
   }, 200, { 'Cache-Control': 'no-store' });
 }
 
@@ -198,9 +208,7 @@ async function createSuggestion(request, env) {
   if (form.get('website')) return json({ ok: true }, 201);
 
   const text = String(form.get('text') ?? '').replace(/\r\n?/g, '\n').trim();
-  // One line: line breaks and control characters become spaces, invisible
-  // formatting characters go, runs of spaces collapse.
-  const name = String(form.get('name') ?? '').replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ').replace(/\p{Cf}/gu, '').replace(/\s+/g, ' ').trim();
+  const name = cleanName(form.get('name'));
   if ([...name].length > MAX_NAME) return json({ error: `Keep your name under ${MAX_NAME} characters.` }, 400);
   if (text.length < MIN_TEXT) return json({ error: `Write at least ${MIN_TEXT} characters.` }, 400);
   if (text.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters.` }, 400);
@@ -249,21 +257,21 @@ async function createSuggestion(request, env) {
 
 async function addReply(request, env, id) {
   const admin = await isAdmin(request, env);
-  const sender = await senderHash(request, env);
-  const suggestion = await env.DB.prepare('SELECT sender FROM suggestions WHERE id = ?').bind(id).first();
-  if (!suggestion) return notFound();
+  const sender = admin ? null : await senderHash(request, env);
+  const now = Date.now();
+  const [found, banned, recent] = await env.DB.batch([
+    env.DB.prepare('SELECT 1 FROM suggestions WHERE id = ?').bind(id),
+    env.DB.prepare('SELECT 1 FROM bans WHERE sender = ?').bind(sender ?? ''),
+    env.DB.prepare('SELECT COUNT(CASE WHEN created_at > ? THEN 1 END) AS lastHour, COUNT(*) AS lastDay' +
+      ' FROM replies WHERE sender = ? AND created_at > ?').bind(now - HOUR, sender ?? '', now - 24 * HOUR),
+  ]);
+  if (!found.results.length) return notFound();
   if (!admin) {
-    // Only the one who sent the suggestion (the same hashed IP), and only once the site owner has replied.
-    const [banned, answered, recent] = await env.DB.batch([
-      env.DB.prepare('SELECT 1 FROM bans WHERE sender = ?').bind(sender),
-      env.DB.prepare('SELECT 1 FROM replies WHERE suggestion_id = ? AND from_owner = 1').bind(id),
-      env.DB.prepare('SELECT COUNT(*) AS n FROM replies r JOIN suggestions s ON s.id = r.suggestion_id' +
-        ' WHERE s.sender = ? AND r.from_owner = 0 AND r.created_at > ?').bind(sender, Date.now() - HOUR),
-    ]);
     if (banned.results.length) return json({ error: "You can't reply to suggestions." }, 403);
-    if (suggestion.sender !== sender) return json({ error: 'Only the one who sent this suggestion can reply to it.' }, 403);
-    if (!answered.results.length) return json({ error: 'You can reply once the developer has replied.' }, 403);
-    if (recent.results[0].n >= REPLIES_PER_HOUR) return json({ error: 'You replied a lot recently. Try again later.' }, 429);
+    const { lastHour, lastDay } = recent.results[0];
+    if (lastHour >= REPLIES_PER_HOUR || lastDay >= REPLIES_PER_DAY) {
+      return json({ error: 'You replied a lot recently. Try again later.' }, 429);
+    }
   }
 
   let form;
@@ -272,20 +280,23 @@ async function addReply(request, env, id) {
   } catch {
     return json({ error: 'The reply could not be read. Try again.' }, 400);
   }
+  // Bots fill in every field, people never see this one.
+  if (form.get('website')) return json({ ok: true }, 201);
   const text = String(form.get('text') ?? '').replace(/\r\n?/g, '\n').trim();
+  const name = admin ? '' : cleanName(form.get('name'));
+  if ([...name].length > MAX_NAME) return json({ error: `Keep your name under ${MAX_NAME} characters.` }, 400);
+  if (text.length > MAX_TEXT) return json({ error: `Keep the reply under ${MAX_TEXT} characters.` }, 400);
   const attachments = await readAttachments(form, env);
   if (attachments.error) return attachments.error;
   if (!text && !attachments.logs.length && !attachments.videos.length) return json({ error: 'Write a reply or attach a file.' }, 400);
-  if (text.length > MAX_TEXT) return json({ error: `Keep the reply under ${MAX_TEXT} characters.` }, 400);
 
-  const now = Date.now();
   const videos = await storeVideos(env, attachments.videos);
   if (videos.error) return videos.error;
   const newest = '(SELECT MAX(id) FROM replies)';
   try {
     const [inserted] = await env.DB.batch([
-      env.DB.prepare('INSERT INTO replies (suggestion_id, from_owner, text, created_at) VALUES (?, ?, ?, ?) RETURNING id')
-        .bind(id, admin ? 1 : 0, text, now),
+      env.DB.prepare('INSERT INTO replies (suggestion_id, from_owner, sender, name, text, created_at) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
+        .bind(id, admin ? 1 : 0, sender, name || null, text, now),
       ...attachmentRows(env, String(id), newest, attachments.logs, videos.stored, now),
     ]);
     return json({ id: inserted.results[0].id }, 201);
@@ -293,6 +304,11 @@ async function addReply(request, env, id) {
     await removeVideos(env, videos.stored.map(video => video.key));
     throw error;
   }
+}
+
+/** A name as shown: one line, without control or invisible formatting characters, spaces collapsed. */
+function cleanName(raw) {
+  return String(raw ?? '').replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ').replace(/\p{Cf}/gu, '').replace(/\s+/g, ' ').trim();
 }
 
 /** The logs and videos in a form, checked, or { error } with the response to send. */
@@ -426,44 +442,57 @@ async function vote(request, env, id) {
 async function deleteSuggestion(url, env, id) {
   const row = await env.DB.prepare('SELECT sender FROM suggestions WHERE id = ?').bind(id).first();
   if (!row) return notFound();
-  // Everything that belongs to the suggestions going away; R2 holds the videos, so they're removed there too.
-  const ban = url.searchParams.get('ban') === '1';
-  const which = ban ? 'SELECT id FROM suggestions WHERE sender = ?' : 'SELECT ?';
-  const key = ban ? row.sender : id;
-  const { results: videoRows } = await env.DB.prepare(`SELECT key FROM videos WHERE suggestion_id IN (${which})`).bind(key).all();
-  const children = ['images', 'logs', 'videos', 'replies'].map(table =>
-    env.DB.prepare(`DELETE FROM ${table} WHERE suggestion_id IN (${which})`).bind(key));
-  let deleted;
-  if (ban) {
-    const results = await env.DB.batch([
-      env.DB.prepare('INSERT OR IGNORE INTO bans (sender, created_at) VALUES (?, ?)').bind(row.sender, Date.now()),
-      ...children,
-      env.DB.prepare('DELETE FROM votes WHERE sender = ? OR suggestion_id IN (SELECT id FROM suggestions WHERE sender = ?)').bind(row.sender, row.sender),
-      env.DB.prepare('DELETE FROM suggestions WHERE sender = ?').bind(row.sender),
-    ]);
-    deleted = results[results.length - 1].meta.changes;
-  } else {
-    await env.DB.batch([
-      ...children,
-      env.DB.prepare('DELETE FROM votes WHERE suggestion_id = ?').bind(id),
-      env.DB.prepare('DELETE FROM suggestions WHERE id = ?').bind(id),
-    ]);
-    deleted = 1;
-  }
+  if (url.searchParams.get('ban') === '1') return json({ deleted: await banSender(env, row.sender) });
+  // R2 holds the videos, so they're removed there too.
+  const { results: videoRows } = await env.DB.prepare('SELECT key FROM videos WHERE suggestion_id = ?').bind(id).all();
+  await env.DB.batch([
+    ...['images', 'logs', 'videos', 'replies', 'votes'].map(table =>
+      env.DB.prepare(`DELETE FROM ${table} WHERE suggestion_id = ?`).bind(id)),
+    env.DB.prepare('DELETE FROM suggestions WHERE id = ?').bind(id),
+  ]);
   await removeVideos(env, videoRows.map(video => video.key));
-  return json({ deleted });
+  return json({ deleted: 1 });
 }
 
-async function deleteReply(env, id) {
+async function deleteReply(url, env, id) {
+  const row = await env.DB.prepare('SELECT sender FROM replies WHERE id = ?').bind(id).first();
+  if (!row) return notFound();
+  if (url.searchParams.get('ban') === '1' && row.sender) {
+    await banSender(env, row.sender);
+    return new Response(null, { status: 204 });
+  }
   const { results: videoRows } = await env.DB.prepare('SELECT key FROM videos WHERE reply_id = ?').bind(id).all();
-  const [, , removed] = await env.DB.batch([
+  await env.DB.batch([
     env.DB.prepare('DELETE FROM logs WHERE reply_id = ?').bind(id),
     env.DB.prepare('DELETE FROM videos WHERE reply_id = ?').bind(id),
     env.DB.prepare('DELETE FROM replies WHERE id = ?').bind(id),
   ]);
-  if (!removed.meta.changes) return notFound();
   await removeVideos(env, videoRows.map(video => video.key));
   return new Response(null, { status: 204 });
+}
+
+/**
+ * Bans [sender] and removes everything they sent: their suggestions (with everything under them), their
+ * replies anywhere and their votes. Returns how many suggestions went.
+ */
+async function banSender(env, sender) {
+  const theirs = 'SELECT id FROM suggestions WHERE sender = ?';
+  const theirReplies = 'SELECT id FROM replies WHERE sender = ?';
+  const { results: videoRows } = await env.DB
+    .prepare(`SELECT key FROM videos WHERE suggestion_id IN (${theirs}) OR reply_id IN (${theirReplies})`)
+    .bind(sender, sender)
+    .all();
+  const results = await env.DB.batch([
+    env.DB.prepare('INSERT OR IGNORE INTO bans (sender, created_at) VALUES (?, ?)').bind(sender, Date.now()),
+    ...['logs', 'videos'].map(table => env.DB
+      .prepare(`DELETE FROM ${table} WHERE suggestion_id IN (${theirs}) OR reply_id IN (${theirReplies})`).bind(sender, sender)),
+    env.DB.prepare(`DELETE FROM images WHERE suggestion_id IN (${theirs})`).bind(sender),
+    env.DB.prepare(`DELETE FROM replies WHERE sender = ? OR suggestion_id IN (${theirs})`).bind(sender, sender),
+    env.DB.prepare(`DELETE FROM votes WHERE sender = ? OR suggestion_id IN (${theirs})`).bind(sender, sender),
+    env.DB.prepare('DELETE FROM suggestions WHERE sender = ?').bind(sender),
+  ]);
+  await removeVideos(env, videoRows.map(video => video.key));
+  return results[results.length - 1].meta.changes;
 }
 
 async function getImage(env, id) {

@@ -19,8 +19,9 @@ database_id = "041eb061-c61a-46ab-a6e9-d72f801c64f2"
 #   ADMIN_PASSWORD  the password for managing suggestions on the site
 #   IP_SALT         random text used to hash senders' IPs for rate limits and bans
 
-# Videos sent with suggestions and replies (too large for D1). Create the bucket once with
-# `npx wrangler@4 r2 bucket create aliucord-suggestions-media`. Without it, videos are refused.
-[[r2_buckets]]
-binding = "MEDIA"
-bucket_name = "aliucord-suggestions-media"
+# Videos sent with suggestions and replies (too large for D1). Off until R2 is enabled on the Cloudflare
+# account (dashboard): then create the bucket with `npx wrangler@4 r2 bucket create aliucord-suggestions-media`,
+# uncomment these lines and deploy. Without it, the site hides the video button.
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "aliucord-suggestions-media"
