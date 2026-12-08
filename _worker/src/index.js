@@ -3,7 +3,7 @@
 //   GET    /suggestions?status=open|done|all&sort=new|top&cursor=<next>  public list, with each one's replies
 //   POST   /suggestions        multipart form: text, name (optional), images (up to 3), logs (up to 2), videos (1), website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
-//   POST   /suggestions/<id>/replies  multipart form: text, name (optional), logs (up to 2), videos (1), website (honeypot).
+//   POST   /suggestions/<id>/replies  multipart form: text, name (optional), images (up to 3), logs (up to 2), videos (1), website (honeypot).
 //                              Anyone; with the Authorization password it's the site owner's reply
 //   GET    /images/<id>        a screenshot
 //   GET    /logs/<id>          admin: a log file (text/plain, or application/gzip as the browser packed it)
@@ -153,7 +153,7 @@ async function listSuggestions(request, url, env) {
     const byId = new Map(items.map(item => [item.id, item]));
     const marks = items.map(() => '?').join(',');
     const [{ results: images }, { results: replies }, { results: logs }, { results: videos }] = await env.DB.batch([
-      env.DB.prepare(`SELECT id, suggestion_id FROM images WHERE suggestion_id IN (${marks}) ORDER BY id`).bind(...byId.keys()),
+      env.DB.prepare(`SELECT id, suggestion_id, reply_id FROM images WHERE suggestion_id IN (${marks}) ORDER BY id`).bind(...byId.keys()),
       // Like a suggestion's "mine", the writers' hashes are only compared here, never sent.
       env.DB.prepare('SELECT r.id, r.suggestion_id, r.from_owner, r.name, r.text, r.created_at, r.edited_at,' +
         ' (r.sender = s.sender) AS by_sender, (r.sender = ?) AS mine' +
@@ -162,7 +162,6 @@ async function listSuggestions(request, url, env) {
       env.DB.prepare(`SELECT id, suggestion_id, reply_id, name FROM logs WHERE suggestion_id IN (${marks}) ORDER BY id`).bind(...byId.keys()),
       env.DB.prepare(`SELECT id, suggestion_id, reply_id FROM videos WHERE suggestion_id IN (${marks}) ORDER BY id`).bind(...byId.keys()),
     ]);
-    for (const image of images) byId.get(image.suggestion_id)?.images.push(image.id);
     const repliesById = new Map();
     for (const { suggestion_id: suggestionId, from_owner: fromOwner, by_sender: bySender, mine: ownReply, ...reply } of replies) {
       const entry = {
@@ -170,11 +169,16 @@ async function listSuggestions(request, url, env) {
         from_owner: Boolean(fromOwner),
         by_sender: !fromOwner && Boolean(bySender),
         mine: !fromOwner && Boolean(ownReply),
+        images: [],
         logs: [],
         videos: [],
       };
       repliesById.set(reply.id, entry);
       byId.get(suggestionId)?.replies.push(entry);
+    }
+    for (const image of images) {
+      const owner = image.reply_id ? repliesById.get(image.reply_id) : byId.get(image.suggestion_id);
+      owner?.images.push(image.id);
     }
     // Everyone sees that logs were sent; only the site owner sees their names and can download them.
     for (const log of logs) {
@@ -219,16 +223,6 @@ async function createSuggestion(request, env) {
   if (text.length < MIN_TEXT) return json({ error: `Write at least ${MIN_TEXT} characters.` }, 400);
   if (text.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters.` }, 400);
 
-  const files = form.getAll('images').filter(file => typeof file === 'object' && file.size > 0);
-  if (files.length > MAX_IMAGES) return json({ error: `Add at most ${MAX_IMAGES} screenshots.` }, 400);
-  const images = [];
-  for (const file of files) {
-    if (file.size > MAX_IMAGE_BYTES) return json({ error: 'A screenshot is too large.' }, 400);
-    const data = await file.arrayBuffer();
-    const type = imageType(new Uint8Array(data));
-    if (!type) return json({ error: 'Screenshots must be PNG, JPEG, WebP or GIF images.' }, 400);
-    images.push({ type, data });
-  }
   const attachments = await readAttachments(form, env);
   if (attachments.error) return attachments.error;
 
@@ -249,10 +243,7 @@ async function createSuggestion(request, env) {
     const [inserted] = await env.DB.batch([
       env.DB.prepare("INSERT INTO suggestions (text, name, status, created_at, sender) VALUES (?, ?, 'open', ?, ?) RETURNING id")
         .bind(text, name || null, now, sender),
-      ...images.map(image => env.DB
-        .prepare(`INSERT INTO images (suggestion_id, type, data) VALUES (${newest}, ?, ?)`)
-        .bind(image.type, image.data)),
-      ...attachmentRows(env, newest, null, attachments.logs, videos.stored, now),
+      ...attachmentRows(env, newest, null, attachments, videos.stored, now),
     ]);
     return json({ id: inserted.results[0].id }, 201);
   } catch (error) {
@@ -294,7 +285,9 @@ async function addReply(request, env, id) {
   if (text.length > MAX_TEXT) return json({ error: `Keep the reply under ${MAX_TEXT} characters.` }, 400);
   const attachments = await readAttachments(form, env);
   if (attachments.error) return attachments.error;
-  if (!text && !attachments.logs.length && !attachments.videos.length) return json({ error: 'Write a reply or attach a file.' }, 400);
+  if (!text && !attachments.images.length && !attachments.logs.length && !attachments.videos.length) {
+    return json({ error: 'Write a reply or attach a file.' }, 400);
+  }
 
   const videos = await storeVideos(env, attachments.videos);
   if (videos.error) return videos.error;
@@ -303,7 +296,7 @@ async function addReply(request, env, id) {
     const [inserted] = await env.DB.batch([
       env.DB.prepare('INSERT INTO replies (suggestion_id, from_owner, sender, name, text, created_at) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
         .bind(id, admin ? 1 : 0, sender, name || null, text, now),
-      ...attachmentRows(env, String(id), newest, attachments.logs, videos.stored, now),
+      ...attachmentRows(env, String(id), newest, attachments, videos.stored, now),
     ]);
     return json({ id: inserted.results[0].id }, 201);
   } catch (error) {
@@ -317,8 +310,19 @@ function cleanName(raw) {
   return String(raw ?? '').replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ').replace(/\p{Cf}/gu, '').replace(/\s+/g, ' ').trim();
 }
 
-/** The logs and videos in a form, checked, or { error } with the response to send. */
+/** The screenshots, logs and videos in a form, checked, or { error } with the response to send. */
 async function readAttachments(form, env) {
+  const imageFiles = form.getAll('images').filter(file => typeof file === 'object' && file.size > 0);
+  if (imageFiles.length > MAX_IMAGES) return { error: json({ error: `Add at most ${MAX_IMAGES} screenshots.` }, 400) };
+  const images = [];
+  for (const file of imageFiles) {
+    if (file.size > MAX_IMAGE_BYTES) return { error: json({ error: 'A screenshot is too large.' }, 400) };
+    const data = await file.arrayBuffer();
+    const type = imageType(new Uint8Array(data));
+    if (!type) return { error: json({ error: 'Screenshots must be PNG, JPEG, WebP or GIF images.' }, 400) };
+    images.push({ type, data });
+  }
+
   const logFiles = form.getAll('logs').filter(file => typeof file === 'object' && file.size > 0);
   if (logFiles.length > MAX_LOGS) return { error: json({ error: `Attach at most ${MAX_LOGS} log files.` }, 400) };
   const logs = [];
@@ -344,7 +348,7 @@ async function readAttachments(form, env) {
     if (!type) return { error: json({ error: 'Videos must be MP4, WebM or MOV files.' }, 400) };
     videos.push({ file, type });
   }
-  return { logs, videos };
+  return { images, logs, videos };
 }
 
 /** Puts [videos] in R2 under new keys. { stored: [{ key, type, size }] }, or { error } if one couldn't be saved. */
@@ -373,10 +377,16 @@ async function removeVideos(env, keys) {
   }
 }
 
-/** The rows for a message's logs and videos. [suggestion] and [reply] are SQL values (a number or a subquery). */
-function attachmentRows(env, suggestion, reply, logs, videos, now) {
+/**
+ * The rows for a message's screenshots and logs (from readAttachments) and [videos] (as stored in R2).
+ * [suggestion] and [reply] are SQL values (a number or a subquery).
+ */
+function attachmentRows(env, suggestion, reply, { images, logs }, videos, now) {
   const replyValue = reply ?? 'NULL';
   return [
+    ...images.map(image => env.DB
+      .prepare(`INSERT INTO images (suggestion_id, reply_id, type, data) VALUES (${suggestion}, ${replyValue}, ?, ?)`)
+      .bind(image.type, image.data)),
     ...logs.map(log => env.DB
       .prepare(`INSERT INTO logs (suggestion_id, reply_id, name, type, data, created_at) VALUES (${suggestion}, ${replyValue}, ?, ?, ?, ?)`)
       .bind(log.name, log.type, log.data, now)),
@@ -439,7 +449,8 @@ async function editReply(request, env, id) {
   }
   if (typeof body?.text !== 'string') return json({ error: 'Invalid reply.' }, 400);
   const row = await env.DB.prepare('SELECT from_owner, sender, text,' +
-    ' (SELECT COUNT(*) FROM logs WHERE reply_id = r.id) + (SELECT COUNT(*) FROM videos WHERE reply_id = r.id) AS files' +
+    ' (SELECT COUNT(*) FROM images WHERE reply_id = r.id) + (SELECT COUNT(*) FROM logs WHERE reply_id = r.id)' +
+    ' + (SELECT COUNT(*) FROM videos WHERE reply_id = r.id) AS files' +
     ' FROM replies r WHERE id = ?').bind(id).first();
   if (!row) return notFound();
   const admin = await isAdmin(request, env);
@@ -523,6 +534,7 @@ async function deleteReply(url, env, id) {
   }
   const { results: videoRows } = await env.DB.prepare('SELECT key FROM videos WHERE reply_id = ?').bind(id).all();
   await env.DB.batch([
+    env.DB.prepare('DELETE FROM images WHERE reply_id = ?').bind(id),
     env.DB.prepare('DELETE FROM logs WHERE reply_id = ?').bind(id),
     env.DB.prepare('DELETE FROM videos WHERE reply_id = ?').bind(id),
     env.DB.prepare('DELETE FROM replies WHERE id = ?').bind(id),
@@ -544,9 +556,8 @@ async function banSender(env, sender) {
     .all();
   const results = await env.DB.batch([
     env.DB.prepare('INSERT OR IGNORE INTO bans (sender, created_at) VALUES (?, ?)').bind(sender, Date.now()),
-    ...['logs', 'videos'].map(table => env.DB
+    ...['images', 'logs', 'videos'].map(table => env.DB
       .prepare(`DELETE FROM ${table} WHERE suggestion_id IN (${theirs}) OR reply_id IN (${theirReplies})`).bind(sender, sender)),
-    env.DB.prepare(`DELETE FROM images WHERE suggestion_id IN (${theirs})`).bind(sender),
     env.DB.prepare(`DELETE FROM replies WHERE sender = ? OR suggestion_id IN (${theirs})`).bind(sender, sender),
     env.DB.prepare(`DELETE FROM votes WHERE sender = ? OR suggestion_id IN (${theirs})`).bind(sender, sender),
     env.DB.prepare('DELETE FROM suggestions WHERE sender = ?').bind(sender),
