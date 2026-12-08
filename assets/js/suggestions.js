@@ -9,6 +9,9 @@
   const MAX_BYTES = 1_500_000;
   const MAX_TEXT = 2000;
   const MIN_TEXT = 5;
+  const MAX_LOGS = 2;
+  const MAX_LOG_BYTES = 1_500_000; // after gzip, as the server stores it
+  const MAX_VIDEO_BYTES = 50_000_000;
   const ADMIN_KEY = 'suggestions-admin';
   const NAME_KEY = 'suggestions-name';
 
@@ -96,6 +99,144 @@
     }
   }
 
+  const LOG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
+  const VIDEO_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="12" x="2" y="6" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>';
+
+  // Logs are gzipped in the browser (text shrinks about tenfold), so long logs still fit.
+  async function packLog(file) {
+    if (typeof CompressionStream === 'undefined') return file;
+    const packed = await new Response(file.stream().pipeThrough(new CompressionStream('gzip'))).blob();
+    return new File([packed], `${file.name}.gz`, { type: 'application/gzip' });
+  }
+
+  function sizeText(bytes) {
+    return bytes >= 1_000_000 ? `${(bytes / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1000))} KB`;
+  }
+
+  /**
+   * "Attach logs" and "Add a video" buttons with the list of picked files, for the suggestion form and the
+   * reply box. report(message) shows a problem (or '' to clear it); addTo(formData) adds the files.
+   */
+  function attachmentPicker(report) {
+    const logs = []; // File, gzipped when the browser can, with shownName and shownSize
+    const videos = []; // File
+    const makeButton = (icon, accept, multiple, onFiles) => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.className = 'suggestion-file';
+      input.accept = accept;
+      input.multiple = multiple;
+      input.tabIndex = -1;
+      input.setAttribute('aria-hidden', 'true');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'suggestion-button';
+      button.innerHTML = icon;
+      const label = document.createElement('span');
+      button.append(label);
+      button.addEventListener('click', () => input.click());
+      input.addEventListener('change', async () => {
+        const files = [...input.files];
+        input.value = '';
+        report('');
+        button.disabled = true;
+        try {
+          await onFiles(files);
+        } finally {
+          render();
+        }
+      });
+      return { button, input, label };
+    };
+    const logButton = makeButton(LOG_ICON, '.txt,.log,text/plain', true, async files => {
+      for (const file of files) {
+        if (logs.length >= MAX_LOGS) {
+          report(`You can attach up to ${MAX_LOGS} log files.`);
+          break;
+        }
+        if (!/\.(txt|log)$/i.test(file.name) && file.type !== 'text/plain') {
+          report(`${file.name} isn't a .txt or .log file.`);
+          continue;
+        }
+        const packed = await packLog(file).catch(() => file);
+        if (packed.size > MAX_LOG_BYTES) {
+          report(`${file.name} is too large.`);
+          continue;
+        }
+        packed.shownName = file.name;
+        packed.shownSize = file.size;
+        logs.push(packed);
+      }
+    });
+    const videoButton = makeButton(VIDEO_ICON, 'video/mp4,video/webm,video/quicktime', false, async ([file]) => {
+      if (!file) return;
+      if (!/^video\/(mp4|webm|quicktime)$/.test(file.type) && !/\.(mp4|m4v|webm|mov)$/i.test(file.name)) {
+        report(`${file.name} isn't an MP4, WebM or MOV video.`);
+        return;
+      }
+      if (file.size > MAX_VIDEO_BYTES) {
+        report(`Videos can be up to ${MAX_VIDEO_BYTES / 1_000_000} MB. Try a shorter recording.`);
+        return;
+      }
+      videos.splice(0, videos.length, file);
+    });
+    const list = document.createElement('ul');
+    list.className = 'suggestion-files';
+
+    function render() {
+      const entries = [
+        ...videos.map(file => ({ file, icon: VIDEO_ICON, name: file.name, size: file.size, from: videos })),
+        ...logs.map(file => ({ file, icon: LOG_ICON, name: file.shownName, size: file.shownSize, from: logs })),
+      ];
+      list.replaceChildren(...entries.map(entry => {
+        const item = document.createElement('li');
+        item.innerHTML = entry.icon;
+        const name = document.createElement('span');
+        name.className = 'suggestion-file-name';
+        name.textContent = entry.name;
+        const size = document.createElement('span');
+        size.className = 'suggestion-file-size';
+        size.textContent = sizeText(entry.size);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'suggestion-file-remove';
+        remove.setAttribute('aria-label', `Remove ${entry.name}`);
+        remove.textContent = '×';
+        remove.addEventListener('click', () => {
+          entry.from.splice(entry.from.indexOf(entry.file), 1);
+          render();
+        });
+        item.append(name, size, remove);
+        return item;
+      }));
+      logButton.button.disabled = logs.length >= MAX_LOGS;
+      logButton.label.textContent = 'Attach logs';
+      videoButton.button.disabled = false;
+      videoButton.label.textContent = videos.length ? 'Replace video' : 'Add a video';
+    }
+    render();
+
+    return {
+      buttons: [logButton.button, logButton.input, videoButton.button, videoButton.input],
+      list,
+      get count() { return logs.length + videos.length; },
+      get hasVideo() { return videos.length > 0; },
+      addTo(data) {
+        logs.forEach(file => data.append('logs', file, file.name));
+        videos.forEach(file => data.append('videos', file, file.name));
+      },
+      clear() {
+        logs.length = 0;
+        videos.length = 0;
+        render();
+      },
+    };
+  }
+
+  const formFiles = attachmentPicker(message => setStatus(formStatus, message, message ? 'error' : undefined));
+  fileInput.after(...formFiles.buttons);
+  previews.after(formFiles.list);
+
   function renderPreviews() {
     previews.replaceChildren(...attached.map((image, index) => {
       const item = document.createElement('li');
@@ -156,9 +297,10 @@
     attached.forEach((image, index) => {
       data.append('images', image.blob, `screenshot-${index + 1}.${image.blob.type.split('/')[1]}`);
     });
+    formFiles.addTo(data);
 
     submitButton.disabled = true;
-    setStatus(formStatus, 'Sending…');
+    setStatus(formStatus, formFiles.hasVideo ? 'Uploading the video…' : 'Sending…');
     try {
       await request('/suggestions', { method: 'POST', body: data });
       if (name) localStorage.setItem(NAME_KEY, name);
@@ -167,6 +309,7 @@
       updateCounter();
       attached.splice(0).forEach(image => URL.revokeObjectURL(image.url));
       renderPreviews();
+      formFiles.clear();
       setStatus(formStatus, 'Thanks! Your suggestion was sent.', 'success');
       selectTab('open');
     } catch (error) {
@@ -181,6 +324,8 @@
   const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
 
   function renderSuggestion(item) {
+    // The API before reply threads sent one owner reply as item.reply.
+    item.replies ??= item.reply ? [{ id: 0, from_owner: true, text: item.reply, created_at: item.reply_at ?? item.created_at, logs: [], videos: [] }] : [];
     const li = document.createElement('li');
     li.className = 'suggestion';
     li.dataset.id = item.id;
@@ -229,8 +374,10 @@
       body.append(images);
     }
 
-    if (item.reply) body.append(renderReply(item));
+    body.append(...renderAttachments(item));
+    if (item.replies.length) body.append(renderThread(item));
     if (password) body.append(renderAdminActions(item, li));
+    else if (item.can_reply) body.append(renderSenderActions(item));
     return li;
   }
 
@@ -283,65 +430,204 @@
     return box;
   }
 
-  function renderReply(item) {
-    const reply = document.createElement('div');
-    reply.className = 'suggestion-reply';
-    const heading = document.createElement('div');
-    heading.className = 'suggestion-reply-meta';
-    const label = document.createElement('strong');
-    label.textContent = 'Reply from the developer';
-    heading.append(label);
-    if (item.reply_at) {
-      const time = document.createElement('time');
-      time.dateTime = new Date(item.reply_at).toISOString();
-      time.textContent = dateFormat.format(item.reply_at);
-      heading.append(time);
+  /** A message's videos (played in place) and logs (only the site owner gets their names and can open them). */
+  function renderAttachments(entry) {
+    const parts = [];
+    if (entry.videos?.length) {
+      const box = document.createElement('div');
+      box.className = 'suggestion-videos';
+      entry.videos.forEach(id => {
+        const video = document.createElement('video');
+        video.src = `${api}/videos/${id}`;
+        video.controls = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+        box.append(video);
+      });
+      parts.push(box);
     }
-    const text = document.createElement('p');
-    text.textContent = item.reply;
-    reply.append(heading, text);
-    return reply;
+    if (entry.logs?.length) {
+      const box = document.createElement('div');
+      box.className = 'suggestion-logs';
+      const openable = entry.logs.filter(log => log.id);
+      if (password && openable.length) {
+        openable.forEach(log => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'suggestion-log';
+          button.innerHTML = LOG_ICON;
+          button.append(log.name);
+          button.addEventListener('click', async () => {
+            button.disabled = true;
+            try {
+              await openLog(log);
+            } catch (error) {
+              alert(error.message);
+            } finally {
+              button.disabled = false;
+            }
+          });
+          box.append(button);
+        });
+      } else {
+        const note = document.createElement('span');
+        note.className = 'suggestion-log is-private';
+        note.innerHTML = LOG_ICON;
+        const count = entry.logs.length;
+        note.append(`${count} log file${count === 1 ? '' : 's'} attached (only the developer can open them)`);
+        box.append(note);
+      }
+      parts.push(box);
+    }
+    return parts;
   }
 
-  function renderReplyEditor(item, actions) {
+  // Logs need the password, so they're fetched here and shown from a blob instead of linked.
+  async function openLog(log) {
+    let response;
+    try {
+      response = await fetch(`${api}/logs/${log.id}`, { headers: { Authorization: 'Bearer ' + password } });
+    } catch {
+      throw new Error("Couldn't reach the server. Check your connection and try again.");
+    }
+    if (response.status === 401) {
+      logOut();
+      throw new Error('Your password was wrong or changed. Log in again.');
+    }
+    if (!response.ok) throw new Error("Couldn't open the log.");
+    let blob = await response.blob();
+    if (response.headers.get('Content-Type') === 'application/gzip') {
+      if (typeof DecompressionStream === 'undefined') throw new Error("This browser can't unpack the log.");
+      blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([blob], { type: 'text/plain' }));
+    link.download = log.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+  }
+
+  /** The replies under a suggestion: the developer's, and the sender's answers to them. */
+  function renderThread(item) {
+    const thread = document.createElement('div');
+    thread.className = 'suggestion-thread';
+    for (const reply of item.replies) {
+      const message = document.createElement('div');
+      message.className = 'suggestion-reply' + (reply.from_owner ? '' : ' is-sender');
+      const heading = document.createElement('div');
+      heading.className = 'suggestion-reply-meta';
+      const label = document.createElement('strong');
+      label.textContent = reply.from_owner
+        ? 'Reply from the developer'
+        : item.mine ? 'Your reply' : `Reply from ${item.name || 'the sender'}`;
+      const time = document.createElement('time');
+      time.dateTime = new Date(reply.created_at).toISOString();
+      time.textContent = dateFormat.format(reply.created_at);
+      heading.append(label, time);
+      if (password) {
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'suggestion-link';
+        remove.textContent = 'Delete';
+        remove.addEventListener('click', async () => {
+          if (!confirm('Delete this reply?')) return;
+          remove.disabled = true;
+          try {
+            await request(`/replies/${reply.id}`, { method: 'DELETE', admin: true });
+            loadSuggestions();
+          } catch (error) {
+            alert(error.message);
+            remove.disabled = false;
+          }
+        });
+        heading.append(remove);
+      }
+      message.append(heading);
+      if (reply.text) {
+        const text = document.createElement('p');
+        text.textContent = reply.text;
+        message.append(text);
+      }
+      message.append(...renderAttachments(reply));
+      thread.append(message);
+    }
+    return thread;
+  }
+
+  /** A box for writing a reply: the site owner's, or the sender's answer. onClose() runs when it is cancelled. */
+  function renderReplyEditor(item, onClose) {
     const editor = document.createElement('form');
     editor.className = 'suggestion-reply-editor';
     const field = document.createElement('textarea');
     field.rows = 3;
     field.maxLength = MAX_TEXT;
-    field.placeholder = 'Write a reply everyone can see';
-    field.value = item.reply || '';
+    field.placeholder = password
+      ? 'Write a reply everyone can see. The sender can answer it.'
+      : 'Answer the developer. Everyone can see your reply.';
     field.setAttribute('aria-label', 'Reply');
+    const status = document.createElement('p');
+    status.className = 'suggestion-status';
+    status.setAttribute('role', 'status');
+    const files = attachmentPicker(message => setStatus(status, message, message ? 'error' : undefined));
+    const tools = document.createElement('div');
+    tools.className = 'suggestion-toolbar';
+    tools.append(...files.buttons);
     const row = document.createElement('div');
     row.className = 'suggestion-admin-actions';
-    const save = document.createElement('button');
-    save.type = 'submit';
-    save.className = 'suggestion-button suggestion-button-primary';
-    save.textContent = 'Save reply';
+    const send = document.createElement('button');
+    send.type = 'submit';
+    send.className = 'suggestion-button suggestion-button-primary';
+    send.textContent = 'Send reply';
     const cancel = document.createElement('button');
     cancel.type = 'button';
     cancel.className = 'suggestion-button';
     cancel.textContent = 'Cancel';
-    cancel.addEventListener('click', () => { editor.remove(); actions.hidden = false; });
-    row.append(save, cancel);
-    editor.append(field, row);
+    cancel.addEventListener('click', () => { editor.remove(); onClose(); });
+    row.append(send, cancel);
+    editor.append(field, tools, files.list, row, status);
     editor.addEventListener('submit', async event => {
       event.preventDefault();
-      save.disabled = cancel.disabled = true;
+      const text = field.value.trim();
+      if (!text && !files.count) {
+        setStatus(status, 'Write a reply or attach a file.', 'error');
+        field.focus();
+        return;
+      }
+      const data = new FormData();
+      data.append('text', text);
+      files.addTo(data);
+      send.disabled = cancel.disabled = true;
+      setStatus(status, files.hasVideo ? 'Uploading the video…' : 'Sending…');
       try {
-        await request(`/suggestions/${item.id}`, {
-          method: 'PATCH',
-          admin: true,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ reply: field.value.trim() || null }),
-        });
+        await request(`/suggestions/${item.id}/replies`, { method: 'POST', admin: Boolean(password), body: data });
         loadSuggestions();
       } catch (error) {
-        alert(error.message);
-        save.disabled = cancel.disabled = false;
+        setStatus(status, error.message, 'error');
+        send.disabled = cancel.disabled = false;
       }
     });
     return editor;
+  }
+
+  /** The sender's "Reply" button, once the developer has replied to their suggestion. */
+  function renderSenderActions(item) {
+    const actions = document.createElement('div');
+    actions.className = 'suggestion-admin-actions suggestion-sender-actions';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'suggestion-button';
+    button.textContent = 'Reply';
+    button.addEventListener('click', () => {
+      const editor = renderReplyEditor(item, () => { actions.hidden = false; });
+      actions.hidden = true;
+      actions.after(editor);
+      editor.querySelector('textarea').focus();
+    });
+    const hint = document.createElement('span');
+    hint.className = 'suggestion-hint';
+    hint.textContent = 'You sent this suggestion, so you can answer the developer.';
+    actions.append(button, hint);
+    return actions;
   }
 
   function renderAdminActions(item, li) {
@@ -366,8 +652,8 @@
     };
     const nextStatus = item.status === 'done' ? 'open' : 'done';
     actions.append(
-      button(item.reply ? 'Edit reply' : 'Reply', '', async () => {
-        const editor = renderReplyEditor(item, actions);
+      button('Reply', '', async () => {
+        const editor = renderReplyEditor(item, () => { actions.hidden = false; });
         actions.hidden = true;
         actions.after(editor);
         editor.querySelector('textarea').focus();
@@ -414,7 +700,7 @@
     try {
       const query = new URLSearchParams({ status, sort });
       if (append && next) query.set('cursor', next);
-      const page = await request(`/suggestions?${query}`);
+      const page = await request(`/suggestions?${query}`, { admin: Boolean(password) }); // the owner also gets log names
       if (id !== loadId) return;
       const items = page.items.map(renderSuggestion);
       if (append) list.append(...items);
@@ -457,7 +743,7 @@
     password = null;
     localStorage.removeItem(ADMIN_KEY);
     showAdmin();
-    list.querySelectorAll('.suggestion-admin-actions, .suggestion-reply-editor').forEach(element => element.remove());
+    loadSuggestions(); // log names and the owner's buttons go; the sender's Reply button may come back
   }
 
   login.addEventListener('submit', async event => {

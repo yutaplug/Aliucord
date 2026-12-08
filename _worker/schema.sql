@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS suggestions (
   done_at INTEGER,
   -- Optional name the sender chose to show. NULL means anonymous.
   name TEXT,
-  -- The site owner's reply, written from the Manage view.
+  -- The site owner's single reply from before reply threads; migrate-3.sql copied it into replies. Unused now.
   reply TEXT,
   reply_at INTEGER,
   -- Keyed hash of the sender's IP (HMAC with the IP_SALT secret), never the IP
@@ -42,3 +42,37 @@ CREATE TABLE IF NOT EXISTS votes (
   PRIMARY KEY (suggestion_id, sender)
 );
 CREATE INDEX IF NOT EXISTS votes_sender ON votes (sender, created_at);
+
+-- Reply threads: the site owner (from_owner 1) and the suggestion's sender (0).
+CREATE TABLE IF NOT EXISTS replies (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  suggestion_id INTEGER NOT NULL REFERENCES suggestions (id) ON DELETE CASCADE,
+  from_owner INTEGER NOT NULL CHECK (from_owner IN (0, 1)),
+  text TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS replies_suggestion ON replies (suggestion_id, id);
+
+-- Log files sent with a suggestion or a sender's reply; only the site owner can download them.
+CREATE TABLE IF NOT EXISTS logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  suggestion_id INTEGER NOT NULL REFERENCES suggestions (id) ON DELETE CASCADE,
+  reply_id INTEGER REFERENCES replies (id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  type TEXT NOT NULL,
+  data BLOB NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS logs_suggestion ON logs (suggestion_id);
+
+-- Videos sent with a suggestion or a reply. The file itself is in R2 (the MEDIA bucket) under key.
+CREATE TABLE IF NOT EXISTS videos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  suggestion_id INTEGER NOT NULL REFERENCES suggestions (id) ON DELETE CASCADE,
+  reply_id INTEGER REFERENCES replies (id) ON DELETE CASCADE,
+  key TEXT NOT NULL,
+  type TEXT NOT NULL,
+  size INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS videos_suggestion ON videos (suggestion_id);
