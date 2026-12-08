@@ -10,8 +10,10 @@
   const MAX_TEXT = 2000;
   const MIN_TEXT = 5;
   const ADMIN_KEY = 'suggestions-admin';
+  const NAME_KEY = 'suggestions-name';
 
   const $ = id => document.getElementById(id);
+  const nameField = $('suggestion-name');
   const textField = $('suggestion-text');
   const counter = $('suggestion-count');
   const fileInput = $('suggestion-images');
@@ -22,6 +24,7 @@
   const listStatus = $('suggestion-list-status');
   const moreButton = $('suggestion-more');
   const tabs = [...browser.querySelectorAll('.suggestion-tabs button')];
+  const sortButtons = [...browser.querySelectorAll('.suggestion-sort button')];
   const adminBar = $('suggestion-admin-bar');
   const manage = $('suggestion-manage');
   const login = $('suggestion-login');
@@ -29,6 +32,7 @@
 
   let password = localStorage.getItem(ADMIN_KEY);
   let status = 'open';
+  let sort = 'new';
   let next = null;
   let loadId = 0;
   const attached = []; // { blob, url }
@@ -63,6 +67,7 @@
     counter.textContent = `${textField.value.length} / ${MAX_TEXT}`;
   }
   textField.addEventListener('input', updateCounter);
+  nameField.value = localStorage.getItem(NAME_KEY) || '';
 
   // Re-encode screenshots in the browser: makes them small enough to store and
   // strips metadata such as location from photos.
@@ -144,7 +149,9 @@
       return;
     }
     const data = new FormData();
+    const name = nameField.value.trim();
     data.append('text', text);
+    data.append('name', name);
     data.append('website', form.elements.website.value);
     attached.forEach((image, index) => {
       data.append('images', image.blob, `screenshot-${index + 1}.${image.blob.type.split('/')[1]}`);
@@ -154,6 +161,8 @@
     setStatus(formStatus, 'Sending…');
     try {
       await request('/suggestions', { method: 'POST', body: data });
+      if (name) localStorage.setItem(NAME_KEY, name);
+      else localStorage.removeItem(NAME_KEY);
       textField.value = '';
       updateCounter();
       attached.splice(0).forEach(image => URL.revokeObjectURL(image.url));
@@ -184,7 +193,10 @@
     const time = document.createElement('time');
     time.dateTime = new Date(item.created_at).toISOString();
     time.textContent = dateFormat.format(item.created_at);
-    meta.append(badge, time);
+    const author = document.createElement('span');
+    author.className = 'suggestion-author' + (item.name ? '' : ' is-anonymous');
+    author.textContent = item.name || 'Anonymous';
+    meta.append(badge, author, time);
     if (item.status === 'done' && item.done_at) {
       const done = document.createElement('span');
       done.textContent = `· done ${dateFormat.format(item.done_at)}`;
@@ -194,7 +206,10 @@
     const text = document.createElement('p');
     text.className = 'suggestion-text';
     text.textContent = item.text;
-    li.append(meta, text);
+    const body = document.createElement('div');
+    body.className = 'suggestion-body';
+    body.append(meta, text);
+    li.append(renderVotes(item), body);
 
     if (item.images.length) {
       const images = document.createElement('div');
@@ -211,11 +226,122 @@
         link.append(img);
         images.append(link);
       });
-      li.append(images);
+      body.append(images);
     }
 
-    if (password) li.append(renderAdminActions(item, li));
+    if (item.reply) body.append(renderReply(item));
+    if (password) body.append(renderAdminActions(item, li));
     return li;
+  }
+
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
+
+  function renderVotes(item) {
+    const box = document.createElement('div');
+    box.className = 'suggestion-votes';
+    const up = document.createElement('button');
+    const down = document.createElement('button');
+    const score = document.createElement('span');
+    up.type = down.type = 'button';
+    up.className = 'suggestion-vote is-up';
+    down.className = 'suggestion-vote is-down';
+    up.innerHTML = down.innerHTML = ARROW;
+    up.setAttribute('aria-label', 'Upvote');
+    down.setAttribute('aria-label', 'Downvote');
+    score.className = 'suggestion-score';
+    let current = item.my_vote || 0;
+    const show = (value, total) => {
+      current = value;
+      up.setAttribute('aria-pressed', String(value === 1));
+      down.setAttribute('aria-pressed', String(value === -1));
+      score.textContent = total;
+      score.setAttribute('aria-label', `Score ${total}`);
+    };
+    show(current, item.score || 0);
+    const cast = async value => {
+      const target = current === value ? 0 : value; // pressing again takes the vote back
+      const previous = [current, Number(score.textContent)];
+      show(target, previous[1] - current + target); // update right away, undo on error
+      up.disabled = down.disabled = true;
+      try {
+        const result = await request(`/suggestions/${item.id}/vote`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ value: target }),
+        });
+        show(result.my_vote, result.score);
+      } catch (error) {
+        show(...previous);
+        alert(error.message);
+      } finally {
+        up.disabled = down.disabled = false;
+      }
+    };
+    up.addEventListener('click', () => cast(1));
+    down.addEventListener('click', () => cast(-1));
+    box.append(up, score, down);
+    return box;
+  }
+
+  function renderReply(item) {
+    const reply = document.createElement('div');
+    reply.className = 'suggestion-reply';
+    const heading = document.createElement('div');
+    heading.className = 'suggestion-reply-meta';
+    const label = document.createElement('strong');
+    label.textContent = 'Reply from the developer';
+    heading.append(label);
+    if (item.reply_at) {
+      const time = document.createElement('time');
+      time.dateTime = new Date(item.reply_at).toISOString();
+      time.textContent = dateFormat.format(item.reply_at);
+      heading.append(time);
+    }
+    const text = document.createElement('p');
+    text.textContent = item.reply;
+    reply.append(heading, text);
+    return reply;
+  }
+
+  function renderReplyEditor(item, actions) {
+    const editor = document.createElement('form');
+    editor.className = 'suggestion-reply-editor';
+    const field = document.createElement('textarea');
+    field.rows = 3;
+    field.maxLength = MAX_TEXT;
+    field.placeholder = 'Write a reply everyone can see';
+    field.value = item.reply || '';
+    field.setAttribute('aria-label', 'Reply');
+    const row = document.createElement('div');
+    row.className = 'suggestion-admin-actions';
+    const save = document.createElement('button');
+    save.type = 'submit';
+    save.className = 'suggestion-button suggestion-button-primary';
+    save.textContent = 'Save reply';
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'suggestion-button';
+    cancel.textContent = 'Cancel';
+    cancel.addEventListener('click', () => { editor.remove(); actions.hidden = false; });
+    row.append(save, cancel);
+    editor.append(field, row);
+    editor.addEventListener('submit', async event => {
+      event.preventDefault();
+      save.disabled = cancel.disabled = true;
+      try {
+        await request(`/suggestions/${item.id}`, {
+          method: 'PATCH',
+          admin: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reply: field.value.trim() || null }),
+        });
+        loadSuggestions();
+      } catch (error) {
+        alert(error.message);
+        save.disabled = cancel.disabled = false;
+      }
+    });
+    return editor;
   }
 
   function renderAdminActions(item, li) {
@@ -240,6 +366,12 @@
     };
     const nextStatus = item.status === 'done' ? 'open' : 'done';
     actions.append(
+      button(item.reply ? 'Edit reply' : 'Reply', '', async () => {
+        const editor = renderReplyEditor(item, actions);
+        actions.hidden = true;
+        actions.after(editor);
+        editor.querySelector('textarea').focus();
+      }),
       button(nextStatus === 'done' ? 'Mark done' : 'Reopen', '', async () => {
         await request(`/suggestions/${item.id}`, {
           method: 'PATCH',
@@ -280,8 +412,8 @@
     }
     moreButton.disabled = true;
     try {
-      const query = new URLSearchParams({ status });
-      if (append && next) query.set('before', next);
+      const query = new URLSearchParams({ status, sort });
+      if (append && next) query.set('cursor', next);
       const page = await request(`/suggestions?${query}`);
       if (id !== loadId) return;
       const items = page.items.map(renderSuggestion);
@@ -307,6 +439,11 @@
     loadSuggestions();
   }
   tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab.dataset.status)));
+  sortButtons.forEach(button => button.addEventListener('click', () => {
+    sort = button.dataset.sort;
+    sortButtons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    loadSuggestions();
+  }));
   moreButton.addEventListener('click', () => loadSuggestions(true));
 
   /* ---------- Managing ---------- */
@@ -320,7 +457,7 @@
     password = null;
     localStorage.removeItem(ADMIN_KEY);
     showAdmin();
-    list.querySelectorAll('.suggestion-admin-actions').forEach(actions => actions.remove());
+    list.querySelectorAll('.suggestion-admin-actions, .suggestion-reply-editor').forEach(element => element.remove());
   }
 
   login.addEventListener('submit', async event => {
