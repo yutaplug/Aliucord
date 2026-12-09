@@ -535,6 +535,7 @@ details > summary + p { margin-top: 0; }
 .suggestion-vote:hover { background: #1b1f2c; color: var(--text); }
 .suggestion-vote:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .suggestion-vote:disabled { cursor: progress; }
+.suggestion-votes.is-own .suggestion-vote { cursor: not-allowed; opacity: 0.35; background: none; color: inherit; }
 .suggestion-vote.is-up[aria-pressed="true"] { color: #9fe0b8; background: #5fd39018; border-color: #5fd39040; }
 .suggestion-vote.is-down[aria-pressed="true"] { color: #ffb4bd; background: #ff708518; border-color: #ff708540; }
 .suggestion-score { color: var(--text); font-size: 0.9rem; font-weight: 650; font-variant-numeric: tabular-nums; }
