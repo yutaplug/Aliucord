@@ -489,11 +489,15 @@ async function vote(request, env, id) {
   const now = Date.now();
   const [banned, exists, recent] = await env.DB.batch([
     env.DB.prepare('SELECT 1 FROM bans WHERE sender = ?').bind(sender),
-    env.DB.prepare('SELECT 1 FROM suggestions WHERE id = ?').bind(id),
+    env.DB.prepare('SELECT sender FROM suggestions WHERE id = ?').bind(id),
     env.DB.prepare('SELECT COUNT(*) AS n FROM votes WHERE sender = ? AND created_at > ?').bind(sender, now - HOUR),
   ]);
   if (banned.results.length) return json({ error: "You can't vote on suggestions." }, 403);
   if (!exists.results.length) return notFound();
+  // No bumping (or burying) your own suggestion. Taking a vote back is still allowed.
+  if (value !== 0 && exists.results[0].sender === sender) {
+    return json({ error: "You can't vote on your own suggestion." }, 403);
+  }
   if (value !== 0 && recent.results[0].n >= VOTES_PER_HOUR) {
     return json({ error: 'You voted a lot recently. Try again later.' }, 429);
   }

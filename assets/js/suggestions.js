@@ -433,8 +433,15 @@
         up.disabled = down.disabled = false;
       }
     };
-    up.addEventListener('click', () => cast(1));
-    down.addEventListener('click', () => cast(-1));
+    if (item.mine) {
+      // The server refuses votes on your own suggestion.
+      box.classList.add('is-own');
+      up.disabled = down.disabled = true;
+      box.title = "You can't vote on your own suggestion";
+    } else {
+      up.addEventListener('click', () => cast(1));
+      down.addEventListener('click', () => cast(-1));
+    }
     box.append(up, score, down);
     return box;
   }
