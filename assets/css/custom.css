@@ -554,7 +554,8 @@ details > summary + p { margin-top: 0; }
 .suggestion-reply p { margin: 0; white-space: pre-wrap; }
 .suggestion-reply-editor { margin-top: 0.85rem; }
 .suggestion-reply-editor .suggestion-admin-actions { margin-top: 0.5rem; }
-#suggestion-more { margin-top: 1rem; }
+.suggestion-search { display: block; max-width: none; margin-bottom: 1rem; }
+.suggestion[hidden] { display: none; }
 .suggestion-manage,
 .markdown-body .suggestion-manage {
   margin: 1.25rem 0 0;

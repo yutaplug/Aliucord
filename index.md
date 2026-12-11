@@ -1,9 +1,9 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-18">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-19">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=7" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=8" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
   <span class="section-selector-label">Choose a section</span>
@@ -785,6 +785,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
 
 ### All suggestions
 <div class="suggestion-browser" id="suggestion-browser">
+  <input class="suggestion-input suggestion-search" id="suggestion-search" type="search" placeholder="Search suggestions" aria-label="Search suggestions" autocomplete="off">
   <div class="suggestion-tabs" role="group" aria-label="Show suggestions">
     <button type="button" data-status="open" aria-pressed="true">Open <span class="suggestion-tab-count" data-count="open"></span></button>
     <button type="button" data-status="done" aria-pressed="false">Done <span class="suggestion-tab-count" data-count="done"></span></button>
@@ -798,7 +799,6 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
   <div class="suggestion-admin-bar" id="suggestion-admin-bar" hidden>Managing suggestions <button type="button" class="suggestion-link" id="suggestion-logout">Log out</button></div>
   <p class="suggestion-status" id="suggestion-list-status" role="status">Loading suggestions…</p>
   <ol class="suggestion-list" id="suggestion-list"></ol>
-  <button type="button" class="suggestion-button" id="suggestion-more" hidden>Load more</button>
   <details class="suggestion-manage" id="suggestion-manage">
     <summary>Manage</summary>
     <form class="suggestion-login" id="suggestion-login">

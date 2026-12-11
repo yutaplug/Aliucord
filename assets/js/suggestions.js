@@ -25,7 +25,7 @@
   const submitButton = form.querySelector('button[type="submit"]');
   const list = $('suggestion-list');
   const listStatus = $('suggestion-list-status');
-  const moreButton = $('suggestion-more');
+  const searchField = $('suggestion-search');
   const tabs = [...browser.querySelectorAll('.suggestion-tabs button')];
   const sortButtons = [...browser.querySelectorAll('.suggestion-sort button')];
   const adminBar = $('suggestion-admin-bar');
@@ -36,7 +36,7 @@
   let password = localStorage.getItem(ADMIN_KEY);
   let status = 'open';
   let sort = 'new';
-  let next = null;
+  let searchText = '';
   let videosOn = false; // the server says whether it can store videos
   let loadId = 0;
 
@@ -355,6 +355,9 @@
     const li = document.createElement('li');
     li.className = 'suggestion';
     li.dataset.id = item.id;
+    // What the search box looks through: the suggestion, its replies, and who wrote them.
+    li.dataset.search = [item.text, item.name, ...item.replies.flatMap(reply => [reply.text, reply.name])]
+      .filter(Boolean).join('\n').toLowerCase();
 
     const meta = document.createElement('div');
     meta.className = 'suggestion-meta';
@@ -859,39 +862,67 @@
     });
   }
 
-  async function loadSuggestions(append = false) {
-    const id = ++loadId;
-    if (!append) {
-      next = null;
-      moreButton.hidden = true;
-      setStatus(listStatus, 'Loading suggestions…');
+  /**
+   * Shows only the suggestions with every word typed in the search box (in their text, replies or names), and says
+   * so when none match. The list is always complete, so this needs no request.
+   */
+  function applySearch(loading = false) {
+    const words = searchText.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of list.children) {
+      const match = words.every(word => (li.dataset.search || '').includes(word));
+      li.hidden = !match;
+      if (match) shown++;
     }
-    moreButton.disabled = true;
-    try {
-      const query = new URLSearchParams({ status, sort });
-      if (append && next) query.set('cursor', next);
-      const page = await request(`/suggestions?${query}`, { admin: Boolean(password) }); // the owner also gets log names
-      if (id !== loadId) return;
-      const items = page.items.map(renderSuggestion);
-      if (append) list.append(...items);
-      else list.replaceChildren(...items);
-      next = page.next;
-      if (videosOn !== Boolean(page.videos)) {
-        videosOn = Boolean(page.videos);
-        formFiles.refresh();
-      }
-      moreButton.hidden = !next;
-      renderCounts(page.counts);
+    if (loading && !shown) {
+      setStatus(listStatus, 'Loading suggestions…');
+    } else if (!list.children.length) {
       const empty = { open: 'No open suggestions right now.', done: 'Nothing is marked done yet.', all: 'No suggestions yet. Be the first!' };
-      setStatus(listStatus, list.children.length ? '' : empty[status]);
-    } catch (error) {
-      if (id !== loadId) return;
-      if (!append) list.replaceChildren();
-      setStatus(listStatus, error.message, 'error');
-    } finally {
-      moreButton.disabled = false;
+      setStatus(listStatus, empty[status]);
+    } else if (!shown) {
+      setStatus(listStatus, `No suggestions match "${searchText.trim()}".`);
+    } else {
+      setStatus(listStatus, '');
     }
   }
+
+  /** Loads every suggestion in the tab, a page at a time, showing each page as it arrives. */
+  async function loadSuggestions() {
+    const id = ++loadId;
+    setStatus(listStatus, 'Loading suggestions…');
+    const seen = new Set();
+    let cursor = null;
+    let first = true;
+    try {
+      do {
+        const query = new URLSearchParams({ status, sort });
+        if (cursor) query.set('cursor', cursor);
+        const page = await request(`/suggestions?${query}`, { admin: Boolean(password) }); // the owner also gets log names
+        if (id !== loadId) return;
+        // Top voted pages by position, so a vote between pages can repeat one: it's shown once.
+        const items = page.items.filter(item => !seen.has(item.id) && seen.add(item.id)).map(renderSuggestion);
+        if (first) list.replaceChildren(...items);
+        else list.append(...items);
+        if (first && videosOn !== Boolean(page.videos)) {
+          videosOn = Boolean(page.videos);
+          formFiles.refresh();
+        }
+        if (first) renderCounts(page.counts);
+        first = false;
+        cursor = page.next;
+        applySearch(Boolean(cursor));
+      } while (cursor);
+    } catch (error) {
+      if (id !== loadId) return;
+      if (first) list.replaceChildren();
+      setStatus(listStatus, error.message, 'error');
+    }
+  }
+
+  searchField.addEventListener('input', () => {
+    searchText = searchField.value;
+    applySearch();
+  });
 
   function selectTab(value) {
     status = value;
@@ -904,7 +935,6 @@
     sortButtons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
     loadSuggestions();
   }));
-  moreButton.addEventListener('click', () => loadSuggestions(true));
 
   /* ---------- Managing ---------- */
 
