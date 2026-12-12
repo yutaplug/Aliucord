@@ -6,13 +6,16 @@
 //   POST   /suggestions/<id>/replies  multipart form: text, name (optional), images (up to 3), logs (up to 2), videos (1), website (honeypot).
 //                              Anyone; with the Authorization password it's the site owner's reply
 //   GET    /images/<id>        a screenshot
-//   GET    /logs/<id>          admin: a log file (text/plain, or application/gzip as the browser packed it)
+//   GET    /logs/<id>          admin or log reader: a log file (text/plain, or application/gzip as the browser packed it)
 //   GET    /videos/<id>        a video (from R2; supports Range)
 //   GET    /admin              204 if the Authorization password is right
 //   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin), {"text": "..."} (admin or its sender), or both
 //   PATCH  /replies/<id>       JSON {"text": "..."}: its writer, or the site owner (who alone edits their own replies)
 //   DELETE /suggestions/<id>   admin: ?ban=1 also bans the sender and removes all their suggestions, replies and votes
 //   DELETE /replies/<id>       admin: ?ban=1 also bans the writer and removes everything they sent
+//
+// The log reader key (LOG_READ_KEY, sent like the password as "Authorization: Bearer <key>") can only read logs:
+// download them, and see their ids and names in the list. It changes nothing and passes no other admin check.
 
 const MIN_TEXT = 5;
 const MAX_TEXT = 2000;
@@ -78,7 +81,7 @@ async function route(request, env) {
   if (resource === 'logs' && id && method === 'GET') {
     const logId = parseId(id);
     if (!logId) return notFound();
-    if (!(await isAdmin(request, env))) return json({ error: 'Wrong password.' }, 401);
+    if (!(await canReadLogs(request, env))) return json({ error: 'Wrong password.' }, 401);
     return getLog(env, logId);
   }
 
@@ -149,7 +152,7 @@ async function listSuggestions(request, url, env) {
     mine: Boolean(mine),
   }));
   if (items.length) {
-    const admin = await isAdmin(request, env);
+    const logReader = await canReadLogs(request, env);
     const byId = new Map(items.map(item => [item.id, item]));
     const marks = items.map(() => '?').join(',');
     const [{ results: images }, { results: replies }, { results: logs }, { results: videos }] = await env.DB.batch([
@@ -180,9 +183,9 @@ async function listSuggestions(request, url, env) {
       const owner = image.reply_id ? repliesById.get(image.reply_id) : byId.get(image.suggestion_id);
       owner?.images.push(image.id);
     }
-    // Everyone sees that logs were sent; only the site owner sees their names and can download them.
+    // Everyone sees that logs were sent; only the site owner (and the log reader key) sees their names and can download them.
     for (const log of logs) {
-      const shown = admin ? { id: log.id, name: log.name } : {};
+      const shown = logReader ? { id: log.id, name: log.name } : {};
       const owner = log.reply_id ? repliesById.get(log.reply_id) : byId.get(log.suggestion_id);
       owner?.logs.push(shown);
     }
@@ -643,11 +646,20 @@ function parseRange(header, size) {
 }
 
 async function isAdmin(request, env) {
+  return bearerIs(request, env.ADMIN_PASSWORD);
+}
+
+/** The site owner, or the log reader key: may download logs and see their names. */
+async function canReadLogs(request, env) {
+  return (await bearerIs(request, env.LOG_READ_KEY)) || isAdmin(request, env);
+}
+
+async function bearerIs(request, secret) {
   const header = request.headers.get('Authorization') ?? '';
   const given = header.startsWith('Bearer ') ? header.slice(7) : '';
-  if (!given || !env.ADMIN_PASSWORD) return false;
+  if (!given || !secret) return false;
   // Compare hashes so the comparison takes the same time whatever the input.
-  const [a, b] = await Promise.all([sha256(given), sha256(env.ADMIN_PASSWORD)]);
+  const [a, b] = await Promise.all([sha256(given), sha256(secret)]);
   return crypto.subtle.timingSafeEqual(a, b);
 }
 

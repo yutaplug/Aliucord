@@ -18,6 +18,7 @@ database_id = "041eb061-c61a-46ab-a6e9-d72f801c64f2"
 # (then deploy again):
 #   ADMIN_PASSWORD  the password for managing suggestions on the site
 #   IP_SALT         random text used to hash senders' IPs for rate limits and bans
+#   LOG_READ_KEY    a key that can only read logs (download them, see their ids and names), nothing else
 
 # Videos sent with suggestions and replies (too large for D1). Off until R2 is enabled on the Cloudflare
 # account (dashboard): then create the bucket with `npx wrangler@4 r2 bucket create aliucord-suggestions-media`,
