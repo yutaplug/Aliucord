@@ -135,7 +135,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Managing stickers in server settings|[ManageStickers](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/ManageStickers.zip)|
 |Keep video playing when scrolling|[KeepVideoPlaying](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/KeepVideoPlaying.zip)|
 |Friend request codes|[FriendCodes](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/FriendCodes.zip)|
-|Dark and onyx themes|[NewThemes](https://github.com/yutaplug/yutaplugins/raw/builds/NewThemes.zip)|
 |Shop|[Shop](https://github.com/yutaplug/yutaplugins/raw/builds/Shop.zip)|
 |DM activities|[DMActivities](https://github.com/yutaplug/yutaplugins/raw/builds/DMActivities.zip)|
 |Custom typing indicators|[CustomTypingIndicator](https://github.com/yutaplug/yutaplugins/raw/builds/CustomTypingIndicator.zip)|
@@ -540,7 +539,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Message width:** lets embeds and stickers use the full chat width, so you can long-press beside them like other messages. Replaces MessageWidthFix.
 - **GIF downloads:** fixes downloading GIFs from Tenor, Klipy and Giphy. Replaces GifDownloadFix.
 - **GIF sticker animation:** makes GIF stickers follow the sticker animation setting in Text & Images instead of always animating.
-- **GIF picker animation:** makes the GIF picker follow "Automatically play GIFs" in Accessibility, including the category previews: with it off, GIFs in the picker stay still instead of all playing at once.
+- **GIF picker animation:** makes the GIF picker follow "Automatically play GIFs" in Accessibility, including the category previews: with it off, GIFs in the picker stay still instead of all playing at once, and one plays when you touch it.
 - **Sticker picker animation:** makes the sticker picker follow "Sticker animation" in Text & Images: set it to animate on interaction or never, and stickers in the picker stay still.
 - **Markdown while typing:** shows Markdown in the chat box as you type, like Discord on desktop: bold, italics, underline, strikethrough, code, spoilers, headings and links (in the link color, also [text](link)), with the formatting characters faded. Escaped characters (like \*this\*) stay plain. Replaces BetterMarkdown.
 - **Media access:** fixes "Media access denied" when picking a file or picture (like a new profile picture) while the camera permission is off.
@@ -613,7 +612,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
-- **Favorite channels:** favorite a channel from the sheet that opens when you hold it, like desktop Discord. It moves to a Favorites category at the top of its server (its X hides it in that server; Show Favorites in the server's sheet brings it back) and shows in a Favorites server under the Direct Messages button, with the favorites of all your servers; hold it to hide it or reset your favorites. The "Pinned channels" option also lets you pin channels: pins show in a Pinned category under Favorites in their own server, and "Pinned channels in Favorites server" lists them in the Favorites server too. Turning off "Close button on categories" removes the X from the Favorites and Pinned categories. Both are saved to your account and sync with desktop. Replaces FavoriteChannels.
+- **Favorite channels:** favorite a channel from the sheet that opens when you hold it, like desktop Discord. It moves to a Favorites category at the top of its server (its X hides it in that server; Show Favorites in the server's sheet brings it back) and shows in a Favorites server under the Direct Messages button, with the favorites of all your servers; hold it to hide it or reset your favorites. The "Pinned channels" option also lets you pin channels: pins show in a Pinned category under Favorites in their own server, and "Pinned channels in Favorites server" lists them in the Favorites server too. Turning off "Close button on categories" removes the X from the Favorites and Pinned categories. Both are saved to your account and sync with desktop. Without Nitro, Discord keeps only 3 favorites on your account: the "Only on this device" option keeps them on your phone instead, with no limit, starting with a copy of your account's favorites. Replaces FavoriteChannels.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces FriendNicknames and NativeFriendNicknames.
 - **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, each account keeps its own collapsed channel categories, and the login screen has a Saved Accounts button. Its options can export your accounts to a file (with a warning, since it holds their login tokens) and import them on another device. Replaces AccountSwitcher.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
@@ -640,6 +639,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Activity in status lines:** the line under names in the member list, DMs and friends shows the song, video or game with newer Discord's green icon (and its Activities icon for Discord activities like Wordle), then the custom status (♫ Song • status), like newer Discord, instead of only one of them.
 - **Larger group DMs:** with Nitro, add up to 25 people to a group DM instead of 10, like newer Discord, with a Nitro icon next to the group's member count. Discord is still rolling this out, so until your account has it, adding more than 10 is refused.
 - **Enhanced role colors:** give a role a gradient or Holographic color in Server Settings > Roles, like newer Discord, in servers that can use them: a Style row under Role Color picks Solid, Gradient or Holographic, and a Second color row picks the gradient's other color. Its "Local style" option shows every colored role in the servers you pick as a gradient or Holographic, only on your phone; that's drawn by Profile effects, so it needs that on too.
+- **New themes:** newer Discord's themes on the Appearance page, in place of its Light and Dark buttons: Light, Ash, Dark and Onyx, and the Nitro themes with their gradients (Blurple Twilight, Sunset, Chroma Glow and the rest), the gradient showing behind the chat, lists and sheets. The theme is synced with your account (follows "Sync across clients"); Nitro themes only with Nitro, and without it they stay on this device. The app's colors change on Android 11 and later; older Android keeps 126.21's colors. Replaces NewThemes.
 - More backports coming soon...
 
 
@@ -663,7 +663,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **No number highlighting:** numbers in messages and channel topics aren't turned into blue phone number links. Links and emails still work. Replaces NoLinkify.
 - **No embed copying:** holding the text of an embed, like a link preview, no longer copies it. Replaces NoCopyEmbeds.
 - **Tap tap:** double-tap a message to reply to it, or to edit it when it's yours. Options: "Edit your own messages" (on; off replies instead), "Open the keyboard" after the double tap, and "Delete messages" (off), which makes a double tap on a message you can delete ask to delete it instead (only your own messages, unless you turn off "Delete only your own messages"). "Double tap speed" picks how quickly the second tap has to follow (200 to 700 ms), and "Hide the buttons in the message menu" hides the button a double tap already does. Replaces TapTap.
-- **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead, and "Only my own messages" leaves other people's alone). Replaces SwipeToReplyAndEdit.
+- **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead, and "Only my own messages" leaves other people's alone). Works on bot message layouts and buttons too. Replaces SwipeToReplyAndEdit.
 - **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
 - **Hide incoming calls:** incoming calls don't ring: no ringing screen, sound or notification. You can still join a call from its DM. Replaces BlockCalls.
 - **Copy user info:** adds Copy User Info to the ⋮ menu of profiles, opening a menu to copy their username, display name, bio, custom status, or profile picture or banner link, or download those pictures. In a server, their server nickname, bio, profile picture and banner too, when they have them. Your own profile has a copy button in the same place that opens it for you. Replaces CopyUserInfo.
@@ -702,7 +702,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab (s
 - **Hide owner crown:** hides the crown next to the owner in the member list of servers and group DMs. Replaces LayoutController.
 - **Hide wave button on join messages:** hides the "Wave to say hi!" button under join messages. Replaces LayoutController.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
-- **No gap above attachments:** a message with only attachments, embeds or stickers (or only a GIF or image link) no longer leaves an empty gap under the author's name; the attachment starts right under it, like newer Discord.
+- **No gap above attachments:** a message with only attachments, embeds, stickers or a bot message layout (or only a GIF or image link, or a forwarded one) no longer leaves an empty gap under the author's name; the attachment starts right under it, like newer Discord.
 - **Blurred spoilers:** hidden spoiler images show a blurred preview under their SPOILER label, like desktop. It's a tiny copy of the image, so it costs almost nothing.
 - **Collapsible settings:** tap a section's header in User Settings (Discord's, Aliucord's or a plugin's) to fold its rows away, and tap again to open them; an arrow at the header's end shows which way it is. Folded sections stay folded.
 
@@ -720,9 +720,6 @@ Replaces PlayableEmbeds/Fluff.
 
 ### Onboarding
 Backports Onboarding & "Channels & Roles" button.
-
-### NewThemes
-Backports themes from new Discord with sync support.
 
 ### Shop
 Backports browsing Discord Shop collections and collectibles from User Settings.
