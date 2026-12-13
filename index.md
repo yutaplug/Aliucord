@@ -68,6 +68,8 @@ If you already have the plugin `.zip`, just follow two last steps.
 ### How to install themes
 **If the theme you are using doesn't work for you, you are likely not using the right transparency mode**
 
+**Fixes' New themes option doesn't work with theme plugins: turn it off in Fixes' settings (Backports tab) to use a custom theme.**
+
 1. Join the [Aliucord Discord server](https://discord.gg/EsNDvBaHVU)
 2. Make sure you are using the Aliucord app
 3. Install [Themes](https://github.com/yutaplug/yutaplugins/raw/builds/Themes.zip) plugin
@@ -352,6 +354,8 @@ Alternatively, you can search for another modified Discord client that uses the 
 **Note:** Reading the [Documentation](https://github.com/Aliucord/documentation/blob/main/theme-dev) and using the [Theme maker site](https://aliucord.com/theme-maker) can help you make your own theme.
 
 **If the theme you are using doesn't work for you, you are likely not using the right transparency mode**
+
+**Fixes' New themes option doesn't work with theme plugins: turn it off in Fixes' settings (Backports tab) to use a custom theme.**
 
 ### How to set a custom background
 
@@ -642,7 +646,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Activity in status lines:** the line under names in the member list, DMs and friends shows the song, video or game with newer Discord's green icon (and its Activities icon for Discord activities like Wordle), then the custom status (♫ Song • status), like newer Discord, instead of only one of them.
 - **Larger group DMs:** with Nitro, add up to 25 people to a group DM instead of 10, like newer Discord, with a Nitro icon next to the group's member count. Discord is still rolling this out, so until your account has it, adding more than 10 is refused.
 - **Enhanced role colors:** give a role a gradient or Holographic color in Server Settings > Roles, like newer Discord, in servers that can use them: a Style row under Role Color picks Solid, Gradient or Holographic, and a Second color row picks the gradient's other color. Its "Local style" option shows every colored role in the servers you pick as a gradient or Holographic, only on your phone; that's drawn by Profile effects, so it needs that on too.
-- **New themes:** newer Discord's themes on the Appearance page, in place of its Light and Dark buttons: Light, Ash, Dark and Onyx, and the Nitro themes with their gradients (Blurple Twilight, Sunset, Chroma Glow and the rest), the gradient showing behind the chat, lists and sheets. The theme is synced with your account (follows "Sync across clients"); Nitro themes only with Nitro, and without it they stay on this device. The app's colors change on every Android version; on Android 10 and older, a new theme's colors show after restarting the app (a Restart button comes up). Replaces NewThemes.
+- **New themes:** newer Discord's themes on the Appearance page, in place of its Light and Dark buttons: Light, Ash, Dark and Onyx, and the Nitro themes with their gradients (Blurple Twilight, Sunset, Chroma Glow and the rest), the gradient showing behind the chat, lists and sheets. The theme is synced with your account (follows "Sync across clients"); Nitro themes only with Nitro, and without it they stay on this device. The app's colors change on every Android version; on Android 10 and older, a new theme's colors show after restarting the app (a Restart button comes up). It doesn't work with the Themes and Themer plugins: while it's on, their custom themes don't show, so turn it off to use one. Replaces NewThemes.
 - **Muted and deafened in DM calls:** in DM and group DM calls without video, a badge on each person's avatar shows when they're muted or deafened, like newer Discord.
 - **DM header profile:** a DM's header shows the person's avatar (or the group's icon, as in the DM list) instead of the @ icon, and their custom status or activity under their name, like newer Discord. Replaces ProfileInHeader.
 - More backports coming soon...
