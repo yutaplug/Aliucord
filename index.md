@@ -77,6 +77,8 @@ If you already have the plugin `.zip`, just follow two last steps.
 5. Click on the first option `Install [Theme name]`
 6. Go to Themes plugin settings and enable the theme along with the required transparency
 
+If parts of the app aren't themed or still look like the old theme (often after switching from the Themer plugin), force stop the app and clear its cache: hold the Aliucord app icon, tap App info, then Force stop, and Storage > Clear cache. Your themes and settings are kept.
+
 # Backports
 
 <div class="doc-card doc-callout fixes-callout" markdown="1">
