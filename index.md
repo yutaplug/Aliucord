@@ -703,6 +703,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab (s
 - **Hide DM search bar:** hides the search bar at the top of the DM list. Replaces LayoutController.
 - **Hide server banners in the channel list:** hides the server's banner at the top of its channel list. Replaces HideServerBanner.
 - **Hide call buttons:** hides the voice and video call buttons, with a switch for each place: the DM top bar, the DM member list, profiles and the friends list. Replaces HideCallButtons and LayoutController.
+- **Hide call logs:** hides the messages about ended and missed calls in DMs and group DMs. A call that's still going keeps its message, so you can join it.
 - **Hide moderation buttons:** hides Manage User, Timeout, Kick and Ban from profiles, and Remove From Group in group DMs, each with its own switch (all on). When nothing is left, the empty card goes too. Replaces HideModActions.
 - **Bigger media picker:** makes the media picker (the + button by the chat box) cover half, two thirds or almost all of the screen, so you see more photos and files at once.
 - **Fixes in settings:** adds Fixes to the Aliucord section of User Settings, under Plugins, to open its settings in one tap. On by default.
