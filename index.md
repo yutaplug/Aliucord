@@ -588,7 +588,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it.
 - **Emoji and sticker server icons:** scrolling the row of server icons at the bottom of the emoji and sticker pickers no longer closes the picker when your swipe is a bit slanted.
-- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing.
+- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server.
+- **Policy updates screen:** the screen about Discord's updated terms and policies closes with one tap on Got it, instead of coming back until you tap the button many times.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
 
 
