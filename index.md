@@ -68,7 +68,7 @@ If you already have the plugin `.zip`, just follow two last steps.
 ### How to install themes
 **If the theme you are using doesn't work for you, you are likely not using the right transparency mode**
 
-**Fixes' New themes option stays off while the Themes or Themer plugin is enabled, so your custom theme shows. Turning New themes on disables them.**
+**Fixes' New themes option works together with the Themes plugin (Themes 1.0.11 and Fixes 1.2.26 or later): your custom theme's colors and background win, and New themes colors the rest. It stays off while the Themer plugin is enabled, and turning it on disables Themer.**
 
 1. Join the [Aliucord Discord server](https://discord.gg/EsNDvBaHVU)
 2. Make sure you are using the Aliucord app
@@ -123,7 +123,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Copy channel link|[CopyLinks](https://github.com/LampDelivery/AliucordPlugins/raw/builds/CopyLinks.zip)|
 |Message grouping|[Clump](https://github.com/LavaDesu/Awoocord/raw/builds/Clump.zip)|
 |DM previews|[Glance](https://github.com/cillynder/Awoocord/raw/builds/Glance.zip)|
-|New member badge|[NewMemberBadge](https://github.com/Ushie/Aliucord-Plugins/raw/builds/NewMemberBadge.zip)|
 |Muting voice channels|[MuteVoiceAndStageChannels](https://github.com/Ushie/Aliucord-Plugins/raw/builds/MuteVoiceAndStageChannels.zip)|
 |Avatar in dm header|[AvatarInHeader](https://github.com/Ushie/Aliucord-Plugins/raw/builds/AvatarInHeader.zip)|
 |Persist message drafts|[PersistMessageDrafts](https://github.com/Ushie/Aliucord-Plugins/raw/builds/PersistMessageDrafts.zip)|
@@ -357,7 +356,7 @@ Alternatively, you can search for another modified Discord client that uses the 
 
 **If the theme you are using doesn't work for you, you are likely not using the right transparency mode**
 
-**Fixes' New themes option stays off while the Themes or Themer plugin is enabled, so your custom theme shows. Turning New themes on disables them.**
+**Fixes' New themes option works together with the Themes plugin (Themes 1.0.11 and Fixes 1.2.26 or later): your custom theme's colors and background win, and New themes colors the rest. It stays off while the Themer plugin is enabled, and turning it on disables Themer.**
 
 ### How to set a custom background
 
@@ -588,6 +587,8 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Remember chat position:** coming back to a channel returns to where you were in it, also after jumping to an older message from search, a reply or a link, instead of a few messages below it or the newest message.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it.
+- **Emoji and sticker server icons:** scrolling the row of server icons at the bottom of the emoji and sticker pickers no longer closes the picker when your swipe is a bit slanted.
+- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
 
 
@@ -598,7 +599,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 
 - **Slash commands:** brings back bot slash commands: type / to see and use the commands of the server's bots, of a bot in its DM, and of apps added to your account or to a group DM, like newer Discord. Aliucord's own commands keep their section. Replaces SlashCommandsFixBeta.
 - **Bot message layouts:** shows the newer layouts bots send messages with (Components v2): text, images, videos and galleries, files, separators, and boxes with a colored bar, with their buttons. Link previews made the same way, like a card with buttons under a link, show too, and so do forwarded bot messages. Videos in galleries play right in the chat: tap the play button, or anywhere else to open them fullscreen. Shared Checkpoint cards (Discord's yearly recap) show as a card with the voice time, messages, top server, emojis and games. Replaces ComponentsV2Beta.
-- **Forms:** shows the forms bots open in the current format: fields with labels and descriptions, choices, radio buttons, checkboxes and text.
+- **Forms:** shows the forms bots open in the current format: fields with labels and descriptions, choices, radio buttons, checkboxes, file uploads and text.
 - **Markdown:** newer Discord markdown: #, ##, ### headers, -# subtext, hyperlinks, bulleted, numbered and nested lists, ```ansi and ```diff code blocks with their colors, hex colors, command mentions, and game mentions that open the game's profile. Also fixes code blocks and broken posts in forums, lets each heading have its own color (from Discord's color picker) and size (with a slider), and adds a copy button to code blocks: tap one to copy its code. Replaces MarkdownFix and CopyCodeBlocks.
 - **Discord links:** shows links to Discord channels, messages and files as mentions with their names, like newer Discord. Replaces NewLinks.
 - **@game mentions:** type @game and a game's name in the chat box to mention a game. Replaces GameMentions.
@@ -624,7 +625,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
 - **Favorite channels:** favorite a channel from the sheet that opens when you hold it, like desktop Discord. It moves to a Favorites category at the top of its server (its X hides it in that server; Show Favorites in the server's sheet brings it back) and shows in a Favorites server under the Direct Messages button, with the favorites of all your servers; hold it to hide it or reset your favorites. The "Pinned channels" option also lets you pin channels: pins show in a Pinned category under Favorites in their own server, and "Pinned channels in Favorites server" lists them in the Favorites server too. Turning off "Close button on categories" removes the X from the Favorites and Pinned categories. Both are saved to your account and sync with desktop. Without Nitro, Discord keeps only 3 favorites on your account: the "Only on this device" option keeps them on your phone instead, with no limit, starting with a copy of your account's favorites. Replaces FavoriteChannels.
-- **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, the DM list and the friends list, and saved to your account like on newer Discord. Replaces FriendNicknames and NativeFriendNicknames.
+- **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, their member list, the DM list and the friends list, and saved to your account like on newer Discord. Replaces FriendNicknames and NativeFriendNicknames.
 - **Account switcher:** switch between your accounts from the button in the settings' top bar, or from the status picker (hold your avatar in the bottom bar; also works with StatusSheetPlus). Accounts you log in to are added by themselves (Add Account shows the login screen), switching never logs you out of the others, each account keeps its own collapsed channel categories, and the login screen has a Saved Accounts button. Its options can export your accounts to a file (with a warning, since it holds their login tokens) and import them on another device. Replaces AccountSwitcher.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
 - **Devices:** a Devices page in User Settings, like newer Discord: see every device logged in to your account (its system, app or browser, approximate location and when it was last used) and log out of any of them, or of all of them except this one. Asks for your 2FA code (or password) when Discord wants you to confirm. Replaces Devices.
@@ -650,9 +651,11 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Activity in status lines:** the line under names in the member list, DMs and friends shows the song, video or game with newer Discord's green icon (and its Activities icon for Discord activities like Wordle), then the custom status (♫ Song • status), like newer Discord, instead of only one of them.
 - **Larger group DMs:** with Nitro, add up to 25 people to a group DM instead of 10, like newer Discord, with a Nitro icon next to the group's member count. Discord is still rolling this out, so until your account has it, adding more than 10 is refused.
 - **Enhanced role colors:** give a role a gradient or Holographic color in Server Settings > Roles, like newer Discord, in servers that can use them: a Style row under Role Color picks Solid, Gradient or Holographic, and a Second color row picks the gradient's other color. Its "Local style" option shows every colored role in the servers you pick as a gradient or Holographic, only on your phone; that's drawn by Profile effects, so it needs that on too.
-- **New themes:** newer Discord's themes on the Appearance page, in place of its Light and Dark buttons: Light, Ash, Dark and Onyx, and the Nitro themes with their gradients (Blurple Twilight, Sunset, Chroma Glow and the rest), the gradient showing behind the chat, lists and sheets. The theme is synced with your account (follows "Sync across clients"); Nitro themes only with Nitro, and without it they stay on this device. The app's colors change on every Android version; on Android 10 and older, a new theme's colors show after restarting the app (a Restart button comes up). It can't run with the Themes and Themer plugins, so it stays off while one of them is enabled; turning it on asks, then disables them. Replaces NewThemes.
+- **New themes:** newer Discord's themes on the Appearance page, in place of its Light and Dark buttons: Light, Ash, Dark and Onyx, and the Nitro themes with their gradients (Blurple Twilight, Sunset, Chroma Glow and the rest), the gradient showing behind the chat, lists and sheets. The theme is synced with your account (follows "Sync across clients"); Nitro themes only with Nitro, and without it they stay on this device. The app's colors change on every Android version; on Android 10 and older, a new theme's colors show after restarting the app (a Restart button comes up). It works together with the Themes plugin (1.0.11 or later): your custom theme's colors and background win and New themes colors the rest, so an accent, icon or font theme can be used with Ash, Onyx or a Nitro gradient (with a custom background picture, the gradient isn't shown). It stays off while the Themer plugin or an older Themes is enabled; turning it on asks, then disables them. Replaces NewThemes.
 - **Muted and deafened in DM calls:** in DM and group DM calls without video, a badge on each person's avatar shows when they're muted or deafened, like newer Discord.
 - **DM header profile:** a DM's header shows the person's avatar (or the group's icon, as in the DM list) instead of the @ icon, and their custom status or activity under their name, like newer Discord. Replaces ProfileInHeader.
+- **New member badge:** a green flower next to the name, in chat, of people who joined the server in the last 7 days, like newer Discord. Tap it to see what it means. Replaces NewMemberBadge.
+- **Unread pins:** a blue dot on the Pins button, above the member list, when a channel has pinned messages you haven't seen yet, like newer Discord. Opening the pins clears it, on your other devices too. Restart the app after turning it on.
 - More backports coming soon...
 
 
@@ -716,7 +719,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab (s
 - **No gap above attachments:** a message with only attachments, embeds, stickers or a bot message layout (or only a GIF or image link, or a forwarded one) no longer leaves an empty gap under the author's name; the attachment starts right under it, like newer Discord.
 - **Blurred spoilers:** hidden spoiler images show a blurred preview under their SPOILER label, like desktop. It's a tiny copy of the image, so it costs almost nothing.
 - **Collapsible settings:** tap a section's header in User Settings (Discord's, Aliucord's or a plugin's) to fold its rows away, and tap again to open them; an arrow at the header's end shows which way it is. Folded sections stay folded.
-- **Whole message presses:** pressing a message lights up all of it (its text, attachments and embeds together), like newer Discord, instead of only the part you touched.
+- **Whole message presses:** pressing a message lights up all of it as one piece (its text, attachments and embeds together), like newer Discord, instead of only the part you touched. Short taps light it up too.
 
 </details>
 
@@ -756,7 +759,7 @@ EXPLANATION: <https://vencord.dev/plugins/MessageLatency>
 Allows you to change the DM icon to any Discord icon through plugin settings.
 
 ### Themes
-Better version of Themer.
+Better version of Themer. Works together with Fixes' New themes option.
 
 ### LocalMute
 Adds a button in channel context menu to block yourself from typing in that channel. This is useful to prevent accidentally typing in honeypot channels.
