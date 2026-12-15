@@ -162,7 +162,12 @@ These plugins are recommended to get and fix features from new Discord. To insta
 
 This page only shows the most relevant/important changes for most Aliucord users, if you want to see more internal changes that are not that relevant for normal Aliucord users, see the [commits page](https://github.com/Aliucord/Aliucord/commits/main).
 
-### 2.11.0 (CURRENT VERSION)
+### 2.12.0 (CURRENT VERSION) - December 15, 2026
+- Fix the agree button on Discord's Terms of Service screen
+- Show the Friend Request Accepted message correctly when you're the one who accepted the request
+- Open images and videos in the media viewer from their original file instead of Discord's media proxy
+
+### 2.11.0 - October 8, 2026
 - Fix some images and videos showing as files
 - No longer detect Aliucord as an old client in plugins like MessageLatency (incorrect date caused this)
 - Fix opening threads by tapping them in a chat message
@@ -173,7 +178,7 @@ This page only shows the most relevant/important changes for most Aliucord users
 - Show unknown permissions when authorizing apps and fix Authorized Apps crash
 - Add JFIF support
 
-### 2.10.0
+### 2.10.0 - September 17, 2026
 - Support new 20MB file size limit
 - Fix spoilered attachments
 - Fix server icon long press
@@ -185,27 +190,27 @@ This page only shows the most relevant/important changes for most Aliucord users
 - Add UI feedback to Token login
 - Fix navbar in Plugin Settings Page
 
-### 2.9.7 
+### 2.9.7 - June 28, 2026
 - Fix avatars not loading
 - Fix crash when clicking on safe mode status
 
-### 2.9.6
+### 2.9.6 - June 28, 2026
 - Display avatars at correct resolution
 
-### 2.9.5
+### 2.9.5 - June 10, 2026
 - Enable reply button in message actions for poll result messages
 - Fix some memory leak issues caused by faulty base app code
 - Fix animated webp rendering in various places
 - Fix absence of create thread button in guilds that have community enabled
 - Fix ViewProfileImages not working with avatar decorations
 
-### 2.9.4
+### 2.9.4 - May 15, 2026
 - Fix crash when opening update notification and fix duplicate plugin entries
 
-### 2.9.3
+### 2.9.3 - May 14, 2026
 - Revert "Support autocomplete entries with the same name" due to it causing app to be slow
 
-### 2.9.2
+### 2.9.2 - May 13, 2026
 - Disable sticker suggestions by default
 - Treat invalid local plugin versions as outdated
 - Fix ghost unread indicator in guilds with forum channels
@@ -213,26 +218,26 @@ This page only shows the most relevant/important changes for most Aliucord users
 - Support autocomplete entries with the same name
 - Fix mismatching clock data (e.g date formatters breaking, old timeouts suddenly being reapplied)
 
-### 2.9.1
+### 2.9.1 - May 4, 2026
 - Fix scrolling bug in dm list
 
-### 2.9.0
+### 2.9.0 - May 3, 2026
 - Fix CoreUpdater and PluginUpdater
 - Allow muted DM's (including Group Channels) with unread mentions to appear in side bar
 
-### 2.8.0
+### 2.8.0 - May 1, 2026
 - Load settings properly
 - Fix Aliucord dir not being created
 - Fix various PluginDownloader bugs
 - Allow disabling updater
 
-### 2.7.1
+### 2.7.1 - February 7, 2026
 - Support slowmode permission
 - Fix collapsing bug
 - Fix admin/owner perms to include new pins perm
 - Scan for repo links only in plugin channels
 
-### 2.7.0
+### 2.7.0 - February 6, 2026
 - Allow installing plugins from link context menu
 - Fix token login
 - Fix "Hide Muted Channels" option accidentally hiding muted threads with unread mentions from channel list
@@ -244,7 +249,7 @@ This page only shows the most relevant/important changes for most Aliucord users
 - Allow installing plugins from #bot-spam channel
 - Fix avatar decorations alignment in DMs list
 
-### 2.6.0
+### 2.6.0 - November 18, 2025
 - Temporarily fix Voice Chat until March
 - Implement avatar decorations
 - Fix animated webp emojis not rendering
@@ -255,12 +260,12 @@ This page only shows the most relevant/important changes for most Aliucord users
 - Disallow creating polls without permission
 - Remove more billing upsells
 
-### 2.5.0
+### 2.5.0 - October 6, 2025
 - Remove old voice workaround
 - Don't remove billing if user has nitro (the "billing settings" section from settings is now also removed for non-nitro users)
 - Fix links opening in aliucord's window instead of the link's app window (such as youtube)
 
-### 2.4.0
+### 2.4.0 - September 29, 2025
 - User decorations coming soon
 - Add Google sideloading block warning
 - Rich video embed fix (such as fxtwitter)
@@ -273,7 +278,7 @@ This page only shows the most relevant/important changes for most Aliucord users
 - Support new pin features
 - Fix duplicate install buttons in #plugin-development channel
 
-### 2.3.1
+### 2.3.1 - August 24, 2025
 - Fix various poll bugs
 - Fix a crash when leaving a server with a forwarded message loaded
 - Fix reply previews
