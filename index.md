@@ -516,7 +516,13 @@ In case it didnt work you may want to try to do the following:
 
 ### BetterMessageLogger
 Better version of MessageLogger with additional options. Also includes options from SimpleMessageLogger. 
-See edit history by long pressing the message.
+It disables MessageLogger and SimpleMessageLogger when Aliucord starts, since it replaces them. They stay in your plugin list.
+
+- **Edit history:** shown in chat and in the message menu (long-press the message). The settings can keep it to only one of them.
+- **Ignore places:** long-press a server, category, channel or thread and pick **Message Logger**. A category covers its channels, and a channel its threads.
+- **Dashboard** (top of the settings): browse and search the logged messages, with their Markdown. Tap one to jump to it, copy it, show its spoilers or remove it from the log.
+- **Tag color and Text color:** picked with Discord's own color picker.
+- **Hide Message:** hides any message from its long-press menu. Off by default, turn it on in the settings.
 
 ### FakeDecor
 Allow users to upload custom avatar decorations locally and through Decor API. Shares API with Vencord, meaning you can also see Vencord users avatar decorations.
