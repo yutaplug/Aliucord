@@ -1,9 +1,9 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-20">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-21">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=10" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=11" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
   <span class="section-selector-label">Choose a section</span>
@@ -803,7 +803,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
     <input class="suggestion-file" id="suggestion-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
     <span class="suggestion-count" id="suggestion-count">0 / 2000</span>
   </div>
-  <p class="suggestion-hint">Up to 3 screenshots and 2 log files (.txt or .log). Only the developer can open logs.</p>
+  <p class="suggestion-hint">Add as many screenshots and log files (.txt or .log) as you need. Only the developer can open logs.</p>
   <ul class="suggestion-previews" id="suggestion-previews"></ul>
   <div class="suggestion-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="suggestion-actions">
