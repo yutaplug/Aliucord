@@ -112,14 +112,12 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
 |Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
 |Nick command|[SlashNick](https://github.com/rushiiMachine/aliucord-plugins/raw/builds/SlashNick.zip)|
-|Duplicate channel|[CloneChannels](https://github.com/DiamondMiner88/aliucord-plugins/raw/builds/CloneChannels.zip)|
 |Webhooks|[EditWebhooks](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/EditWebhooks.zip)|
 |Sorted searching|[Scout](https://github.com/LavaDesu/Awoocord/raw/builds/Scout.zip)|
 |Delete embed|[DeleteEmbeds](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/DeleteEmbeds.zip)|
 |DMTabsV2|[DMTabs](https://github.com/OmegaSunkey/awesomeplugins/raw/builds/DMTabs.zip)|
 |Remove attachments individually|[AttachmentRemover](https://github.com/RazerTexz/My-plugins/raw/builds/AttachmentRemover.zip)|
 |Silent messages|[SilentMessages](https://github.com/RazerTexz/My-plugins/raw/builds/SilentMessages.zip)|
-|Onboarding and channel browser|[Onboarding](https://github.com/yutaplug/yutaplugins/raw/builds/Onboarding.zip)|
 |Copy channel link|[CopyLinks](https://github.com/LampDelivery/AliucordPlugins/raw/builds/CopyLinks.zip)|
 |Message grouping|[Clump](https://github.com/LavaDesu/Awoocord/raw/builds/Clump.zip)|
 |DM previews|[Glance](https://github.com/cillynder/Awoocord/raw/builds/Glance.zip)|
@@ -596,6 +594,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server.
 - **Policy updates screen:** the screen about Discord's updated terms and policies closes with one tap on Got it, instead of coming back until you tap the button many times.
 - **Copy token:** a Copy Token button in My Account, under Delete Account. It warns you before copying: anyone with your token has full access to your account, so never share it.
+- **Lock threads:** adds Lock Thread and Unlock Thread (Lock Post in forums) to the menu that opens when you hold a thread, if you can manage threads. In a locked thread, only people who can manage threads can send messages or open it again once it's archived.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
 
 
@@ -643,7 +642,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Message apps:** Apps in a message's menu and in the ⋮ menu of profiles lists the apps' message and user commands you can use there (in servers, DMs and group DMs, also apps added to your account), in a sheet. Apps with two or more actions are one row that opens to list them (an option), and a search bar at the bottom finds apps and actions. Replaces MessageApps.
 - **Server discovery:** a Discover button (a compass) under Add a Server in the server list opens Discover, like newer Discord, with Servers and Apps tabs. Servers shows featured servers or a category's as cards with their picture, badge and member count, and searches public servers; tap one to preview it and join. Apps browses and searches Discord's app directory by category, and an app's page adds it to your account or to a server you manage. Replaces ServerDiscovery.
 - **Super reactions:** super reactions show as their own chips, before the normal ones, in their colors (outlined when one is yours), and tapping one adds or removes your super reaction. When reacting, a button next to the emoji picker's search bar sends the emoji you pick as a super reaction. Sending needs Nitro. Replaces SuperReactions.
-- **Apps and activities:** newer Discord's app launcher, and activities like Wordle to play with others. Open it from the compass in the chat box, the Apps tab in the chat box's + menu, Activities in a call's controls (after Invite) or the controller in a voice channel's sheet. It shows your recent commands (synced with your account), the apps in this server or chat, and Discord's app directory (Promoted, then categories like Puzzle Games), and its search finds commands and apps. An app's page has Play for an activity, Add App, and its commands (tap one to put it in the chat box). In a call it shows activities only. Activities also start from the app itself in a chat (its Play button or its command, like /wordle). Their bar shows who's playing, as small avatars (with their decorations) next to the leave button. Minimize one to keep using the app while it runs in a small window you can move around. Hold any of the buttons to hide the chat box button, the call row or the + menu tab (with the chat box button hidden, the /apps command opens the launcher), to move the chat box button before the gift button, or to give it a controller or the + menu's Apps icon instead of the compass. Replaces ActivitiesV2.
+- **Apps and activities:** newer Discord's app launcher, and activities like Wordle to play with others. Open it from the compass in the chat box, the Apps tab in the chat box's + menu, Activities in a call's controls (after Invite) or the button at the top of a voice channel's sheet. It shows your recent commands (synced with your account), the apps in this server or chat, and Discord's app directory (Promoted, then categories like Puzzle Games), and its search finds commands and apps. An app's page has Play for an activity, Add App, and its commands (tap one to put it in the chat box). In a call it shows activities only. Activities also start from the app itself in a chat (its Play button or its command, like /wordle). Their bar shows who's playing, as small avatars (with their decorations) next to the leave button. Minimize one to keep using the app while it runs in a small window you can move around. Hold any of the buttons to hide the chat box button, the call row or the + menu tab (with the chat box button hidden, the /apps command opens the launcher), to move the chat box button before the gift button, or to pick the icon of the chat box and call buttons (compass, controller or the + menu's Apps icon). Replaces ActivitiesV2.
 - **Recent avatars:** changing your avatar in User Profile shows your six most recent profile pictures, synced with Discord. Tap one to use it again (saved with Save, like a picked picture), or hold it to remove it from the list. Replaces RecentProfilePictures.
 - **Delete app replies:** delete an app's reply to a command or app you used, in servers and DMs, like in newer Discord.
 - **Profile effects:** names show the font, colors and effect people picked (display name styles) in DMs, the friends list and profiles, and role gradients in servers; profiles show their profile colors, profile frame and animated profile effect. Each can be turned off in its options. "Full names in chat" (off) shows long names above messages in full, with their tags and time on the line under them. Replaces ProfileEffects.
@@ -663,6 +662,11 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **DM header profile:** a DM's header shows the person's avatar (or the group's icon, as in the DM list) instead of the @ icon, and their custom status or activity under their name, like newer Discord. Replaces ProfileInHeader.
 - **New member badge:** a green flower next to the name, in chat, of people who joined the server in the last 7 days, like newer Discord. Tap it to see what it means. Replaces NewMemberBadge.
 - **Unread pins:** a blue dot on the Pins button, above the member list, when a channel has pinned messages you haven't seen yet, like newer Discord. Opening the pins clears it, on your other devices too. Restart the app after turning it on.
+- **Onboarding and Browse Channels:** community servers get a Browse Channels row in their channel list, where you follow the channels and categories you want to see, with a search. The others leave the channel list and no longer make the server unread; Show All Channels, in the menu under the server's name, brings them all back. In servers with questions the row is Channels & Roles, where you can change your answers, and the server asks its questions when you join. Until you answer them, a bar that opens them takes the place of the chat box. Replaces Onboarding and ChannelBrowser.
+- **Rules channel icon:** a server's rules channel has newer Discord's book icon instead of a #, in the channel list, at the top of the chat and in the channel's details. Pick the new or the old book, or let it follow the NewIcons plugin. Themes made for the Themes plugin can replace it. Replaces UITweaks.
+- **Modern channel list:** a server's channel list looks like newer Discord's, with the server's name under its banner, the member count, Search and invite buttons, the boost bar in servers that show it, and category names without capitals.
+- **Discoverable label:** shows "Discoverable" under the channel's name at the top of the chat when messages in the channel can be shown on web pages.
+- **Clone channel:** hold any channel you can see and tap Clone Channel to make a copy of it, in its own server or in another one where you can manage channels. The copy keeps the topic, permissions, category and other settings, without the messages. In another server it's made outside any category and only keeps the permissions for @everyone, since the roles aren't there. Holding a voice channel opens that menu too. Replaces CloneChannels.
 - More backports coming soon...
 
 
@@ -679,6 +683,7 @@ Fixes what's broken in Discord 126.21 and backports features from newer Discord.
 - **Open menus fully:** menus that slide up from the bottom, like a message's long-press actions, open all the way instead of half-way, so you don't have to swipe them up. Handy with a mouse or keyboard.
 - **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, double-tap to zoom in or out, or use the zoom buttons in the video's controls.
 - **GIF and sticker cache:** keeps the GIFs you see in the GIF picker and stickers (in chat and the sticker picker) on your phone, so they show right away next time instead of downloading again. Its options set how much space it uses (100MB to 2GB, or unlimited), how long it keeps what you haven't seen (forever, or a day to 3 months), and have a Clear cache button.
+- **Emoji cache:** keeps the custom emojis you see on your phone, so they show right away instead of downloading again. Its options set how much space it uses (50MB to 1GB) and have a Clear cache button.
 - **Paste GIFs into the chat box:** picking a GIF puts its link in the chat box instead of sending it right away, so you can add a message. The GIF picker stays open, or closes after picking (always, or only after a search) with the "After picking a GIF" option. Replaces AppendGifAsUrl.
 - **Silent typing:** others don't see "is typing..." while you type. Its "Keyboard button in the chat box" option adds a keyboard button before the emoji button to turn it on and off (crossed out while it's on). Options make it see-through, hide it while you type, and turn off the message shown when you tap it. Replaces BetterSilentTyping and BestSilentTyping.
 - **No delete confirmation:** Delete Message in a message's menu deletes it right away, without asking if you're sure. Replaces 1ClickDelete.
@@ -740,9 +745,6 @@ IRC Layout.
 ### PlayEmbeds
 Plays video and audio embeds from anywhere (youtube, soundcloud, spotify, fxtwitter, etc.)
 Replaces PlayableEmbeds/Fluff.
-
-### Onboarding
-Backports Onboarding & "Channels & Roles" button.
 
 ### Shop
 Backports browsing Discord Shop collections and collectibles from User Settings.
