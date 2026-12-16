@@ -10,6 +10,7 @@
   const MAX_TEXT = 2000;
   const MIN_TEXT = 5;
   const MAX_LOGS = 2;
+  const MAX_VIDEOS = 1;
   const MAX_LOG_BYTES = 1_500_000; // after gzip, as the server stores it
   const MAX_VIDEO_BYTES = 50_000_000;
   const ADMIN_KEY = 'suggestions-admin';
@@ -115,9 +116,12 @@
 
   /**
    * "Attach logs" and "Add a video" buttons with the list of picked files, for the suggestion form and the
-   * reply box. report(message) shows a problem (or '' to clear it); addTo(formData) adds the files.
+   * reply and edit boxes. report(message) shows a problem (or '' to clear it); addTo(formData) adds the files.
+   * [sent] is the message being edited: the files it already has count towards the limits.
    */
-  function attachmentPicker(report) {
+  function attachmentPicker(report, sent) {
+    const maxLogs = MAX_LOGS - (sent?.logs?.length ?? 0);
+    const maxVideos = MAX_VIDEOS - (sent?.videos?.length ?? 0);
     const logs = []; // File, gzipped when the browser can, with shownName and shownSize
     const videos = []; // File
     const makeButton = (icon, accept, multiple, onFiles) => {
@@ -150,7 +154,7 @@
     };
     const logButton = makeButton(LOG_ICON, '.txt,.log,text/plain', true, async files => {
       for (const file of files) {
-        if (logs.length >= MAX_LOGS) {
+        if (logs.length >= maxLogs) {
           report(`You can attach up to ${MAX_LOGS} log files.`);
           break;
         }
@@ -209,9 +213,10 @@
         item.append(name, size, remove);
         return item;
       }));
-      logButton.button.disabled = logs.length >= MAX_LOGS;
+      logButton.button.disabled = logs.length >= maxLogs;
       logButton.label.textContent = 'Attach logs';
       videoButton.button.hidden = !videosOn && !videos.length;
+      videoButton.button.disabled = maxVideos <= 0;
       videoButton.label.textContent = videos.length ? 'Replace video' : 'Add a video';
     }
     render();
@@ -238,10 +243,12 @@
 
   /**
    * Screenshots picked with [input] (a hidden file input) and shown as thumbnails in [shelf], for the
-   * suggestion form and the reply box. [control] is the label or button that opens the input.
+   * suggestion form and the reply and edit boxes. [control] is the label or button that opens the input.
    * report(message) shows a problem (or '' to clear it); addTo(formData) adds the re-encoded images.
+   * [sent] is the message being edited: the screenshots it already has count towards the limit.
    */
-  function screenshotPicker(input, control, shelf, report) {
+  function screenshotPicker(input, control, shelf, report, sent) {
+    const maxShots = MAX_IMAGES - (sent?.images?.length ?? 0);
     const picked = []; // { blob, url }
 
     function show() {
@@ -263,7 +270,7 @@
         item.append(img, remove);
         return item;
       }));
-      const full = picked.length >= MAX_IMAGES;
+      const full = picked.length >= maxShots;
       input.disabled = full;
       if (control instanceof HTMLButtonElement) control.disabled = full;
       else control.classList.toggle('is-disabled', full);
@@ -272,7 +279,7 @@
     input.addEventListener('change', async () => {
       const files = [...input.files];
       input.value = '';
-      const room = MAX_IMAGES - picked.length;
+      const room = maxShots - picked.length;
       report(files.length > room ? `You can add up to ${MAX_IMAGES} screenshots.` : '');
       for (const file of files.slice(0, room)) {
         if (!file.type.startsWith('image/')) {
@@ -301,6 +308,40 @@
         picked.splice(0).forEach(shot => URL.revokeObjectURL(shot.url));
         show();
       },
+    };
+  }
+
+  /**
+   * The attach buttons (tools) of a reply or edit box, with what's picked in them (shelf and list). [sent] is the
+   * message being edited, if any.
+   */
+  function messageFiles(report, sent) {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.className = 'suggestion-file';
+    input.accept = 'image/png,image/jpeg,image/webp,image/gif';
+    input.multiple = true;
+    input.tabIndex = -1;
+    input.setAttribute('aria-hidden', 'true');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'suggestion-button';
+    button.innerHTML = IMAGE_ICON;
+    button.append('Add screenshots');
+    button.addEventListener('click', () => input.click());
+    const shelf = document.createElement('ul');
+    shelf.className = 'suggestion-previews';
+    const shots = screenshotPicker(input, button, shelf, report, sent);
+    const files = attachmentPicker(report, sent);
+    const tools = document.createElement('div');
+    tools.className = 'suggestion-toolbar';
+    tools.append(button, input, ...files.buttons);
+    return {
+      elements: [tools, shelf, files.list],
+      get count() { return shots.count + files.count; },
+      get hasVideo() { return files.hasVideo; },
+      addTo(data) { shots.addTo(data); files.addTo(data); },
+      clear() { shots.clear(); files.clear(); },
     };
   }
 
@@ -558,11 +599,12 @@
   }
 
   /**
-   * Swaps [shown] (a message's text) for a box to edit it in place, saved with PATCH [path]. [min] is the
-   * shortest text allowed (0 for replies, which can be just files).
+   * Swaps [shown] (the text of [message], a suggestion or reply) for a box to edit it and attach more files,
+   * saved with PATCH [path]. [min] is the shortest text allowed (0 for replies, which can be just files).
    */
-  function editText(shown, value, path, min) {
+  function editMessage(shown, message, path, min) {
     if (shown.nextElementSibling?.classList.contains('suggestion-edit')) return;
+    const value = message.text;
     const editor = document.createElement('form');
     editor.className = 'suggestion-reply-editor suggestion-edit';
     const field = document.createElement('textarea');
@@ -583,10 +625,11 @@
     const status = document.createElement('p');
     status.className = 'suggestion-status';
     status.setAttribute('role', 'status');
+    const files = messageFiles(problem => setStatus(status, problem, problem ? 'error' : undefined), message);
     const wasHidden = shown.hidden;
-    cancel.addEventListener('click', () => { editor.remove(); shown.hidden = wasHidden; });
+    cancel.addEventListener('click', () => { files.clear(); editor.remove(); shown.hidden = wasHidden; });
     row.append(save, cancel);
-    editor.append(field, row, status);
+    editor.append(field, ...files.elements, row, status);
     editor.addEventListener('submit', async event => {
       event.preventDefault();
       const text = field.value.trim();
@@ -594,15 +637,14 @@
         setStatus(status, `Write at least ${min} characters.`, 'error');
         return;
       }
+      const data = new FormData();
+      data.append('text', text);
+      files.addTo(data);
       save.disabled = cancel.disabled = true;
-      setStatus(status, 'Saving…');
+      setStatus(status, files.hasVideo ? 'Uploading the video…' : 'Saving…');
       try {
-        await request(path, {
-          method: 'PATCH',
-          admin: Boolean(password),
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text }),
-        });
+        await request(path, { method: 'PATCH', admin: Boolean(password), body: data });
+        files.clear();
         loadSuggestions();
       } catch (error) {
         setStatus(status, error.message, 'error');
@@ -655,7 +697,7 @@
         edit.type = 'button';
         edit.className = 'suggestion-link';
         edit.textContent = 'Edit';
-        edit.addEventListener('click', () => editText(text, reply.text, `/replies/${reply.id}`, 0));
+        edit.addEventListener('click', () => editMessage(text, reply, `/replies/${reply.id}`, 0));
         tools.append(edit);
       }
       if (password && reply.id) {
@@ -714,26 +756,7 @@
     status.className = 'suggestion-status';
     status.setAttribute('role', 'status');
     const report = message => setStatus(status, message, message ? 'error' : undefined);
-    const shotInput = document.createElement('input');
-    shotInput.type = 'file';
-    shotInput.className = 'suggestion-file';
-    shotInput.accept = 'image/png,image/jpeg,image/webp,image/gif';
-    shotInput.multiple = true;
-    shotInput.tabIndex = -1;
-    shotInput.setAttribute('aria-hidden', 'true');
-    const shotButton = document.createElement('button');
-    shotButton.type = 'button';
-    shotButton.className = 'suggestion-button';
-    shotButton.innerHTML = IMAGE_ICON;
-    shotButton.append('Add screenshots');
-    shotButton.addEventListener('click', () => shotInput.click());
-    const shelf = document.createElement('ul');
-    shelf.className = 'suggestion-previews';
-    const shots = screenshotPicker(shotInput, shotButton, shelf, report);
-    const files = attachmentPicker(report);
-    const tools = document.createElement('div');
-    tools.className = 'suggestion-toolbar';
-    tools.append(shotButton, shotInput, ...files.buttons);
+    const files = messageFiles(report);
     const row = document.createElement('div');
     row.className = 'suggestion-admin-actions';
     const send = document.createElement('button');
@@ -744,13 +767,13 @@
     cancel.type = 'button';
     cancel.className = 'suggestion-button';
     cancel.textContent = 'Cancel';
-    cancel.addEventListener('click', () => { shots.clear(); editor.remove(); onClose(); });
+    cancel.addEventListener('click', () => { files.clear(); editor.remove(); onClose(); });
     row.append(send, cancel);
-    editor.append(...(nameInput ? [nameInput] : []), field, tools, shelf, files.list, row, status);
+    editor.append(...(nameInput ? [nameInput] : []), field, ...files.elements, row, status);
     editor.addEventListener('submit', async event => {
       event.preventDefault();
       const text = field.value.trim();
-      if (!text && !files.count && !shots.count) {
+      if (!text && !files.count) {
         setStatus(status, 'Write a reply or attach a file.', 'error');
         field.focus();
         return;
@@ -759,7 +782,6 @@
       data.append('text', text);
       const name = nameInput ? nameInput.value.trim() : '';
       if (nameInput) data.append('name', name);
-      shots.addTo(data);
       files.addTo(data);
       send.disabled = cancel.disabled = true;
       setStatus(status, files.hasVideo ? 'Uploading the video…' : 'Sending…');
@@ -769,7 +791,7 @@
           if (name) localStorage.setItem(NAME_KEY, name);
           else localStorage.removeItem(NAME_KEY);
         }
-        shots.clear();
+        files.clear();
         loadSuggestions();
       } catch (error) {
         setStatus(status, error.message, 'error');
@@ -799,7 +821,7 @@
       edit.type = 'button';
       edit.className = 'suggestion-link';
       edit.textContent = 'Edit';
-      edit.addEventListener('click', () => editText(text, item.text, `/suggestions/${item.id}`, MIN_TEXT));
+      edit.addEventListener('click', () => editMessage(text, item, `/suggestions/${item.id}`, MIN_TEXT));
       actions.append(edit);
     }
     return actions;
@@ -833,7 +855,7 @@
         actions.after(editor);
         editor.querySelector('textarea').focus();
       }),
-      button('Edit', '', async () => editText(text, item.text, `/suggestions/${item.id}`, MIN_TEXT)),
+      button('Edit', '', async () => editMessage(text, item, `/suggestions/${item.id}`, MIN_TEXT)),
       button(nextStatus === 'done' ? 'Mark done' : 'Reopen', '', async () => {
         await request(`/suggestions/${item.id}`, {
           method: 'PATCH',
