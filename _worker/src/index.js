@@ -23,8 +23,6 @@ const MAX_IMAGES = 3;
 const MAX_IMAGE_BYTES = 1_500_000; // D1 stores at most 2 MB in one value
 const PAGE_SIZE = 30;
 const HOUR = 60 * 60 * 1000;
-const PER_HOUR = 5;
-const PER_DAY = 20;
 const MAX_NAME = 32;
 const VOTES_PER_HOUR = 100;
 const MAX_LOGS = 2;
@@ -230,13 +228,6 @@ async function createSuggestion(request, env) {
   if (attachments.error) return attachments.error;
 
   const now = Date.now();
-  const { lastHour, lastDay } = await env.DB
-    .prepare('SELECT COUNT(CASE WHEN created_at > ? THEN 1 END) AS lastHour, COUNT(*) AS lastDay FROM suggestions WHERE sender = ? AND created_at > ?')
-    .bind(now - HOUR, sender, now - 24 * HOUR)
-    .first();
-  if (lastHour >= PER_HOUR || lastDay >= PER_DAY) {
-    return json({ error: 'You sent a lot of suggestions recently. Try again later.' }, 429);
-  }
 
   const videos = await storeVideos(env, attachments.videos);
   if (videos.error) return videos.error;
