@@ -522,7 +522,55 @@ See edit history by long pressing the message.
 Allow users to upload custom avatar decorations locally and through Decor API. Shares API with Vencord, meaning you can also see Vencord users avatar decorations.
 
 ### Fixes
-Fixes what's broken in Discord 126.21 and backports features from newer Discord. The plugin settings have tabs for Essential, Backports, Other and Layout options, with a search box above them to find any option, and every option can be turned on or off there. Essential options are on by default, Backports, Other and Layout options are off until you turn them on (except Fixes in settings and Reactions sheet). After installing or updating, a popup asks which backports you want, each with a switch, and "Select all" picks all or none: tap Save to turn them on (if you're updating, the ones you were using are already picked, and ones whose plugin you kept stay off, so Save keeps your plugins). Turning on a backport that replaces a plugin you have disables that plugin, or uninstalls it if you tick the box. Later asks again next time. When an update brings new backports, the popup shows up again with just those. "Don't ask again" closes it without changing anything, and it never comes back, not even for new backports. The Logs tab shares the app's log or saves it to Downloads (with your phone, versions, options and plugins at the top) to send when something doesn't work. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs. Many options replace a separate plugin (it says "Replaces" and the plugin's name in bold under the option), and an option stays off while the plugin it replaces is enabled. After installing Fixes and restarting, a dialog lists those plugins, each with a switch (all off) and the option replacing it: switch on the ones to replace and tap Disable. They stay in your plugin list and can be turned back on, or tick "Uninstall instead of disabling" to delete them. Cancel asks again next time, and "Don't ask again" keeps them all and never shows the dialog at startup again, even when an update replaces more plugins. Plugins you keep aren't asked about again unless you reinstall them, and while any are still enabled, a warning under the settings tabs opens the same dialog. Turning on an option in the settings also disables the plugin it replaces. "Uninstall replaced plugins", behind the filter button at the top right, makes that (and the dialog's first choice) uninstall the plugin instead, and the red "Remove all replaced plugins" button at the top of the settings uninstalls every installed plugin Fixes replaces at once, after a warning listing them, and turns on the options that replace them. The filter button shows all options, or only the enabled or only the disabled ones, and can list the newest options first, hide the category bar while you search, and have each category open where you left it. The changelog button next to it shows what's new in each version.
+Fixes what's broken in Discord 126.21 and backports features from newer Discord.
+
+- **Essential** options are on by default.
+- **Backports**, **Other** and **Layout** options are off until you turn them on (except Fixes in settings and Reactions sheet).
+- Many options replace a separate plugin, so you don't need both.
+
+<details markdown="1">
+<summary>Choosing backports after installing or updating</summary>
+
+A popup asks which backports you want. Switch on the ones you want and tap **Save**.
+
+- **Select all:** picks all or none.
+- **Later:** asks again next time.
+- **Don't ask again:** closes the popup without changing anything. It never comes back, not even for new backports.
+- **When updating:** the backports you were using are already picked, and ones whose plugin you kept stay off, so Save keeps your plugins.
+- **New backports:** when an update brings some, the popup shows up again with just those.
+- **Replaced plugins:** turning on a backport disables the plugin it replaces, or uninstalls it if you tick the box.
+
+</details>
+
+<details markdown="1">
+<summary>Plugins that Fixes replaces</summary>
+
+Options that replace a plugin say "Replaces" and its name in bold. An option stays off while the plugin it replaces is enabled, and turning the option on in the settings disables that plugin.
+
+After installing Fixes and restarting, a dialog lists the plugins it can replace. Switch on the ones to replace (all are off at first) and tap **Disable**.
+
+- **Disabled plugins:** stay in your plugin list, and you can turn them back on.
+- **Uninstall instead of disabling:** tick it to delete them instead.
+- **Cancel:** asks again next time.
+- **Don't ask again:** keeps them all and never shows the dialog at startup again, even when an update replaces more plugins.
+- **Plugins you keep:** aren't asked about again unless you reinstall them. While any are still enabled, a warning under the settings tabs opens the same dialog.
+- **Uninstall replaced plugins** (behind the filter button): turning on an option uninstalls the plugin instead of disabling it, and the dialog starts with uninstalling picked.
+- **Remove all replaced plugins** (red button at the top of the settings): uninstalls every installed plugin Fixes replaces, after a warning listing them, and turns on the options that replace them.
+
+</details>
+
+<details markdown="1">
+<summary>Finding your way around the settings</summary>
+
+- **Tabs:** Essential, Backports, Other and Layout, where every option can be turned on or off.
+- **Search box:** above the tabs, finds any option.
+- **Filter button** (top right): shows all, only enabled or only disabled options. It can also list the newest options first, hide the category bar while you search, and have each category open where you left it.
+- **Changelog button** (next to the filter): shows what's new in each version.
+- **Logs tab:** shares the app's log or saves it to Downloads, to send when something doesn't work. Your phone, versions, options and plugins are at the top. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs.
+
+</details>
+
+**All options:**
 
 <details markdown="1">
 <summary>Essential</summary>
