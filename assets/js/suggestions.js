@@ -370,7 +370,10 @@
     const author = document.createElement('span');
     author.className = 'suggestion-author' + (item.name ? '' : ' is-anonymous');
     author.textContent = item.name || 'Anonymous';
-    meta.append(badge, author, time);
+    const number = document.createElement('span');
+    number.className = 'suggestion-number';
+    number.textContent = '#' + item.id;
+    meta.append(badge, number, author, time);
     if (item.edited_at) meta.append(editedMark(item.edited_at));
     if (item.status === 'done' && item.done_at) {
       const done = document.createElement('span');
