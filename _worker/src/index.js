@@ -1,16 +1,19 @@
 // API for the Suggestions section of the site (assets/js/suggestions.js).
 //
 //   GET    /suggestions?status=open|done|all&sort=new|top&cursor=<next>  public list, with each one's replies
-//   POST   /suggestions        multipart form: text, name (optional), images (up to 3), logs (up to 2), videos (1), website (honeypot)
+//   POST   /suggestions        multipart form: text, name (optional), images, logs, videos (1), website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
-//   POST   /suggestions/<id>/replies  multipart form: text, name (optional), images (up to 3), logs (up to 2), videos (1), website (honeypot).
+//   POST   /suggestions/<id>/replies  multipart form: text, name (optional), images, logs, videos (1), website (honeypot).
 //                              Anyone; with the Authorization password it's the site owner's reply
 //   GET    /images/<id>        a screenshot
 //   GET    /logs/<id>          admin or log reader: a log file (text/plain, or application/gzip as the browser packed it)
 //   GET    /videos/<id>        a video (from R2; supports Range)
 //   GET    /admin              204 if the Authorization password is right
 //   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin), {"text": "..."} (admin or its sender), or both;
-//                              or a multipart form: text, and images, logs and videos to add (admin or its sender)
+//                              or a multipart form (admin or its sender): text, images, logs and videos to add, and the
+//                              ids of those to remove (remove_images, remove_logs, remove_videos). A message has no limit
+//                              on files but one request does (MAX_REQUEST_FILES/BYTES), so the page adds the rest of a
+//                              new message's files this way, with continue=1, which doesn't mark it edited
 //   PATCH  /replies/<id>       JSON {"text": "..."} or the same form: its writer, or the site owner (who alone edits their own replies)
 //   DELETE /suggestions/<id>   admin: ?ban=1 also bans the sender and removes all their suggestions, replies and votes
 //   DELETE /replies/<id>       admin: ?ban=1 also bans the writer and removes everything they sent
@@ -20,13 +23,16 @@
 
 const MIN_TEXT = 5;
 const MAX_TEXT = 2000;
-const MAX_IMAGES = 3;
 const MAX_IMAGE_BYTES = 1_500_000; // D1 stores at most 2 MB in one value
 const PAGE_SIZE = 30;
 const HOUR = 60 * 60 * 1000;
 const MAX_NAME = 32;
 const VOTES_PER_HOUR = 100;
-const MAX_LOGS = 2;
+const FILE_KINDS = ['images', 'logs', 'videos']; // each is a table and a form field
+// For screenshots and logs in one request: D1 gets them as JSON, which takes many times their size of a Worker's 128 MB.
+const MAX_REQUEST_FILES = 10;
+const MAX_REQUEST_BYTES = 8_000_000;
+const CONTINUE_TIME = 15 * 60 * 1000; // how long after sending a message its other files can follow
 const MAX_LOG_BYTES = 1_500_000; // as stored: the browser gzips logs first, so the text itself can be far larger
 const MAX_LOG_NAME = 100;
 const REPLIES_PER_HOUR = 10;
@@ -182,11 +188,11 @@ async function listSuggestions(request, url, env) {
       const owner = image.reply_id ? repliesById.get(image.reply_id) : byId.get(image.suggestion_id);
       owner?.images.push(image.id);
     }
-    // Everyone sees that logs were sent; only the site owner (and the log reader key) sees their names and can download them.
+    // Everyone sees that logs were sent. Only the site owner (and the log reader key) can download them; their names
+    // are also shown to who sent them, to remove them.
     for (const log of logs) {
-      const shown = logReader ? { id: log.id, name: log.name } : {};
       const owner = log.reply_id ? repliesById.get(log.reply_id) : byId.get(log.suggestion_id);
-      owner?.logs.push(shown);
+      owner?.logs.push(logReader || owner.mine ? { id: log.id, name: log.name } : {});
     }
     for (const video of videos) {
       const owner = video.reply_id ? repliesById.get(video.reply_id) : byId.get(video.suggestion_id);
@@ -308,7 +314,11 @@ function cleanName(raw) {
 /** The screenshots, logs and videos in a form, checked, or { error } with the response to send. */
 async function readAttachments(form, env) {
   const imageFiles = form.getAll('images').filter(file => typeof file === 'object' && file.size > 0);
-  if (imageFiles.length > MAX_IMAGES) return { error: json({ error: `Add at most ${MAX_IMAGES} screenshots.` }, 400) };
+  const logFiles = form.getAll('logs').filter(file => typeof file === 'object' && file.size > 0);
+  const bytes = [...imageFiles, ...logFiles].reduce((sum, file) => sum + file.size, 0);
+  if (imageFiles.length + logFiles.length > MAX_REQUEST_FILES || bytes > MAX_REQUEST_BYTES) {
+    return { error: json({ error: 'Too many files at once. Send fewer, then add the rest by editing.' }, 400) };
+  }
   const images = [];
   for (const file of imageFiles) {
     if (file.size > MAX_IMAGE_BYTES) return { error: json({ error: 'A screenshot is too large.' }, 400) };
@@ -318,8 +328,6 @@ async function readAttachments(form, env) {
     images.push({ type, data });
   }
 
-  const logFiles = form.getAll('logs').filter(file => typeof file === 'object' && file.size > 0);
-  if (logFiles.length > MAX_LOGS) return { error: json({ error: `Attach at most ${MAX_LOGS} log files.` }, 400) };
   const logs = [];
   for (const file of logFiles) {
     if (file.size > MAX_LOG_BYTES) return { error: json({ error: `${file.name || 'A log file'} is too large.` }, 400) };
@@ -412,37 +420,62 @@ async function readEdit(request) {
 }
 
 /**
- * The files an edit adds, checked like a new message's, or { error }. [owner] is the SQL condition for the files
- * the message (with [id]) already has: they count towards the limits.
+ * What an edit does to a message's files: { added, removed, removedCount, left, owner, id }, or { error }. [owner]
+ * is the SQL condition for the files of the message with [id], so only its own can be removed.
  */
-async function readAddedFiles(form, env, owner, id) {
-  if (!form) return { images: [], logs: [], videos: [] };
-  const added = await readAttachments(form, env);
+async function readFileChanges(form, env, owner, id) {
+  const added = form ? await readAttachments(form, env) : { images: [], logs: [], videos: [] };
   if (added.error) return added;
-  const had = await env.DB.prepare('SELECT ' + ['images', 'logs', 'videos']
-    .map(table => `(SELECT COUNT(*) FROM ${table} WHERE ${owner}) AS ${table}`).join(', ')).bind(id).first();
-  const tooMany = (kind, max) => added[kind].length > 0 && had[kind] + added[kind].length > max;
-  if (tooMany('images', MAX_IMAGES)) return { error: json({ error: `A message can have at most ${MAX_IMAGES} screenshots.` }, 400) };
-  if (tooMany('logs', MAX_LOGS)) return { error: json({ error: `A message can have at most ${MAX_LOGS} log files.` }, 400) };
-  if (tooMany('videos', MAX_VIDEOS)) return { error: json({ error: `A message can have at most ${MAX_VIDEOS} video.` }, 400) };
-  return added;
+  const removed = {};
+  for (const kind of FILE_KINDS) {
+    removed[kind] = JSON.stringify((form?.getAll('remove_' + kind) ?? []).map(parseId).filter(Boolean));
+  }
+  const counts = await env.DB.prepare('SELECT ' + FILE_KINDS.map((kind, index) =>
+    `(SELECT COUNT(*) FROM ${kind} WHERE ${owner}) AS ${kind},` +
+    ` (SELECT COUNT(*) FROM ${kind} WHERE ${owner} AND id IN (SELECT value FROM json_each(?${index + 2}))) AS removed_${kind}`)
+    .join(', ')).bind(id, ...FILE_KINDS.map(kind => removed[kind])).first();
+  if (added.videos.length && counts.videos - counts.removed_videos + added.videos.length > MAX_VIDEOS) {
+    return { error: json({ error: `A message can have at most ${MAX_VIDEOS} video.` }, 400) };
+  }
+  const total = of => FILE_KINDS.reduce((sum, kind) => sum + of(kind), 0);
+  const removedCount = total(kind => counts['removed_' + kind]);
+  const addedCount = total(kind => added[kind].length);
+  return { added, removed, addedCount, removedCount, left: total(kind => counts[kind]) - removedCount + addedCount, owner, id };
 }
 
-/** Runs [update] and saves the files an edit adds in one transaction. Returns a response if a video couldn't be saved. */
-async function saveEdit(env, update, suggestion, reply, added, now) {
-  const videos = await storeVideos(env, added.videos);
-  if (videos.error) return videos.error;
+/** Whether a PATCH changes a message, rather than nothing or only bringing the rest of a new message's files. */
+function isEdit(form, row, text, files, now) {
+  if (text !== row.text || files.removedCount) return true;
+  return files.addedCount > 0 && !(form.get('continue') && now - row.created_at < CONTINUE_TIME);
+}
+
+/**
+ * Runs [update] (statements) and the changes to the message's [files] (from readFileChanges, or null) in one
+ * transaction. Returns a response if a video couldn't be saved, otherwise null.
+ */
+async function saveEdit(env, update, suggestion, reply, files, now) {
+  const statements = [...update];
+  let videos = { stored: [] };
+  let oldVideos = [];
+  if (files?.removedCount) {
+    const which = kind => `${kind} WHERE ${files.owner} AND id IN (SELECT value FROM json_each(?2))`;
+    ({ results: oldVideos } = await env.DB.prepare('SELECT key FROM ' + which('videos')).bind(files.id, files.removed.videos).all());
+    statements.push(...FILE_KINDS.map(kind => env.DB.prepare('DELETE FROM ' + which(kind)).bind(files.id, files.removed[kind])));
+  }
+  if (files?.addedCount) {
+    videos = await storeVideos(env, files.added.videos);
+    if (videos.error) return videos.error;
+    statements.push(...attachmentRows(env, String(suggestion), reply && String(reply), files.added, videos.stored, now));
+  }
+  if (!statements.length) return null;
   try {
-    await env.DB.batch([update, ...attachmentRows(env, String(suggestion), reply && String(reply), added, videos.stored, now)]);
+    await env.DB.batch(statements);
   } catch (error) {
     await removeVideos(env, videos.stored.map(video => video.key));
     throw error;
   }
+  await removeVideos(env, oldVideos.map(video => video.key));
   return null;
-}
-
-function countFiles({ images, logs, videos }) {
-  return images.length + logs.length + videos.length;
 }
 
 async function updateSuggestion(request, env, id) {
@@ -451,12 +484,12 @@ async function updateSuggestion(request, env, id) {
   const { body, form } = edit;
   if (!body || (!('status' in body) && !('text' in body))) return json({ error: 'Nothing to change.' }, 400);
   const admin = await isAdmin(request, env);
-  const row = await env.DB.prepare('SELECT sender, text FROM suggestions WHERE id = ?').bind(id).first();
+  const row = await env.DB.prepare('SELECT sender, text, created_at FROM suggestions WHERE id = ?').bind(id).first();
   if (!row) return notFound();
   const now = Date.now();
   const sets = [];
   const args = [];
-  let added = { images: [], logs: [], videos: [] };
+  let files = null;
   if ('status' in body) {
     if (!admin) return json({ error: 'Wrong password.' }, 401);
     if (body.status !== 'open' && body.status !== 'done') return json({ error: 'Invalid status.' }, 400);
@@ -470,19 +503,17 @@ async function updateSuggestion(request, env, id) {
     const text = typeof body.text === 'string' ? body.text.replace(/\r\n?/g, '\n').trim() : '';
     if (text.length < MIN_TEXT) return json({ error: `Write at least ${MIN_TEXT} characters.` }, 400);
     if (text.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters.` }, 400);
-    added = await readAddedFiles(form, env, 'suggestion_id = ?1 AND reply_id IS NULL', id);
-    if (added.error) return added.error;
-    if (text !== row.text || countFiles(added)) {
+    files = await readFileChanges(form, env, 'suggestion_id = ?1 AND reply_id IS NULL', id);
+    if (files.error) return files.error;
+    if (isEdit(form, row, text, files, now)) {
       sets.push('text = ?', 'edited_at = ?');
       args.push(text, now);
     }
   }
-  if (sets.length) {
-    const update = env.DB.prepare(`UPDATE suggestions SET ${sets.join(', ')} WHERE id = ?`).bind(...args, id);
-    const failed = await saveEdit(env, update, id, null, added, now);
-    if (failed) return failed;
-  }
-  return new Response(null, { status: 204 });
+  const update = sets.length
+    ? [env.DB.prepare(`UPDATE suggestions SET ${sets.join(', ')} WHERE id = ?`).bind(...args, id)]
+    : [];
+  return (await saveEdit(env, update, id, null, files, now)) ?? new Response(null, { status: 204 });
 }
 
 async function editReply(request, env, id) {
@@ -490,10 +521,7 @@ async function editReply(request, env, id) {
   if (!edit) return json({ error: 'Invalid request.' }, 400);
   const { body, form } = edit;
   if (typeof body?.text !== 'string') return json({ error: 'Invalid reply.' }, 400);
-  const row = await env.DB.prepare('SELECT suggestion_id, from_owner, sender, text,' +
-    ' (SELECT COUNT(*) FROM images WHERE reply_id = r.id) + (SELECT COUNT(*) FROM logs WHERE reply_id = r.id)' +
-    ' + (SELECT COUNT(*) FROM videos WHERE reply_id = r.id) AS files' +
-    ' FROM replies r WHERE id = ?').bind(id).first();
+  const row = await env.DB.prepare('SELECT suggestion_id, from_owner, sender, text, created_at FROM replies WHERE id = ?').bind(id).first();
   if (!row) return notFound();
   const admin = await isAdmin(request, env);
   // The site owner edits any reply; anyone else only their own.
@@ -502,17 +530,14 @@ async function editReply(request, env, id) {
   }
   const text = body.text.replace(/\r\n?/g, '\n').trim();
   if (text.length > MAX_TEXT) return json({ error: `Keep the reply under ${MAX_TEXT} characters.` }, 400);
-  const added = await readAddedFiles(form, env, 'reply_id = ?1', id);
-  if (added.error) return added.error;
-  const addedCount = countFiles(added);
-  if (!text && !row.files && !addedCount) return json({ error: 'Write a reply, or delete it instead.' }, 400);
-  if (text !== row.text || addedCount) {
-    const now = Date.now();
-    const update = env.DB.prepare('UPDATE replies SET text = ?, edited_at = ? WHERE id = ?').bind(text, now, id);
-    const failed = await saveEdit(env, update, row.suggestion_id, id, added, now);
-    if (failed) return failed;
-  }
-  return new Response(null, { status: 204 });
+  const files = await readFileChanges(form, env, 'reply_id = ?1', id);
+  if (files.error) return files.error;
+  if (!text && !files.left) return json({ error: 'Write a reply or keep a file, or delete the reply instead.' }, 400);
+  const now = Date.now();
+  const update = isEdit(form, row, text, files, now)
+    ? [env.DB.prepare('UPDATE replies SET text = ?, edited_at = ? WHERE id = ?').bind(text, now, id)]
+    : [];
+  return (await saveEdit(env, update, row.suggestion_id, id, files, now)) ?? new Response(null, { status: 204 });
 }
 
 /** Whether the one asking wrote something sent from [sender] and isn't banned. */

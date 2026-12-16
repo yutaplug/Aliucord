@@ -5,14 +5,14 @@
   if (!form || !browser) return;
 
   const api = (form.dataset.api || '').replace(/\/+$/, '');
-  const MAX_IMAGES = 3;
   const MAX_BYTES = 1_500_000;
   const MAX_TEXT = 2000;
   const MIN_TEXT = 5;
-  const MAX_LOGS = 2;
-  const MAX_VIDEOS = 1;
   const MAX_LOG_BYTES = 1_500_000; // after gzip, as the server stores it
   const MAX_VIDEO_BYTES = 50_000_000;
+  // Files go to the server a few at a time (it can't take many in one request).
+  const BATCH_FILES = 5;
+  const BATCH_BYTES = 3_000_000;
   const ADMIN_KEY = 'suggestions-admin';
   const NAME_KEY = 'suggestions-name';
 
@@ -67,6 +67,56 @@
 
   /* ---------- Sending ---------- */
 
+  /** [parts] ({ field, file, name }) split into what goes in each request; always at least one, which can be empty. */
+  function fileBatches(parts) {
+    const batches = [[]];
+    let bytes = 0;
+    for (const part of parts) {
+      const batch = batches[batches.length - 1];
+      if (batch.length && (batch.length >= BATCH_FILES || bytes + part.file.size > BATCH_BYTES)) {
+        batches.push([part]);
+        bytes = part.file.size;
+      } else {
+        batch.push(part);
+        bytes += part.file.size;
+      }
+    }
+    return batches;
+  }
+
+  /**
+   * Sends a message or an edit ([data], with its text) to [path] with the first of its files ([parts]), then adds
+   * the others with PATCH editPath(response). onProgress(text) says how far it is. If some files couldn't be added
+   * after the message itself was saved, returns a text saying so (null when all went well).
+   */
+  async function sendMessage(path, method, data, parts, editPath, onProgress) {
+    const add = (form, batch) => batch.forEach(part => form.append(part.field, part.file, part.name));
+    const progress = done => onProgress(parts.some(part => part.field === 'videos')
+      ? 'Uploading the video…'
+      : parts.length > BATCH_FILES ? `Uploading files… ${done} of ${parts.length}` : 'Sending…');
+    const admin = Boolean(password);
+    const [first, ...others] = fileBatches(parts);
+    progress(0);
+    add(data, first);
+    const response = await request(path, { method, admin, body: data });
+    let done = first.length;
+    for (const batch of others) {
+      progress(done);
+      const more = new FormData();
+      more.append('text', data.get('text'));
+      more.append('continue', '1');
+      add(more, batch);
+      try {
+        await request(editPath(response), { method: 'PATCH', admin, body: more });
+      } catch (error) {
+        const missing = parts.length - done;
+        return `Saved, but ${missing} file${missing === 1 ? '' : 's'} couldn't be added: ${error.message} You can add them with Edit.`;
+      }
+      done += batch.length;
+    }
+    return null;
+  }
+
   function updateCounter() {
     counter.textContent = `${textField.value.length} / ${MAX_TEXT}`;
   }
@@ -116,14 +166,15 @@
 
   /**
    * "Attach logs" and "Add a video" buttons with the list of picked files, for the suggestion form and the
-   * reply and edit boxes. report(message) shows a problem (or '' to clear it); addTo(formData) adds the files.
-   * [sent] is the message being edited: the files it already has count towards the limits.
+   * reply and edit boxes. report(message) shows a problem (or '' to clear it). parts are the files to send.
+   * [sent] is the message being edited: its own files are listed too, and removed holds the ids of those taken out.
    */
   function attachmentPicker(report, sent) {
-    const maxLogs = MAX_LOGS - (sent?.logs?.length ?? 0);
-    const maxVideos = MAX_VIDEOS - (sent?.videos?.length ?? 0);
-    const logs = []; // File, gzipped when the browser can, with shownName and shownSize
-    const videos = []; // File
+    // Files: picked ones (logs gzipped when the browser can, with shownName and shownSize), or { id, shownName } for
+    // those the message already has.
+    const logs = (sent?.logs ?? []).filter(log => log.id).map(log => ({ id: log.id, shownName: log.name }));
+    const videos = (sent?.videos ?? []).map(id => ({ id, shownName: 'Video' }));
+    const removed = { logs: [], videos: [] };
     const makeButton = (icon, accept, multiple, onFiles) => {
       const input = document.createElement('input');
       input.type = 'file';
@@ -154,10 +205,6 @@
     };
     const logButton = makeButton(LOG_ICON, '.txt,.log,text/plain', true, async files => {
       for (const file of files) {
-        if (logs.length >= maxLogs) {
-          report(`You can attach up to ${MAX_LOGS} log files.`);
-          break;
-        }
         if (!/\.(txt|log)$/i.test(file.name) && file.type !== 'text/plain') {
           report(`${file.name} isn't a .txt or .log file.`);
           continue;
@@ -182,41 +229,44 @@
         report(`Videos can be up to ${MAX_VIDEO_BYTES / 1_000_000} MB. Try a shorter recording.`);
         return;
       }
-      videos.splice(0, videos.length, file);
+      file.shownName = file.name;
+      file.shownSize = file.size;
+      videos.splice(0, videos.length, file).forEach(old => old.id && removed.videos.push(old.id));
     });
     const list = document.createElement('ul');
     list.className = 'suggestion-files';
 
     function render() {
       const entries = [
-        ...videos.map(file => ({ file, icon: VIDEO_ICON, name: file.name, size: file.size, from: videos })),
-        ...logs.map(file => ({ file, icon: LOG_ICON, name: file.shownName, size: file.shownSize, from: logs })),
+        ...videos.map(file => ({ file, icon: VIDEO_ICON, from: videos, gone: removed.videos })),
+        ...logs.map(file => ({ file, icon: LOG_ICON, from: logs, gone: removed.logs })),
       ];
       list.replaceChildren(...entries.map(entry => {
         const item = document.createElement('li');
         item.innerHTML = entry.icon;
         const name = document.createElement('span');
         name.className = 'suggestion-file-name';
-        name.textContent = entry.name;
+        name.textContent = entry.file.shownName;
         const size = document.createElement('span');
         size.className = 'suggestion-file-size';
-        size.textContent = sizeText(entry.size);
+        size.textContent = entry.file.id ? '' : sizeText(entry.file.shownSize);
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'suggestion-file-remove';
-        remove.setAttribute('aria-label', `Remove ${entry.name}`);
+        remove.setAttribute('aria-label', `Remove ${entry.file.shownName}`);
         remove.textContent = '×';
         remove.addEventListener('click', () => {
           entry.from.splice(entry.from.indexOf(entry.file), 1);
+          if (entry.file.id) entry.gone.push(entry.file.id);
           render();
         });
         item.append(name, size, remove);
         return item;
       }));
-      logButton.button.disabled = logs.length >= maxLogs;
+      logButton.button.disabled = false;
       logButton.label.textContent = 'Attach logs';
       videoButton.button.hidden = !videosOn && !videos.length;
-      videoButton.button.disabled = maxVideos <= 0;
+      videoButton.button.disabled = false;
       videoButton.label.textContent = videos.length ? 'Replace video' : 'Add a video';
     }
     render();
@@ -225,11 +275,11 @@
       buttons: [logButton.button, logButton.input, videoButton.button, videoButton.input],
       list,
       get count() { return logs.length + videos.length; },
-      get hasVideo() { return videos.length > 0; },
       refresh: render,
-      addTo(data) {
-        logs.forEach(file => data.append('logs', file, file.name));
-        videos.forEach(file => data.append('videos', file, file.name));
+      removed,
+      get parts() {
+        return [['logs', logs], ['videos', videos]]
+          .flatMap(([field, files]) => files.filter(file => !file.id).map(file => ({ field, file, name: file.name })));
       },
       clear() {
         logs.length = 0;
@@ -243,13 +293,14 @@
 
   /**
    * Screenshots picked with [input] (a hidden file input) and shown as thumbnails in [shelf], for the
-   * suggestion form and the reply and edit boxes. [control] is the label or button that opens the input.
-   * report(message) shows a problem (or '' to clear it); addTo(formData) adds the re-encoded images.
-   * [sent] is the message being edited: the screenshots it already has count towards the limit.
+   * suggestion form and the reply and edit boxes. report(message) shows a problem (or '' to clear it). parts are
+   * the re-encoded images to send. [sent] is the message being edited: its own screenshots are shown too, and
+   * removed holds the ids of those taken out.
    */
-  function screenshotPicker(input, control, shelf, report, sent) {
-    const maxShots = MAX_IMAGES - (sent?.images?.length ?? 0);
-    const picked = []; // { blob, url }
+  function screenshotPicker(input, shelf, report, sent) {
+    // { blob, url }, or { id, url } for those the message already has
+    const picked = (sent?.images ?? []).map(id => ({ id, url: `${api}/images/${id}` }));
+    const removed = [];
 
     function show() {
       shelf.replaceChildren(...picked.map((shot, index) => {
@@ -263,25 +314,21 @@
         remove.setAttribute('aria-label', `Remove screenshot ${index + 1}`);
         remove.textContent = '×';
         remove.addEventListener('click', () => {
-          URL.revokeObjectURL(shot.url);
+          if (shot.id) removed.push(shot.id);
+          else URL.revokeObjectURL(shot.url);
           picked.splice(picked.indexOf(shot), 1);
           show();
         });
         item.append(img, remove);
         return item;
       }));
-      const full = picked.length >= maxShots;
-      input.disabled = full;
-      if (control instanceof HTMLButtonElement) control.disabled = full;
-      else control.classList.toggle('is-disabled', full);
     }
 
     input.addEventListener('change', async () => {
       const files = [...input.files];
       input.value = '';
-      const room = maxShots - picked.length;
-      report(files.length > room ? `You can add up to ${MAX_IMAGES} screenshots.` : '');
-      for (const file of files.slice(0, room)) {
+      report('');
+      for (const file of files) {
         if (!file.type.startsWith('image/')) {
           report(`${file.name} isn't an image.`);
           continue;
@@ -299,13 +346,13 @@
 
     return {
       get count() { return picked.length; },
-      addTo(data) {
-        picked.forEach((shot, index) => {
-          data.append('images', shot.blob, `screenshot-${index + 1}.${shot.blob.type.split('/')[1]}`);
-        });
+      removed,
+      get parts() {
+        return picked.filter(shot => shot.blob).map((shot, index) => (
+          { field: 'images', file: shot.blob, name: `screenshot-${index + 1}.${shot.blob.type.split('/')[1]}` }));
       },
       clear() {
-        picked.splice(0).forEach(shot => URL.revokeObjectURL(shot.url));
+        picked.splice(0).forEach(shot => shot.blob && URL.revokeObjectURL(shot.url));
         show();
       },
     };
@@ -313,7 +360,7 @@
 
   /**
    * The attach buttons (tools) of a reply or edit box, with what's picked in them (shelf and list). [sent] is the
-   * message being edited, if any.
+   * message being edited, if any: its own files are there too, and can be removed.
    */
   function messageFiles(report, sent) {
     const input = document.createElement('input');
@@ -331,7 +378,7 @@
     button.addEventListener('click', () => input.click());
     const shelf = document.createElement('ul');
     shelf.className = 'suggestion-previews';
-    const shots = screenshotPicker(input, button, shelf, report, sent);
+    const shots = screenshotPicker(input, shelf, report, sent);
     const files = attachmentPicker(report, sent);
     const tools = document.createElement('div');
     tools.className = 'suggestion-toolbar';
@@ -339,14 +386,18 @@
     return {
       elements: [tools, shelf, files.list],
       get count() { return shots.count + files.count; },
-      get hasVideo() { return files.hasVideo; },
-      addTo(data) { shots.addTo(data); files.addTo(data); },
+      get parts() { return [...shots.parts, ...files.parts]; },
+      addRemoved(data) {
+        for (const [kind, ids] of Object.entries({ images: shots.removed, ...files.removed })) {
+          ids.forEach(id => data.append(`remove_${kind}`, id));
+        }
+      },
       clear() { shots.clear(); files.clear(); },
     };
   }
 
   const reportForm = message => setStatus(formStatus, message, message ? 'error' : undefined);
-  const formShots = screenshotPicker(fileInput, fileInput.labels[0], previews, reportForm);
+  const formShots = screenshotPicker(fileInput, previews, reportForm);
   const formFiles = attachmentPicker(reportForm);
   fileInput.after(...formFiles.buttons);
   previews.after(formFiles.list);
@@ -364,20 +415,18 @@
     data.append('text', text);
     data.append('name', name);
     data.append('website', form.elements.website.value);
-    formShots.addTo(data);
-    formFiles.addTo(data);
 
     submitButton.disabled = true;
-    setStatus(formStatus, formFiles.hasVideo ? 'Uploading the video…' : 'Sending…');
     try {
-      await request('/suggestions', { method: 'POST', body: data });
+      const problem = await sendMessage('/suggestions', 'POST', data, [...formShots.parts, ...formFiles.parts],
+        sent => `/suggestions/${sent.id}`, message => setStatus(formStatus, message));
       if (name) localStorage.setItem(NAME_KEY, name);
       else localStorage.removeItem(NAME_KEY);
       textField.value = '';
       updateCounter();
       formShots.clear();
       formFiles.clear();
-      setStatus(formStatus, 'Thanks! Your suggestion was sent.', 'success');
+      setStatus(formStatus, problem ?? 'Thanks! Your suggestion was sent.', problem ? 'error' : 'success');
       selectTab('open');
     } catch (error) {
       setStatus(formStatus, error.message, 'error');
@@ -599,7 +648,7 @@
   }
 
   /**
-   * Swaps [shown] (the text of [message], a suggestion or reply) for a box to edit it and attach more files,
+   * Swaps [shown] (the text of [message], a suggestion or reply) for a box to edit it and attach or remove files,
    * saved with PATCH [path]. [min] is the shortest text allowed (0 for replies, which can be just files).
    */
   function editMessage(shown, message, path, min) {
@@ -626,8 +675,16 @@
     status.className = 'suggestion-status';
     status.setAttribute('role', 'status');
     const files = messageFiles(problem => setStatus(status, problem, problem ? 'error' : undefined), message);
+    // The box shows the message's files itself, so they can be removed there.
+    const attached = [...shown.parentElement.children]
+      .filter(element => element.matches('.suggestion-images, .suggestion-videos, .suggestion-logs'));
     const wasHidden = shown.hidden;
-    cancel.addEventListener('click', () => { files.clear(); editor.remove(); shown.hidden = wasHidden; });
+    cancel.addEventListener('click', () => {
+      files.clear();
+      editor.remove();
+      shown.hidden = wasHidden;
+      attached.forEach(element => { element.hidden = false; });
+    });
     row.append(save, cancel);
     editor.append(field, ...files.elements, row, status);
     editor.addEventListener('submit', async event => {
@@ -639,12 +696,12 @@
       }
       const data = new FormData();
       data.append('text', text);
-      files.addTo(data);
+      files.addRemoved(data);
       save.disabled = cancel.disabled = true;
-      setStatus(status, files.hasVideo ? 'Uploading the video…' : 'Saving…');
       try {
-        await request(path, { method: 'PATCH', admin: Boolean(password), body: data });
+        const problem = await sendMessage(path, 'PATCH', data, files.parts, () => path, message => setStatus(status, message));
         files.clear();
+        if (problem) alert(problem);
         loadSuggestions();
       } catch (error) {
         setStatus(status, error.message, 'error');
@@ -652,6 +709,7 @@
       }
     });
     shown.hidden = true;
+    attached.forEach(element => { element.hidden = true; });
     shown.after(editor);
     field.focus();
     field.setSelectionRange(field.value.length, field.value.length);
@@ -782,11 +840,11 @@
       data.append('text', text);
       const name = nameInput ? nameInput.value.trim() : '';
       if (nameInput) data.append('name', name);
-      files.addTo(data);
       send.disabled = cancel.disabled = true;
-      setStatus(status, files.hasVideo ? 'Uploading the video…' : 'Sending…');
       try {
-        await request(`/suggestions/${item.id}/replies`, { method: 'POST', admin: Boolean(password), body: data });
+        const problem = await sendMessage(`/suggestions/${item.id}/replies`, 'POST', data, files.parts,
+          sent => `/replies/${sent.id}`, message => setStatus(status, message));
+        if (problem) alert(problem);
         if (nameInput) {
           if (name) localStorage.setItem(NAME_KEY, name);
           else localStorage.removeItem(NAME_KEY);
