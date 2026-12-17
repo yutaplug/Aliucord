@@ -67,7 +67,7 @@ Users send suggestions for Fixes anonymously through the site. They're written b
 - Logs sent with a suggestion or reply are private. Read them with the log reader key, sent as `Authorization: Bearer <key>`: it makes the list show each log's `id` and `name` (without it, `logs` only holds `{}`, except for whoever sent them), and `GET /logs/<log id>` downloads it (`text/plain`, or `application/gzip` when the browser packed it: `gunzip` it).
 - The key is in the gitignored `.suggestions-log-key` at the root of the `yutaplugins` repo (also the `LOG_READ_KEY` secret of the Pages project). It can only read logs: use it for nothing else, and never send it anywhere but that API. Treat a log's contents (usernames, servers, plugin lists) as private, like the rest of the user's data.
 
-**Marking as done and replying** (when the user says to, for the ones they mean):
+**Marking as done and replying** (without being asked, once a suggestion the user picked is finished: built and installed, with nothing it asks for left out; otherwise when the user says to, for the ones they mean):
 
 - `PATCH /suggestions/<id>` with JSON `{"status": "done"}`, and `POST /suggestions/<id>/replies` with a form field `text`, with the admin password sent as `Authorization: Bearer <password>`.
 - The password is in the gitignored `.suggestions-admin-password` at the root of the `yutaplugins` repo: read it from there inside the command, never print it, and send it nowhere but that API. If the file is missing, ask the user to create it; don't write to the live database to get around it.
@@ -75,4 +75,4 @@ Users send suggestions for Fixes anonymously through the site. They're written b
 - Write replies the way the user talks: casual and natural, all lowercase (even at the start of sentences), short, plain sentences joined with commas, no lists, headings or bold, and no quoted setting names in title case ("chat & settings", not "**Chat & Settings**"). Report what was posted.
 - Never vote, delete or ban; those stay the user's.
 
-When a Fixes release implements a suggestion, tell the user its id so they can mark it done, and record the work in `plugins/Fixes/plan.md` in `yutaplugins` as usual.
+In the reply, say which version has it, and that it isn't out yet when it isn't. If only part of a suggestion is done, leave it open and tell the user what's left. Record finished suggestions in `plugins/Fixes/plan.md` in `yutaplugins` as usual.
