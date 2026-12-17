@@ -9,7 +9,8 @@
 //   GET    /logs/<id>          admin or log reader: a log file (text/plain, or application/gzip as the browser packed it)
 //   GET    /videos/<id>        a video (from R2; supports Range)
 //   GET    /admin              204 if the Authorization password is right
-//   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin), {"text": "..."} (admin or its sender), or both;
+//   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin), {"priority": "low" | "medium" | "high" | "urgent" | null}
+//                              (admin; null removes it), {"text": "..."} (admin or its sender), or several of them;
 //                              or a multipart form (admin or its sender): text, images, logs and videos to add, and the
 //                              ids of those to remove (remove_images, remove_logs, remove_videos). A message has no limit
 //                              on files but one request does (MAX_REQUEST_FILES/BYTES), so the page adds the rest of a
@@ -24,6 +25,7 @@
 const MIN_TEXT = 5;
 const MAX_TEXT = 2000;
 const MAX_IMAGE_BYTES = 1_500_000; // D1 stores at most 2 MB in one value
+const PRIORITIES = ['low', 'medium', 'high', 'urgent'];
 const PAGE_SIZE = 30;
 const HOUR = 60 * 60 * 1000;
 const MAX_NAME = 32;
@@ -134,7 +136,7 @@ async function listSuggestions(request, url, env) {
     args.push(cursor);
   }
   const offset = top && cursor ? cursor : 0;
-  const sql = 'SELECT s.id, s.text, s.name, s.status, s.created_at, s.done_at, s.edited_at,' +
+  const sql = 'SELECT s.id, s.text, s.name, s.status, s.priority, s.created_at, s.done_at, s.edited_at,' +
     ' COALESCE((SELECT SUM(value) FROM votes WHERE suggestion_id = s.id), 0) AS score,' +
     ' COALESCE((SELECT value FROM votes WHERE suggestion_id = s.id AND sender = ?), 0) AS my_vote,' +
     // Whether the one asking sent it: never the sender's hash itself.
@@ -482,7 +484,7 @@ async function updateSuggestion(request, env, id) {
   const edit = await readEdit(request);
   if (!edit) return json({ error: 'Invalid request.' }, 400);
   const { body, form } = edit;
-  if (!body || (!('status' in body) && !('text' in body))) return json({ error: 'Nothing to change.' }, 400);
+  if (!body || !['status', 'priority', 'text'].some(key => key in body)) return json({ error: 'Nothing to change.' }, 400);
   const admin = await isAdmin(request, env);
   const row = await env.DB.prepare('SELECT sender, text, created_at FROM suggestions WHERE id = ?').bind(id).first();
   if (!row) return notFound();
@@ -495,6 +497,12 @@ async function updateSuggestion(request, env, id) {
     if (body.status !== 'open' && body.status !== 'done') return json({ error: 'Invalid status.' }, 400);
     sets.push('status = ?', 'done_at = ?');
     args.push(body.status, body.status === 'done' ? now : null);
+  }
+  if ('priority' in body) {
+    if (!admin) return json({ error: 'Wrong password.' }, 401);
+    if (body.priority !== null && !PRIORITIES.includes(body.priority)) return json({ error: 'Invalid priority.' }, 400);
+    sets.push('priority = ?');
+    args.push(body.priority);
   }
   if ('text' in body) {
     if (!admin && !(await mayEdit(request, env, row.sender))) {

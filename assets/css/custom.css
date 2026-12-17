@@ -466,6 +466,11 @@ details > summary + p { margin-top: 0; }
 .suggestion-meta .status-badge { padding: 0.1rem 0.55rem; font-size: 0.78rem; }
 .status-open { color: #d4c5ff; background: #b5a0ff12; border-color: #b5a0ff40; }
 .status-done { color: #9fe0b8; background: #5fd39012; border-color: #5fd39040; }
+.priority-urgent { color: #ffb4bd; background: #ff708518; border-color: #ff708566; }
+.priority-high { color: #ffc48a; background: #ff9f4314; border-color: #ff9f4355; }
+.priority-medium { color: #f5dc7d; background: #f2c94c12; border-color: #f2c94c45; }
+.priority-low { color: #9fd0ff; background: #58a6ff12; border-color: #58a6ff45; }
+.suggestion-priority option { background: #10131b; color: var(--text); }
 .suggestion-text { margin: 0; white-space: pre-wrap; }
 .suggestion-images { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .suggestion-images a { display: block; line-height: 0; }

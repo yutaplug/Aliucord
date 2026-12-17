@@ -13,6 +13,7 @@
   // Files go to the server a few at a time (it can't take many in one request).
   const BATCH_FILES = 5;
   const BATCH_BYTES = 3_000_000;
+  const PRIORITIES = { urgent: 'Urgent', high: 'High', medium: 'Medium', low: 'Low' };
   const ADMIN_KEY = 'suggestions-admin';
   const NAME_KEY = 'suggestions-name';
 
@@ -463,7 +464,14 @@
     const number = document.createElement('span');
     number.className = 'suggestion-number';
     number.textContent = '#' + item.id;
-    meta.append(badge, number, author, time);
+    meta.append(badge);
+    if (PRIORITIES[item.priority]) {
+      const priority = document.createElement('span');
+      priority.className = `status-badge priority-${item.priority}`;
+      priority.textContent = `${PRIORITIES[item.priority]} priority`;
+      meta.append(priority);
+    }
+    meta.append(number, author, time);
     if (item.edited_at) meta.append(editedMark(item.edited_at));
     if (item.status === 'done' && item.done_at) {
       const done = document.createElement('span');
@@ -885,6 +893,33 @@
     return actions;
   }
 
+  /** The site owner's menu for a suggestion's priority tag. */
+  function renderPriorityPicker(item) {
+    const picker = document.createElement('select');
+    picker.className = 'suggestion-button suggestion-priority';
+    picker.setAttribute('aria-label', `Priority of suggestion #${item.id}`);
+    picker.append(new Option('No priority', ''),
+      ...Object.entries(PRIORITIES).map(([value, label]) => new Option(`${label} priority`, value)));
+    picker.value = item.priority ?? '';
+    picker.addEventListener('change', async () => {
+      picker.disabled = true;
+      try {
+        await request(`/suggestions/${item.id}`, {
+          method: 'PATCH',
+          admin: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ priority: picker.value || null }),
+        });
+        loadSuggestions();
+      } catch (error) {
+        alert(error.message);
+        picker.value = item.priority ?? '';
+        picker.disabled = false;
+      }
+    });
+    return picker;
+  }
+
   function renderAdminActions(item, li, text) {
     const actions = document.createElement('div');
     actions.className = 'suggestion-admin-actions';
@@ -923,6 +958,7 @@
         });
         loadSuggestions();
       }),
+      renderPriorityPicker(item),
       button('Delete', 'suggestion-button-danger', async () => {
         if (!confirm('Delete this suggestion?')) return;
         await request(`/suggestions/${item.id}`, { method: 'DELETE', admin: true });
