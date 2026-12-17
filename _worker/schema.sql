@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS suggestions (
   edited_at INTEGER,
   -- Set by the site owner only. NULL means no priority tag.
   priority TEXT CHECK (priority IN ('low', 'medium', 'high', 'urgent')),
+  -- 1 when the sender says they're using the Fixes beta.
+  beta INTEGER NOT NULL DEFAULT 0 CHECK (beta IN (0, 1)),
   -- Optional name the sender chose to show. NULL means anonymous.
   name TEXT,
   -- The site owner's single reply from before reply threads; migrate-3.sql copied it into replies. Unused now.

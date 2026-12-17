@@ -1,7 +1,8 @@
 // API for the Suggestions section of the site (assets/js/suggestions.js).
 //
 //   GET    /suggestions?status=open|done|all&sort=new|top&cursor=<next>  public list, with each one's replies
-//   POST   /suggestions        multipart form: text, name (optional), images, logs, videos (1), website (honeypot)
+//   POST   /suggestions        multipart form: text, name (optional), beta ("1" if sent from the Fixes beta), images, logs,
+//                              videos (1), website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
 //   POST   /suggestions/<id>/replies  multipart form: text, name (optional), images, logs, videos (1), website (honeypot).
 //                              Anyone; with the Authorization password it's the site owner's reply
@@ -10,8 +11,10 @@
 //   GET    /videos/<id>        a video (from R2; supports Range)
 //   GET    /admin              204 if the Authorization password is right
 //   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin), {"priority": "low" | "medium" | "high" | "urgent" | null}
-//                              (admin; null removes it), {"text": "..."} (admin or its sender), or several of them;
-//                              or a multipart form (admin or its sender): text, images, logs and videos to add, and the
+//                              (admin; null removes it), {"text": "..."} or {"beta": true | false} (admin or its sender),
+//                              or several of them;
+//                              or a multipart form (admin or its sender): text, beta ("1" or "0", unchanged without it),
+//                              images, logs and videos to add, and the
 //                              ids of those to remove (remove_images, remove_logs, remove_videos). A message has no limit
 //                              on files but one request does (MAX_REQUEST_FILES/BYTES), so the page adds the rest of a
 //                              new message's files this way, with continue=1, which doesn't mark it edited
@@ -136,7 +139,7 @@ async function listSuggestions(request, url, env) {
     args.push(cursor);
   }
   const offset = top && cursor ? cursor : 0;
-  const sql = 'SELECT s.id, s.text, s.name, s.status, s.priority, s.created_at, s.done_at, s.edited_at,' +
+  const sql = 'SELECT s.id, s.text, s.name, s.status, s.priority, s.beta, s.created_at, s.done_at, s.edited_at,' +
     ' COALESCE((SELECT SUM(value) FROM votes WHERE suggestion_id = s.id), 0) AS score,' +
     ' COALESCE((SELECT value FROM votes WHERE suggestion_id = s.id AND sender = ?), 0) AS my_vote,' +
     // Whether the one asking sent it: never the sender's hash itself.
@@ -150,8 +153,9 @@ async function listSuggestions(request, url, env) {
     env.DB.prepare('SELECT status, COUNT(*) AS n FROM suggestions GROUP BY status'),
   ]);
 
-  const items = rows.slice(0, PAGE_SIZE).map(({ mine, ...row }) => ({
+  const items = rows.slice(0, PAGE_SIZE).map(({ mine, beta, ...row }) => ({
     ...row,
+    beta: Boolean(beta),
     images: [],
     replies: [],
     logs: [],
@@ -244,8 +248,8 @@ async function createSuggestion(request, env) {
   const newest = '(SELECT MAX(id) FROM suggestions)';
   try {
     const [inserted] = await env.DB.batch([
-      env.DB.prepare("INSERT INTO suggestions (text, name, status, created_at, sender) VALUES (?, ?, 'open', ?, ?) RETURNING id")
-        .bind(text, name || null, now, sender),
+      env.DB.prepare("INSERT INTO suggestions (text, name, beta, status, created_at, sender) VALUES (?, ?, ?, 'open', ?, ?) RETURNING id")
+        .bind(text, name || null, form.get('beta') === '1' ? 1 : 0, now, sender),
       ...attachmentRows(env, newest, null, attachments, videos.stored, now),
     ]);
     return json({ id: inserted.results[0].id }, 201);
@@ -410,12 +414,14 @@ function logName(raw) {
   return [...name].slice(-MAX_LOG_NAME).join('');
 }
 
-/** A PATCH's changes: { body } from JSON, or { body: { text }, form } from a multipart form, which can also bring files. Null if unreadable. */
+/** A PATCH's changes: { body } from JSON, or { body: { text, beta if given }, form } from a multipart form, which can also bring files. Null if unreadable. */
 async function readEdit(request) {
   try {
     if (!(request.headers.get('Content-Type') ?? '').startsWith('multipart/form-data')) return { body: await request.json() };
     const form = await request.formData();
-    return { body: { text: String(form.get('text') ?? '') }, form };
+    const body = { text: String(form.get('text') ?? '') };
+    if (form.has('beta')) body.beta = form.get('beta') === '1';
+    return { body, form };
   } catch {
     return null;
   }
@@ -484,7 +490,7 @@ async function updateSuggestion(request, env, id) {
   const edit = await readEdit(request);
   if (!edit) return json({ error: 'Invalid request.' }, 400);
   const { body, form } = edit;
-  if (!body || !['status', 'priority', 'text'].some(key => key in body)) return json({ error: 'Nothing to change.' }, 400);
+  if (!body || !['status', 'priority', 'beta', 'text'].some(key => key in body)) return json({ error: 'Nothing to change.' }, 400);
   const admin = await isAdmin(request, env);
   const row = await env.DB.prepare('SELECT sender, text, created_at FROM suggestions WHERE id = ?').bind(id).first();
   if (!row) return notFound();
@@ -504,10 +510,15 @@ async function updateSuggestion(request, env, id) {
     sets.push('priority = ?');
     args.push(body.priority);
   }
+  if (('text' in body || 'beta' in body) && !admin && !(await mayEdit(request, env, row.sender))) {
+    return json({ error: 'Only the one who sent this suggestion can edit it.' }, 403);
+  }
+  if ('beta' in body) {
+    if (typeof body.beta !== 'boolean') return json({ error: 'Invalid beta tag.' }, 400);
+    sets.push('beta = ?'); // a tag, like priority: changing it doesn't mark the suggestion edited
+    args.push(body.beta ? 1 : 0);
+  }
   if ('text' in body) {
-    if (!admin && !(await mayEdit(request, env, row.sender))) {
-      return json({ error: 'Only the one who sent this suggestion can edit it.' }, 403);
-    }
     const text = typeof body.text === 'string' ? body.text.replace(/\r\n?/g, '\n').trim() : '';
     if (text.length < MIN_TEXT) return json({ error: `Write at least ${MIN_TEXT} characters.` }, 400);
     if (text.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters.` }, 400);
