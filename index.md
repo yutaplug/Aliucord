@@ -1,10 +1,10 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-23">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-24">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
 <script src="/Aliucord/assets/js/suggestions.js?v=12" defer></script>
-<script src="/Aliucord/assets/js/fixes-beta.js?v=1" defer></script>
+<script src="/Aliucord/assets/js/fixes-beta.js?v=2" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
   <span class="section-selector-label">Choose a section</span>
@@ -922,6 +922,11 @@ The beta is the newest build of [Fixes](#fixes), with changes that aren't releas
   <a class="suggestion-button suggestion-button-primary" href="https://github.com/yutaplug/yutaplugins/releases/download/fixes-beta/Fixes.zip">Download Fixes beta</a>
   <span class="beta-updated" id="fixes-beta-updated"></span>
 </div>
+
+<details id="fixes-beta-changes" hidden>
+<summary>What's new in the beta</summary>
+<div></div>
+</details>
 
 <details>
 <summary>How to install it, and how to go back</summary>
