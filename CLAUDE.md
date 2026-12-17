@@ -64,7 +64,8 @@ Users send suggestions for Fixes anonymously through the site. They're written b
 
 **Reading** (when the user asks, e.g. "suggestions"; only read by default):
 
-- `GET https://aliucord-suggestions.pages.dev/suggestions?status=open&sort=top` returns JSON: `items`, 30 a page, each with `id`, `text`, `score`, `replies` and `images` (a list of image ids). While the response's `next` isn't null, pass it as `cursor=` for the next page. Each image is at `/images/<image id>`.
+- `GET https://aliucord-suggestions.pages.dev/suggestions?status=open&sort=top` returns JSON: `items`, 30 a page, each with `id`, `text`, `score`, `priority`, `replies` and `images` (a list of image ids). While the response's `next` isn't null, pass it as `cursor=` for the next page. Each image is at `/images/<image id>`.
+- `priority` is the user's own tag: `urgent`, `high`, `medium`, `low`, or `null` when they haven't set one (not the same as low). The API can't sort by it, so read every page first, then list the suggestions by priority, the untagged ones last, and by score within each. When the user asks what to do next, suggest the highest ones. A priority doesn't pick a suggestion: still only work on the ones the user picks.
 - Logs sent with a suggestion or reply are private. Read them with the log reader key, sent as `Authorization: Bearer <key>`: it makes the list show each log's `id` and `name` (without it, `logs` only holds `{}`, except for whoever sent them), and `GET /logs/<log id>` downloads it (`text/plain`, or `application/gzip` when the browser packed it: `gunzip` it).
 - The key is in the gitignored `.suggestions-log-key` at the root of the `yutaplugins` repo (also the `LOG_READ_KEY` secret of the Pages project). It can only read logs: use it for nothing else, and never send it anywhere but that API. Treat a log's contents (usernames, servers, plugin lists) as private, like the rest of the user's data.
 
@@ -74,6 +75,6 @@ Users send suggestions for Fixes anonymously through the site. They're written b
 - The password is in the gitignored `.suggestions-admin-password` at the root of the `yutaplugins` repo: read it from there inside the command, never print it, and send it nowhere but that API. If the file is missing, ask the user to create it; don't write to the live database to get around it.
 - Check that `GET /admin` answers 204 before replying: with a wrong password the reply is posted as an anonymous visitor's.
 - Write replies the way the user talks: casual and natural, all lowercase (even at the start of sentences), short, plain sentences joined with commas, no lists, headings or bold, and no quoted setting names in title case ("chat & settings", not "**Chat & Settings**"). Report what was posted.
-- Never vote, delete or ban; those stay the user's.
+- Never vote, delete or ban; those stay the user's. So do priorities: only set one (`PATCH /suggestions/<id>` with JSON `{"priority": "high"}`, or `null` to clear it) when the user says which.
 
 In the reply, say which version has it, and that it isn't out yet when it isn't. If only part of a suggestion is done, leave it open and tell the user what's left. Record finished suggestions in `plugins/Fixes/plan.md` in `yutaplugins` as usual.
