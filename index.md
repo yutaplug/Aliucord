@@ -1,9 +1,10 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-22">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-23">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
 <script src="/Aliucord/assets/js/suggestions.js?v=12" defer></script>
+<script src="/Aliucord/assets/js/fixes-beta.js?v=1" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
   <span class="section-selector-label">Choose a section</span>
@@ -895,6 +896,42 @@ Allows seeing and setting a custom typing indicator. This feature is beta and ni
 Uploads files to https://pomf.lain.la if it exceeds Discord limit.
 
 # Suggestions
+
+### Try the Fixes beta
+The beta is the newest build of [Fixes](#fixes), with changes that aren't released yet. It's here for anyone who wants to test them without waiting for the next version.
+
+<div class="beta-points">
+  <div class="beta-pros">
+    <strong>Pros</strong>
+    <ul>
+      <li>You get new features and fixes before everyone else.</li>
+      <li>Bugs you report can be fixed before the release.</li>
+    </ul>
+  </div>
+  <div class="beta-cons">
+    <strong>Cons</strong>
+    <ul>
+      <li>It's barely tested: things can break, Aliucord can crash, and settings can reset.</li>
+      <li>New features can be unfinished, and can change or be removed before the release.</li>
+      <li>New betas don't install by themselves, you download them here again.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="beta-download">
+  <a class="suggestion-button suggestion-button-primary" href="https://github.com/yutaplug/yutaplugins/releases/download/fixes-beta/Fixes.zip">Download Fixes beta</a>
+  <span class="beta-updated" id="fixes-beta-updated"></span>
+</div>
+
+<details>
+<summary>How to install it, and how to go back</summary>
+<ol>
+  <li>Move the downloaded <code>Fixes.zip</code> to the <code>Aliucord/plugins</code> folder with a file manager, replacing the one that's there. If your browser named it something like <code>Fixes (1).zip</code>, rename it to <code>Fixes.zip</code> first, so you don't end up with two.</li>
+  <li>Restart Aliucord. The beta still shows the last released version's number.</li>
+  <li>When the next version is released, update Fixes as usual and you're off the beta.</li>
+</ol>
+<p>To go back sooner, do the same with the <a href="https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip">released Fixes</a>. If something breaks in the beta, send it below and say you're on the beta.</p>
+</details>
 
 ### Suggest something for Fixes
 Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion unless you add a name. Everyone can see the suggestions below and vote on them, and they're marked done once they're in Fixes. Anyone can reply to a suggestion.

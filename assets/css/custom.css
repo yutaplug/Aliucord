@@ -308,6 +308,15 @@ details > summary + p { margin-top: 0; }
 }
 .tips-list p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
 
+/* Fixes beta download, at the top of the Suggestions section. */
+.beta-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.beta-points > div { padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: #10131b; font-size: 0.92rem; }
+.beta-points ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+.beta-pros strong { color: #9fe0b8; }
+.beta-cons strong { color: #ffb4bd; }
+.beta-download { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.beta-updated { color: var(--muted); font-size: 0.82rem; }
+
 /* Suggestions section, filled in by suggestions.js. */
 .suggestion-form { display: grid; gap: 0.75rem; }
 .suggestion-form > * { margin: 0; }
