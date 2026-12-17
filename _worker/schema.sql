@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS suggestions (
   done_at INTEGER,
   -- When the text was last edited (by its sender or the site owner).
   edited_at INTEGER,
+  -- Set by the site owner only. NULL means no priority tag.
+  priority TEXT CHECK (priority IN ('low', 'medium', 'high', 'urgent')),
   -- Optional name the sender chose to show. NULL means anonymous.
   name TEXT,
   -- The site owner's single reply from before reply threads; migrate-3.sql copied it into replies. Unused now.
