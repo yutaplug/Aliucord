@@ -1,9 +1,9 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-24">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-25">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=12" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=13" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=2" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
@@ -935,7 +935,7 @@ The beta is the newest build of [Fixes](#fixes), with changes that aren't releas
   <li>Restart Aliucord. The beta still shows the last released version's number.</li>
   <li>When the next version is released, update Fixes as usual and you're off the beta.</li>
 </ol>
-<p>To go back sooner, do the same with the <a href="https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip">released Fixes</a>. If something breaks in the beta, send it below and say you're on the beta.</p>
+<p>To go back sooner, do the same with the <a href="https://github.com/yutaplug/yutaplugins/raw/builds/Fixes.zip">released Fixes</a>. If something breaks in the beta, send it below with "I'm using the Fixes beta" ticked.</p>
 </details>
 
 ### Suggest something for Fixes
@@ -947,6 +947,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
   <input class="suggestion-input" id="suggestion-name" name="name" type="text" maxlength="32" autocomplete="nickname" placeholder="Anonymous">
   <label class="suggestion-label" for="suggestion-text">Your suggestion</label>
   <textarea id="suggestion-text" name="text" rows="5" minlength="5" maxlength="2000" required placeholder="Describe the fix or feature. For something broken, say what happens and what you expected instead."></textarea>
+  <label class="suggestion-check" for="suggestion-beta"><input id="suggestion-beta" type="checkbox"><span>I'm using the <a href="#try-the-fixes-beta">Fixes beta</a></span></label>
   <div class="suggestion-toolbar">
     <label class="suggestion-button" for="suggestion-images"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Add screenshots</label>
     <input class="suggestion-file" id="suggestion-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>

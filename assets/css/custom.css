@@ -350,6 +350,9 @@ details > summary + p { margin-top: 0; }
 .suggestion-form textarea::placeholder { color: #737c91; }
 .suggestion-form textarea:focus,
 .suggestion-login input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.suggestion-check { display: flex; align-items: center; gap: 0.5rem; width: fit-content; color: var(--text); font-size: 0.92rem; cursor: pointer; }
+.suggestion-check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.suggestion-reply-editor .suggestion-check { margin: 0.5rem 0; }
 .suggestion-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
 .suggestion-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .suggestion-toolbar label:has(+ .suggestion-file:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -482,6 +485,7 @@ details > summary + p { margin-top: 0; }
 .priority-high { color: #ffc48a; background: #ff9f4314; border-color: #ff9f4355; }
 .priority-medium { color: #f5dc7d; background: #f2c94c12; border-color: #f2c94c45; }
 .priority-low { color: #9fd0ff; background: #58a6ff12; border-color: #58a6ff45; }
+.tag-beta { color: #8fe3e0; background: #3fc7c214; border-color: #3fc7c255; }
 .suggestion-priority option { background: #10131b; color: var(--text); }
 .suggestion-text { margin: 0; white-space: pre-wrap; }
 .suggestion-images { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }

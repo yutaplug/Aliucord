@@ -20,6 +20,7 @@
   const $ = id => document.getElementById(id);
   const nameField = $('suggestion-name');
   const textField = $('suggestion-text');
+  const betaBox = $('suggestion-beta');
   const counter = $('suggestion-count');
   const fileInput = $('suggestion-images');
   const previews = $('suggestion-previews');
@@ -415,6 +416,7 @@
     const name = nameField.value.trim();
     data.append('text', text);
     data.append('name', name);
+    if (betaBox.checked) data.append('beta', '1');
     data.append('website', form.elements.website.value);
 
     submitButton.disabled = true;
@@ -424,6 +426,7 @@
       if (name) localStorage.setItem(NAME_KEY, name);
       else localStorage.removeItem(NAME_KEY);
       textField.value = '';
+      betaBox.checked = false;
       updateCounter();
       formShots.clear();
       formFiles.clear();
@@ -446,8 +449,8 @@
     const li = document.createElement('li');
     li.className = 'suggestion';
     li.dataset.id = item.id;
-    // What the search box looks through: the suggestion, its replies, and who wrote them.
-    li.dataset.search = [item.text, item.name, ...item.replies.flatMap(reply => [reply.text, reply.name])]
+    // What the search box looks through: the suggestion, its beta tag, its replies, and who wrote them.
+    li.dataset.search = [item.text, item.name, item.beta && 'beta', ...item.replies.flatMap(reply => [reply.text, reply.name])]
       .filter(Boolean).join('\n').toLowerCase();
 
     const meta = document.createElement('div');
@@ -470,6 +473,13 @@
       priority.className = `status-badge priority-${item.priority}`;
       priority.textContent = `${PRIORITIES[item.priority]} priority`;
       meta.append(priority);
+    }
+    if (item.beta) {
+      const beta = document.createElement('span');
+      beta.className = 'status-badge tag-beta';
+      beta.textContent = 'Beta';
+      beta.title = 'Sent by someone using the Fixes beta';
+      meta.append(beta);
     }
     meta.append(number, author, time);
     if (item.edited_at) meta.append(editedMark(item.edited_at));
@@ -655,6 +665,17 @@
     return mark;
   }
 
+  /** The "I'm using the Fixes beta" checkbox for the edit box, like the one in the suggestion form. */
+  function betaCheckbox(checked) {
+    const label = document.createElement('label');
+    label.className = 'suggestion-check';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = checked;
+    label.append(box, "I'm using the Fixes beta");
+    return { label, box };
+  }
+
   /**
    * Swaps [shown] (the text of [message], a suggestion or reply) for a box to edit it and attach or remove files,
    * saved with PATCH [path]. [min] is the shortest text allowed (0 for replies, which can be just files).
@@ -694,7 +715,9 @@
       attached.forEach(element => { element.hidden = false; });
     });
     row.append(save, cancel);
-    editor.append(field, ...files.elements, row, status);
+    // Only suggestions have a beta tag.
+    const beta = 'beta' in message ? betaCheckbox(message.beta) : null;
+    editor.append(field, ...(beta ? [beta.label] : []), ...files.elements, row, status);
     editor.addEventListener('submit', async event => {
       event.preventDefault();
       const text = field.value.trim();
@@ -704,6 +727,7 @@
       }
       const data = new FormData();
       data.append('text', text);
+      if (beta) data.append('beta', beta.box.checked ? '1' : '0');
       files.addRemoved(data);
       save.disabled = cancel.disabled = true;
       try {
