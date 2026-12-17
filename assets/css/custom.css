@@ -316,7 +316,7 @@ details > summary + p { margin-top: 0; }
 .beta-cons strong { color: #ffb4bd; }
 .beta-download { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
 .beta-updated { color: var(--muted); font-size: 0.82rem; }
-#fixes-beta-changes[hidden] { display: none; }
+#fixes-beta-changes[hidden], .doc-card[hidden], .suggestion-check[hidden] { display: none; }
 #fixes-beta-changes ul { margin: 0; padding-left: 1.2rem; font-size: 0.92rem; }
 #fixes-beta-changes li { margin: 0.4rem 0; overflow-wrap: anywhere; }
 

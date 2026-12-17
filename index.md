@@ -1,10 +1,10 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-25">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-26">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
 <script src="/Aliucord/assets/js/suggestions.js?v=13" defer></script>
-<script src="/Aliucord/assets/js/fixes-beta.js?v=2" defer></script>
+<script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
   <span class="section-selector-label">Choose a section</span>
@@ -126,7 +126,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Showing mentions inside muted-hidden channels|[ShowHiddenMutedChannelsWithMentions](https://github.com/Ushie/Aliucord-Plugins/raw/builds/ShowHiddenMutedChannelsWithMentions.zip)|
 |Media channels|[MediaChannelFix](https://github.com/tsyqax/aliucord_plugins_tsq/raw/builds/MediaChannelFix.zip)|
 |Media remix|[PhotoEditor](https://github.com/mantikafasi/AliucordPlugins/raw/builds/PhotoEditor.zip)|
-|New icons|[NewIcons](https://github.com/mantikafasi/AliucordPlugins/raw/builds/NewIcons.zip)|
 |Ignoring users|[IgnoreFeature](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/IgnoreFeature.zip)|
 |Message requests|[MessageRequests](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/MessageRequests.zip)|
 |Jump to top in forums|[JumpToTop](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/JumpToTop.zip)|
@@ -311,7 +310,7 @@ If a feature isn't here, see the [Backports](/Aliucord/#backports) page in case 
 
 **How to get modern Discord interface (UI) in Aliucord**
 
-This is not really possible due to Aliucord using an old Discord version. However, there are two themes ([DiscordRN Dark](https://discord.com/channels/811255666990907402/824357609778708580/1396601756187885659) or [Discord Midnight theme](https://discord.com/channels/811255666990907402/824357609778708580/1400698799600570398)) that replicate the color & font of it (the UI itself is not possible to replicate). You can also use NewIcons plugin and BetterFontScale with 16.5 size.
+This is not really possible due to Aliucord using an old Discord version. However, there are two themes ([DiscordRN Dark](https://discord.com/channels/811255666990907402/824357609778708580/1396601756187885659) or [Discord Midnight theme](https://discord.com/channels/811255666990907402/824357609778708580/1400698799600570398)) that replicate the color & font of it (the UI itself is not possible to replicate). You can also turn on Newer icons in [Fixes](#fixes) and use BetterFontScale with 16.5 size.
 
 Alternatively, you can search for another modified Discord client that uses the new version instead of the old one [here](https://github.com/Discord-Client-Encyclopedia-Management/Discord3rdparties).
 
@@ -571,7 +570,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 
 - **Tabs:** Essential, Backports, Other and Layout, where every option can be turned on or off.
 - **Search box:** above the tabs, finds any option.
-- **Filter button** (top right): shows all, only enabled or only disabled options. It can also list the newest options first, hide the category bar while you search, and have each category open where you left it.
+- **Filter button** (top right): shows all, only enabled or only disabled options. It can also list the newest options first, hide the category bar while you search, have each category open where you left it, and reset your "Don't ask again" answers.
 - **Changelog button** (next to the filter): shows what's new in each version.
 - **Logs tab:** shares the app's log or saves it to Downloads, to send when something doesn't work. Your phone, versions, options and plugins are at the top. Tokens, passwords, emails, link parameters and IP addresses are hidden from shared logs.
 
@@ -588,10 +587,12 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - Tap an up-to-date plugin, or "What's new" on the Aliucord card, to see the changelog with release dates.
 - **Voice and video calls:** makes calls, voice channels, camera video and screen sharing work again, with the end-to-end encryption (DAVE) Discord now requires. Replaces DaveVoice. Don't use it together with Awoocord's VoiceE2EE.
   - **Soundboard:** hear and play sounds (other servers' sounds need Nitro). You can mute it, change its volume, or mute one person's sounds.
-  - **Voice Changer:** pitch, robot, radio and echo effects in the call controls, with a switch to hear yourself.
-  - **Screen sharing:** pick the resolution (480p to 1440p, or your screen's own) and frame rate (15, 30 or 60 FPS).
+  - **Voice Changer:** higher, deeper, robot, radio and echo voices in the call controls, with a switch to hear yourself.
+  - **Screen sharing:** pick Default, Performance or High Quality, and whether to share the app's audio (Android 10 and newer). "Advanced screen share quality" lists every resolution (480p to 1440p, or your screen's own) and frame rate (15, 30 or 60 FPS) instead.
+  - **Pinch to zoom:** into a camera or screen share that fills the call screen (Android 7 and newer).
   - **Voice channel statuses:** show in the channel list and in calls. Tap the channel name at the top of a call to set one.
-  - **Off by default:** "Ask before turning on the camera" and "Swipe up for voice settings".
+  - **Off by default:** "Ask before turning on the camera", "Swipe up for voice settings", "Fill the screen when sideways", "Floating camera window" (a small window with someone's camera after you leave the call screen) and "Sync who you mute" (across your devices).
+  - Its options are in Discord's Voice & Video settings too.
   - Type /davevoice in a call to see its status and the privacy code.
 - **Font scaling:** fixes the font scaling option in Appearance not changing the size of text. Replaces FontScaleFix.
 - **Friend requests:** fixes sending friend requests by username and accepting friend requests. Replaces FriendFix and FriendRequestFix.
@@ -649,7 +650,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Enable or disable all plugins:** adds Enable all plugins and Disable all plugins to the ⋮ menu of Aliucord's Plugins page, each after a confirmation listing the plugins it changes. Fixes and Aliucord's built-in plugins are left as they are, and plugins Fixes replaces stay off.
 - **Server security alerts:** AutoMod's raid alerts and security messages show what happened, instead of "null" or "Message could not be loaded."
 - **Display names in calls:** people in voice channels, calls and stages are shown by their display name when they have no server nickname, instead of their username, like everywhere else.
-- **Open at the first unread message:** opening a channel with many unread messages starts at the first of them, at the top of the screen, instead of somewhere in the middle of them.
+- **Open at the first unread message:** opening a channel with many unread messages starts at the first of them, right under the bar that counts them, instead of somewhere in the middle of them.
 - **Remember chat position:** coming back to a channel returns to where you were in it, also after jumping to an older message from search, a reply or a link, instead of a few messages below it or the newest message.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it.
@@ -660,6 +661,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Lock threads:** adds Lock Thread and Unlock Thread (Lock Post in forums) to the menu that opens when you hold a thread, if you can manage threads. In a locked thread, only people who can manage threads can send messages or open it again once it's archived.
 - **Keep the screen on during videos:** the screen no longer turns off while a video is playing, in the chat or in fullscreen. It turns off as usual once the video is paused or over, and GIFs don't keep it on. Replaces Caffeinate.
 - **Reply to welcome messages:** the menu of the messages shown when someone joins a server has Reply, and Swipe to reply works on them too.
+- **Names in system messages:** tap a name in the messages about people joining a server, being added to or leaving a group, boosts, pins, threads and channel changes to open their profile.
+- **Highlighting:** highlights all of a message at once, with its images and embeds, instead of only a part of it: when you press it, when you jump to it (like by tapping a reply), and while you're replying to it. Each has its own option.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
 
 
@@ -668,12 +671,12 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 <details markdown="1">
 <summary>Backports</summary>
 
-- **Slash commands:** brings back bot slash commands: type / to see and use the commands of the server's bots, of a bot in its DM, and of apps added to your account or to a group DM, like newer Discord. Aliucord's own commands keep their section. Replaces SlashCommandsFixBeta.
+- **Slash commands:** brings back bot slash commands: type / to see and use the commands of the server's bots, of a bot in its DM, and of apps added to your account or to a group DM, like newer Discord. Aliucord's own commands keep their section. An image you paste goes into the command's image option. Replaces SlashCommandsFixBeta.
 - **Bot message layouts:** shows the newer layouts bots use (Components v2), with their text, media, files, colored boxes and buttons, also in link previews and forwarded messages. Replaces ComponentsV2Beta.
   - Videos in galleries play in the chat with the play button. Tap anywhere else to open them fullscreen.
   - Shared Checkpoint cards (Discord's yearly recap) show too.
 - **Forms:** shows the forms bots open in the current format: fields with labels and descriptions, choices, radio buttons, checkboxes, file uploads and text.
-- **Markdown:** adds newer Discord's headers, subtext, hyperlinks, lists, colored `ansi` and `diff` code blocks, hex colors, and command and game mentions. Replaces MarkdownFix and CopyCodeBlocks.
+- **Markdown:** adds newer Discord's headers, subtext, hyperlinks, lists, colored `ansi`, `diff`, `json` and `go` code blocks, hex colors, and command and game mentions. Replaces MarkdownFix, CopyCodeBlocks and BetterCodeBlocks.
   - Each heading can have its own color and size.
   - Code blocks have a copy button.
   - Fixes code blocks and broken posts in forums.
@@ -732,6 +735,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Delete app replies:** delete an app's reply to a command or app you used, in servers and DMs, like in newer Discord.
 - **Profile effects:** shows people's name styles, role gradients, profile colors, frames and animated effects. Each can be turned off. Replaces ProfileEffects.
   - "Full names in chat" (off) shows long names in full above messages.
+  - "Name fonts in system messages" (on) shows them in messages like the ones about people joining a server too.
 - **Member since:** shows on profiles when the account was made and when they joined the server. Tap it to switch between dates and how long ago. Replaces UserDetails and BetterUserDetails.
   - "Last message" adds when they last wrote there, and "Number of days" adds how many days ago each date was.
 - **Profile board and wishlist:** adds Board and Wishlist tabs to the profiles that have them, with the person's games and app widgets, and the Shop items they wish for. Replaces ProfileBoard.
@@ -761,14 +765,18 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Onboarding and Browse Channels:** lets you pick which channels you see in community servers, and answer the questions a server asks when you join. Replaces Onboarding and ChannelBrowser.
   - Channels you don't follow leave the channel list and no longer make the server unread. Show All Channels, in the server's menu, brings them back.
   - Change your answers later in Channels & Roles. You can't chat until you answer a server's questions.
-- **Rules channel icon:** a server's rules channel has newer Discord's book icon instead of a #, in the channel list, at the top of the chat and in the channel's details. Pick the new or the old book, or let it follow the NewIcons plugin. Themes made for the Themes plugin can replace it. Replaces UITweaks.
 - **Modern channel list:** makes a server's channel list look like newer Discord's, with the member count, Search, invite and Events buttons, and a header that stays on top while you scroll.
   - Hold the invite button to copy an invite.
-  - Each part can be turned off, and you can also show how many members are online.
+  - Each part can be turned off, and you can also show how many members are online, or keep the server's name on its banner.
 - **Discoverable label:** shows "Discoverable" under the channel's name at the top of the chat when messages in the channel can be shown on web pages.
 - **Clone channel:** hold a channel and tap Clone Channel to copy it with its settings, but not its messages, to any server where you can manage channels. In another server, it only keeps the permissions for @everyone and isn't in a category. Replaces CloneChannels.
 - **Search filters:** adds newer Discord's message search filters, like dates, pinned, file type and name, links, polls, forwards and sorting. They're suggested while you type. Replaces Scout.
+  - **exclude:** leaves messages out, like exclude: bot, exclude: link or exclude: image.
+  - **from:** and **mentions:** work with just a username or a user ID.
+- **Search preview:** tapping a message in search shows the messages around it on a page of their own, so you don't lose your search. Its Jump to Message button opens the channel. Replaces SearchPreview.
 - **Message grouping:** messages someone sends within a few minutes stay under one name and picture, also around images, embeds, stickers and mentions, and however many there are. Replaces Clump.
+- **Vibrate on taps:** a slight vibration when you open or close a server folder, tap Search in the bottom bar or tap a server's name above its channels. Pick where in its options.
+- **Go to the bottom when sending:** sending a message while you're scrolled up in a chat takes you to the bottom. When you're far up you stay where you are, unless you turn on "However far up".
 - More backports coming soon...
 
 
@@ -783,6 +791,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Darker images in search:** fixes images and videos in search results looking darker when searching in DMs.
 - **Keep channel list scroll:** remembers how far each server's channel list was scrolled, even after restarting, and opens it there again. Replaces KeepChannelScroll.
 - **Open menus fully:** menus that slide up from the bottom, like a message's long-press actions, open all the way instead of half-way, so you don't have to swipe them up. Handy with a mouse or keyboard.
+- **Easier to swipe menus away:** menus that slide up from the bottom close with a short or quick swipe down. Pick how far you have to swipe in its options.
 - **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, double-tap to zoom in or out, or use the zoom buttons in the video's controls.
 - **GIF and sticker cache:** keeps GIFs from the picker and stickers on your phone, so they show right away next time. You can set how much space it uses and how long it keeps them, or clear it.
 - **Emoji cache:** keeps the custom emojis you see on your phone, so they show right away instead of downloading again. Its options set how much space it uses (50MB to 1GB) and have a Clear cache button.
@@ -810,6 +819,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Device status:** status dots show the device someone is on (a phone, a computer or a browser) in their status's color. Replaces BetterStatusIndicators.
 - **View profile pictures:** tap the avatar (decorations included) or banner in someone's profile, or a server's icon or banner in its profile, to see it in full screen. Replaces ViewProfileImages.
 - **Hide server banners:** profiles show the person's own banner instead of the banner they set for that server.
+- **Always animate:** animated profile pictures play in chats, the member list, DMs and other lists, and animated server icons in the server list. Pick either or both. Uses more data and battery. Replaces AlwaysAnimate.
+- **Open the keyboard when replying:** replying to a message opens the keyboard, so you can start typing right away. Works with Swipe to reply too.
 
 </details>
 
@@ -840,11 +851,15 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab (s
 - **Hide owner crown:** hides the crown next to the owner in the member list of servers and group DMs. Replaces LayoutController.
 - **Hide wave button on join messages:** hides the "Wave to say hi!" button under join messages. Replaces LayoutController.
 - **Hide top bar items:** pick what to hide in the bar above a chat: the members, search, threads, call and menu buttons, the unread count, or the channel's icon, name, status and the text under it. Replaces NoBurnIn.
+  - "Search in the side menu" puts Search in place of Threads in the menu you open by swiping left. Hold it to open the threads.
+- **Hide chat scrollbar:** hides the scrollbar at the side of a chat.
 - **Full timestamps:** a message's whole time is shown, however long it is, instead of being cut off. When it doesn't fit next to the name, it goes on its own line under it. Replaces UncappedTimestamps.
 - **No gap above attachments:** a message with only attachments, embeds, stickers or a bot message layout (or only a GIF or image link, or a forwarded one) no longer leaves an empty gap under the author's name; the attachment starts right under it, like newer Discord.
 - **Blurred spoilers:** hidden spoiler images show a blurred preview under their SPOILER label, like desktop. It's a tiny copy of the image, so it costs almost nothing.
 - **Collapsible settings:** tap a section's header in User Settings (Discord's, Aliucord's or a plugin's) to fold its rows away, and tap again to open them; an arrow at the header's end shows which way it is. Folded sections stay folded.
-- **Whole message presses:** pressing a message lights up all of it as one piece (its text, attachments and embeds together), like newer Discord, instead of only the part you touched. Short taps light it up too.
+- **Newer forwarded messages:** shows forwarded messages like newer Discord, with a "Forwarded" line and a bar beside what was forwarded, instead of the FORWARDED tag next to the name.
+- **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes, with the book icon for rules channels. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
+- **Line beside the open server's folder:** when the server you're in is in a closed folder, the folder has the line beside it that servers have.
 
 </details>
 
@@ -994,7 +1009,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
 ### Can Aliucord be used with the new Discord UI?
 No. Aliucord can only be used with 126.21 Discord version and the devs won't update the base version to a newer one due to several reasons (a list can be found [here](/Aliucord/#old-ui)). This doesn't mean Aliucord is abandoned, it is still actively maintained and plugins are still being created and worked on, along with backports of features from new Discord. You can use [another client](https://github.com/Discord-Client-Encyclopedia-Management/Discord3rdparties) that uses the new version if you prefer it.
 
-Note: To make Aliucord the closest possible to new Discord, you can use [DiscordRN Dark](https://discord.com/channels/811255666990907402/824357609778708580/1396601756187885659) or [Discord Midnight theme](https://discord.com/channels/811255666990907402/824357609778708580/1400698799600570398) themes that replicate the color & font (the UI itself is not possible to replicate). You can also use NewIcons plugin and BetterFontScale with 16.5 size.
+Note: To make Aliucord the closest possible to new Discord, you can use [DiscordRN Dark](https://discord.com/channels/811255666990907402/824357609778708580/1396601756187885659) or [Discord Midnight theme](https://discord.com/channels/811255666990907402/824357609778708580/1400698799600570398) themes that replicate the color & font (the UI itself is not possible to replicate). You can also turn on Newer icons in [Fixes](#fixes) and use BetterFontScale with 16.5 size.
 
 ### What features from new Discord have been backported? and which ones are missing?
 See [this list](/Aliucord/#backports) for backported features and [this one](/Aliucord/#missing-features) for missing features.
