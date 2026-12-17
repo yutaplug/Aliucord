@@ -911,7 +911,7 @@ The beta is the newest build of [Fixes](#fixes), with changes that aren't releas
   <div class="beta-cons">
     <strong>Cons</strong>
     <ul>
-      <li>It's barely tested: things can break, Aliucord can crash, and settings can reset.</li>
+      <li>I test changes myself when I can, but you can still run into bugs, like ones that only happen on some devices.</li>
       <li>New features can be unfinished, and can change or be removed before the release.</li>
       <li>New betas don't install by themselves, you download them here again.</li>
     </ul>
