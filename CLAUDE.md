@@ -10,7 +10,7 @@ The plugins are in their own repo, [`yutaplugins`](https://github.com/yutaplug/y
 
 - `index.md`: the whole site, one page. The user's plugins are documented under `# My plugins`, Fixes under `### Fixes`.
 - `assets/js/sections.js`, `assets/js/suggestions.js`, `assets/css/custom.css`: the section selector, the Suggestions section and the styles.
-- `assets/js/fixes-beta.js`: shows when the Fixes beta (first card of the Suggestions section) was last updated and its unreleased changes, both from GitHub's API (the changes are in the release's notes). The zip itself is the `fixes-beta` pre-release's asset in `yutaplugins`, replaced after every Fixes build (see that repo's `CLAUDE.md`), so a new beta needs no change here.
+- `assets/js/fixes-beta.js`: shows when the Fixes beta (first card of the Suggestions section) was last updated and its unreleased changes, both from GitHub's API (the changes are in the release's notes). The zip itself is the `fixes-beta` pre-release's asset in `yutaplugins`, replaced after every Fixes build (see that repo's `CLAUDE.md`), so a new beta needs no change here. While the notes list no unreleased changes (right after a release), it hides the card and the form's beta checkbox; they come back by themselves with the next beta.
 - `_share/`: one small page per section, so a shared link gets its own preview (see `_config.yml`).
 - `_worker/`: the suggestions API, a Cloudflare Pages project (`aliucord-suggestions`) with a D1 database, at https://aliucord-suggestions.pages.dev. Its routes are listed at the top of `_worker/src/index.js`.
 
