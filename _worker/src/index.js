@@ -1,6 +1,6 @@
 // API for the Suggestions section of the site (assets/js/suggestions.js).
 //
-//   GET    /suggestions?status=open|done|all&sort=new|top&cursor=<next>  public list, with each one's replies
+//   GET    /suggestions?status=open|done|all&sort=new|top|done&cursor=<next>  public list, with each one's replies (done: by when it was marked done)
 //   POST   /suggestions        multipart form: text, name (optional), beta ("1" if sent from the Fixes beta), images, logs,
 //                              videos (1), website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
@@ -124,8 +124,12 @@ async function route(request, env) {
 
 async function listSuggestions(request, url, env) {
   const status = url.searchParams.get('status');
-  const top = url.searchParams.get('sort') === 'top';
-  // Newest first pages by id; top pages by offset, since scores change.
+  const sortParam = url.searchParams.get('sort');
+  const top = sortParam === 'top';
+  // Most recently marked done first; never-done ones (in All) come last.
+  const recentlyDone = sortParam === 'done';
+  // Newest first pages by id; the others by offset, since scores change and done_at isn't unique.
+  const byOffset = top || recentlyDone;
   const cursor = parseId(url.searchParams.get('cursor') ?? url.searchParams.get('before'));
   const sender = await senderHash(request, env);
   const where = [];
@@ -134,11 +138,11 @@ async function listSuggestions(request, url, env) {
     where.push('s.status = ?');
     args.push(status);
   }
-  if (cursor && !top) {
+  if (cursor && !byOffset) {
     where.push('s.id < ?');
     args.push(cursor);
   }
-  const offset = top && cursor ? cursor : 0;
+  const offset = byOffset && cursor ? cursor : 0;
   const sql = 'SELECT s.id, s.text, s.name, s.status, s.priority, s.beta, s.created_at, s.done_at, s.edited_at,' +
     ' COALESCE((SELECT SUM(value) FROM votes WHERE suggestion_id = s.id), 0) AS score,' +
     ' COALESCE((SELECT value FROM votes WHERE suggestion_id = s.id AND sender = ?), 0) AS my_vote,' +
@@ -146,7 +150,7 @@ async function listSuggestions(request, url, env) {
     ' (s.sender = ?) AS mine' +
     ' FROM suggestions s' +
     (where.length ? ' WHERE ' + where.join(' AND ') : '') +
-    (top ? ' ORDER BY score DESC, s.id DESC' : ' ORDER BY s.id DESC') +
+    (top ? ' ORDER BY score DESC, s.id DESC' : recentlyDone ? ' ORDER BY s.done_at IS NULL, s.done_at DESC, s.id DESC' : ' ORDER BY s.id DESC') +
     ' LIMIT ? OFFSET ?';
   const [{ results: rows }, { results: countRows }] = await env.DB.batch([
     env.DB.prepare(sql).bind(sender, sender, ...args, PAGE_SIZE + 1, offset),
@@ -210,7 +214,7 @@ async function listSuggestions(request, url, env) {
   for (const row of countRows) counts[row.status] = row.n;
   return json({
     items,
-    next: rows.length <= PAGE_SIZE ? null : top ? offset + PAGE_SIZE : items[items.length - 1].id,
+    next: rows.length <= PAGE_SIZE ? null : byOffset ? offset + PAGE_SIZE : items[items.length - 1].id,
     counts,
     videos: Boolean(env.MEDIA), // whether videos can be sent (they need the R2 bucket)
   }, 200, { 'Cache-Control': 'no-store' });

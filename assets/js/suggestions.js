@@ -1042,7 +1042,7 @@
         if (cursor) query.set('cursor', cursor);
         const page = await request(`/suggestions?${query}`, { admin: Boolean(password) }); // the owner also gets log names
         if (id !== loadId) return;
-        // Top voted pages by position, so a vote between pages can repeat one: it's shown once.
+        // Top voted and Recently done page by position, so a change between pages can repeat one: it's shown once.
         const items = page.items.filter(item => !seen.has(item.id) && seen.add(item.id)).map(renderSuggestion);
         if (first) list.replaceChildren(...items);
         else list.append(...items);
@@ -1067,15 +1067,24 @@
     applySearch();
   });
 
+  function pickSort(value) {
+    sort = value;
+    sortButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sort === value)));
+  }
+
   function selectTab(value) {
     status = value;
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.status === value)));
+    // Recently done (by when each was marked done) only means something in the Done tab.
+    for (const button of sortButtons) {
+      if (button.dataset.sort === 'done') button.hidden = value !== 'done';
+    }
+    if (sort === 'done' && value !== 'done') pickSort('new');
     loadSuggestions();
   }
   tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab.dataset.status)));
   sortButtons.forEach(button => button.addEventListener('click', () => {
-    sort = button.dataset.sort;
-    sortButtons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    pickSort(button.dataset.sort);
     loadSuggestions();
   }));
 
