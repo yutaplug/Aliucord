@@ -10,7 +10,7 @@
 //   GET    /logs/<id>          admin or log reader: a log file (text/plain, or application/gzip as the browser packed it)
 //   GET    /videos/<id>        a video (from R2; supports Range)
 //   GET    /admin              204 if the Authorization password is right
-//   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin), {"priority": "low" | "medium" | "high" | "urgent" | null}
+//   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin; its sender can only send "done"), {"priority": "low" | "medium" | "high" | "urgent" | null}
 //                              (admin; null removes it), {"text": "..."} or {"beta": true | false} (admin or its sender),
 //                              or several of them;
 //                              or a multipart form (admin or its sender): text, beta ("1" or "0", unchanged without it),
@@ -19,7 +19,7 @@
 //                              on files but one request does (MAX_REQUEST_FILES/BYTES), so the page adds the rest of a
 //                              new message's files this way, with continue=1, which doesn't mark it edited
 //   PATCH  /replies/<id>       JSON {"text": "..."} or the same form: its writer, or the site owner (who alone edits their own replies)
-//   DELETE /suggestions/<id>   admin: ?ban=1 also bans the sender and removes all their suggestions, replies and votes
+//   DELETE /suggestions/<id>   admin or its sender; admin only: ?ban=1 also bans the sender and removes all their suggestions, replies and votes
 //   DELETE /replies/<id>       admin: ?ban=1 also bans the writer and removes everything they sent
 //
 // The log reader key (LOG_READ_KEY, sent like the password as "Authorization: Bearer <key>") can only read logs:
@@ -102,11 +102,10 @@ async function route(request, env) {
   if (resource === 'suggestions' && id) {
     const suggestionId = parseId(id);
     if (!suggestionId) return notFound();
-    // PATCH checks for itself who may change what: the sender can edit the text too.
+    // Both check for themselves who may do what: the sender can edit, finish and delete their own too.
     if (method === 'PATCH') return updateSuggestion(request, env, suggestionId);
-    if (method !== 'DELETE') return notFound();
-    if (!(await isAdmin(request, env))) return json({ error: 'Wrong password.' }, 401);
-    return deleteSuggestion(url, env, suggestionId);
+    if (method === 'DELETE') return deleteSuggestion(request, url, env, suggestionId);
+    return notFound();
   }
   if (resource === 'videos' && id && method === 'GET') {
     const videoId = parseId(id);
@@ -496,17 +495,24 @@ async function updateSuggestion(request, env, id) {
   const { body, form } = edit;
   if (!body || !['status', 'priority', 'beta', 'text'].some(key => key in body)) return json({ error: 'Nothing to change.' }, 400);
   const admin = await isAdmin(request, env);
-  const row = await env.DB.prepare('SELECT sender, text, created_at FROM suggestions WHERE id = ?').bind(id).first();
+  const row = await env.DB.prepare('SELECT sender, status, text, created_at FROM suggestions WHERE id = ?').bind(id).first();
   if (!row) return notFound();
   const now = Date.now();
   const sets = [];
   const args = [];
   let files = null;
   if ('status' in body) {
-    if (!admin) return json({ error: 'Wrong password.' }, 401);
     if (body.status !== 'open' && body.status !== 'done') return json({ error: 'Invalid status.' }, 400);
-    sets.push('status = ?', 'done_at = ?');
-    args.push(body.status, body.status === 'done' ? now : null);
+    if (!admin) {
+      const refused = await refuseOthers(request, env, row.sender, 'mark it done');
+      if (refused) return refused;
+      if (body.status === 'open') return json({ error: 'Only the developer can reopen a suggestion.' }, 403);
+    }
+    // Marking a done one again keeps when it was done.
+    if (admin || row.status !== body.status) {
+      sets.push('status = ?', 'done_at = ?');
+      args.push(body.status, body.status === 'done' ? now : null);
+    }
   }
   if ('priority' in body) {
     if (!admin) return json({ error: 'Wrong password.' }, 401);
@@ -563,6 +569,16 @@ async function editReply(request, env, id) {
   return (await saveEdit(env, update, row.suggestion_id, id, files, now)) ?? new Response(null, { status: 204 });
 }
 
+/**
+ * The response for someone who isn't a suggestion's [sender] (and not the site owner) and wants to [action] it, or null
+ * for its sender. A wrong password answers 401, which logs the page out.
+ */
+async function refuseOthers(request, env, sender, action) {
+  if (request.headers.has('Authorization')) return json({ error: 'Wrong password.' }, 401);
+  if (await mayEdit(request, env, sender)) return null;
+  return json({ error: `Only the one who sent this suggestion can ${action}.` }, 403);
+}
+
 /** Whether the one asking wrote something sent from [sender] and isn't banned. */
 async function mayEdit(request, env, sender) {
   if (!sender) return false;
@@ -610,10 +626,15 @@ async function vote(request, env, id) {
   return json({ score: score.results[0].score, my_vote: value });
 }
 
-async function deleteSuggestion(url, env, id) {
+async function deleteSuggestion(request, url, env, id) {
+  const ban = url.searchParams.get('ban') === '1';
+  const admin = await isAdmin(request, env);
+  if (ban && !admin) return json({ error: 'Wrong password.' }, 401);
   const row = await env.DB.prepare('SELECT sender FROM suggestions WHERE id = ?').bind(id).first();
   if (!row) return notFound();
-  if (url.searchParams.get('ban') === '1') return json({ deleted: await banSender(env, row.sender) });
+  const refused = admin ? null : await refuseOthers(request, env, row.sender, 'delete it');
+  if (refused) return refused;
+  if (ban) return json({ deleted: await banSender(env, row.sender) });
   // R2 holds the videos, so they're removed there too.
   const { results: videoRows } = await env.DB.prepare('SELECT key FROM videos WHERE suggestion_id = ?').bind(id).all();
   await env.DB.batch([

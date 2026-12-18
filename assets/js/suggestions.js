@@ -441,7 +441,8 @@
 
   /* ---------- Listing ---------- */
 
-  const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
+  // To the second, in the reader's own time zone.
+  const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' });
 
   function renderSuggestion(item) {
     // The API before reply threads sent one owner reply as item.reply.
@@ -891,7 +892,10 @@
     return editor;
   }
 
-  /** The Reply button under a suggestion, for everyone who isn't managing. */
+  /**
+   * The buttons under a suggestion for everyone who isn't managing: Reply, and Edit, Mark done and Delete for the one
+   * who sent it.
+   */
   function renderReplyButton(item, text) {
     const actions = document.createElement('div');
     actions.className = 'suggestion-admin-actions suggestion-reply-actions';
@@ -913,6 +917,32 @@
       edit.textContent = 'Edit';
       edit.addEventListener('click', () => editMessage(text, item, `/suggestions/${item.id}`, MIN_TEXT));
       actions.append(edit);
+      const ownAction = (label, question, options) => {
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'suggestion-link';
+        link.textContent = label;
+        link.addEventListener('click', async () => {
+          if (!confirm(question)) return;
+          link.disabled = true;
+          try {
+            await request(`/suggestions/${item.id}`, options);
+            loadSuggestions();
+          } catch (error) {
+            alert(error.message);
+            link.disabled = false;
+          }
+        });
+        actions.append(link);
+      };
+      if (item.status === 'open') {
+        ownAction('Mark done', "Mark your suggestion as done? It moves to the Done tab, and you can't reopen it yourself.", {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'done' }),
+        });
+      }
+      ownAction('Delete', "Delete your suggestion, with its files, replies and votes? You can't undo this.", { method: 'DELETE' });
     }
     return actions;
   }
