@@ -663,6 +663,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Reply to welcome messages:** the menu of the messages shown when someone joins a server has Reply, and Swipe to reply works on them too.
 - **Names in system messages:** tap a name in the messages about people joining a server, being added to or leaving a group, boosts, pins, threads and channel changes to open their profile.
 - **Highlighting:** highlights all of a message at once, with its images and embeds, instead of only a part of it: when you press it, when you jump to it (like by tapping a reply), and while you're replying to it. Each has its own option.
+- **Username changes:** changing your username or email works again instead of failing with a message asking you to update the app. It shows the captcha Discord asks for, like newer Discord.
+- **Turning on 2FA:** turning on two-factor authentication works again instead of failing with "You are unauthorized to perform this request". Other errors show what Discord actually said.
+- **Hold images for the message menu:** holding an image, video, file or an embed's picture in chat opens the message's menu, like holding the rest of the message.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
 
 
@@ -760,6 +763,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - Works with the Themes plugin 1.0.11 or later: your custom theme wins, and New themes colors the rest. It can't be used with Themer or an older Themes.
 - **Muted and deafened in DM calls:** in DM and group DM calls without video, a badge on each person's avatar shows when they're muted or deafened, like newer Discord.
 - **DM header profile:** a DM's header shows the person's avatar (or the group's icon, as in the DM list) instead of the @ icon, and their custom status or activity under their name, like newer Discord. Replaces ProfileInHeader and AvatarInHeader.
+  - Each part can be turned off, and an option shows the server's icon in server channels. A preview at the top of its options shows the header as you change them, with a status you pick (playing, streaming, listening and so on).
 - **New member badge:** a green flower next to the name, in chat, of people who joined the server in the last 7 days, like newer Discord. Tap it to see what it means. Replaces NewMemberBadge.
 - **Unread pins:** a blue dot on the Pins button, above the member list, when a channel has pinned messages you haven't seen yet, like newer Discord. Opening the pins clears it, on your other devices too. Restart the app after turning it on.
 - **Onboarding and Browse Channels:** lets you pick which channels you see in community servers, and answer the questions a server asks when you join. Replaces Onboarding and ChannelBrowser.
@@ -777,6 +781,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Message grouping:** messages someone sends within a few minutes stay under one name and picture, also around images, embeds, stickers and mentions, and however many there are. Replaces Clump.
 - **Vibrate on taps:** a slight vibration when you open or close a server folder, tap Search in the bottom bar or tap a server's name above its channels. Pick where in its options.
 - **Go to the bottom when sending:** sending a message while you're scrolled up in a chat takes you to the bottom. When you're far up you stay where you are, unless you turn on "However far up".
+- **Rules channel icon:** a server's rules channel gets a book icon instead of the #, like newer Discord. Pick the new or the old book, or let it match Newer icons. Replaces UITweaks.
 - More backports coming soon...
 
 
@@ -844,13 +849,13 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab (s
   - Tap someone to open their profile, or hold an emoji to see its details.
 - **Channel list spacing:** less space between categories and between channels in the channel list, each set on its own.
 - **Fully collapse categories:** collapsed muted categories also hide their voice channels with people in them (the one you're in stays), like they hide unread channels, with an optional small voice icon on the category while someone's there. Turn off "Only muted categories" to do it in every collapsed category.
-- **Square server icons:** server icons in the server list are rounded squares like in newer Discord instead of circles, along with Direct Messages and folders. Pick how rounded their corners are, from square to very rounded, and whether unread DMs get them too. Replaces SquareServers.
+- **Square server icons:** server icons in the server list are rounded squares like in newer Discord instead of circles, along with Direct Messages and folders. Pick how rounded their corners are, from square to very rounded, and whether unread DMs get them too. Two options, both on, give folders and the small servers inside them newer Discord's corners. Replaces SquareServers.
 - **Spaced channel names:** server channel names show with spaces instead of hyphens in the channel list and the chat's header, so plugin-support reads as plugin support. Only the look changes. Replaces CleanChannels.
 - **Hide Create Group DM:** hides the Create Group DM button at the top of a DM's member list. Its "Also in group DMs" option hides the Add Friends to DM button in group DMs too. Replaces LayoutController.
 - **Hide notes:** hides the Note box on profiles. Replaces LayoutController.
 - **Hide owner crown:** hides the crown next to the owner in the member list of servers and group DMs. Replaces LayoutController.
 - **Hide wave button on join messages:** hides the "Wave to say hi!" button under join messages. Replaces LayoutController.
-- **Hide top bar items:** pick what to hide in the bar above a chat: the members, search, threads, call and menu buttons, the unread count, or the channel's icon, name, status and the text under it. Replaces NoBurnIn.
+- **Hide top bar items:** pick what to hide in the bar above a chat: the members, search, threads, call and menu buttons, the unread count, or the channel's icon, name, status and the text under it, or the whole bar, so the chat starts at the top of the screen. Replaces NoBurnIn.
   - "Search in the side menu" puts Search in place of Threads in the menu you open by swiping left. Hold it to open the threads.
 - **Hide chat scrollbar:** hides the scrollbar at the side of a chat.
 - **Full timestamps:** a message's whole time is shown, however long it is, instead of being cut off. When it doesn't fit next to the name, it goes on its own line under it. Replaces UncappedTimestamps.
@@ -858,7 +863,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab (s
 - **Blurred spoilers:** hidden spoiler images show a blurred preview under their SPOILER label, like desktop. It's a tiny copy of the image, so it costs almost nothing.
 - **Collapsible settings:** tap a section's header in User Settings (Discord's, Aliucord's or a plugin's) to fold its rows away, and tap again to open them; an arrow at the header's end shows which way it is. Folded sections stay folded.
 - **Newer forwarded messages:** shows forwarded messages like newer Discord, with a "Forwarded" line and a bar beside what was forwarded, instead of the FORWARDED tag next to the name.
-- **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes, with the book icon for rules channels. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
+- **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes. Channels with threads keep their #, like newer Discord. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
 - **Line beside the open server's folder:** when the server you're in is in a closed folder, the folder has the line beside it that servers have.
 
 </details>
