@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-27">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=16" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=17" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
@@ -995,6 +995,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
     <span>Sort by</span>
     <button type="button" data-sort="new" aria-pressed="true">Newest</button>
     <button type="button" data-sort="top" aria-pressed="false">Top voted</button>
+    <button type="button" data-sort="answered" aria-pressed="false">Recently answered</button>
     <button type="button" data-sort="done" aria-pressed="false" hidden>Recently done</button>
   </div>
   <div class="suggestion-admin-bar" id="suggestion-admin-bar" hidden>Managing suggestions <button type="button" class="suggestion-link" id="suggestion-logout">Log out</button></div>

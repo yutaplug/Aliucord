@@ -1,6 +1,7 @@
 // API for the Suggestions section of the site (assets/js/suggestions.js).
 //
-//   GET    /suggestions?status=open|tbd|done|all&sort=new|top|done&cursor=<next>  public list, with each one's replies (done: by when it was marked done)
+//   GET    /suggestions?status=open|tbd|done|all&sort=new|top|answered|done&cursor=<next>  public list, with each one's replies
+//                              (answered: by its latest reply, done: by when it was marked done)
 //   POST   /suggestions        multipart form: text, name (optional), beta ("1" if sent from the Fixes beta), images, logs,
 //                              videos (1), website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
@@ -131,8 +132,10 @@ async function listSuggestions(request, url, env) {
   const top = sortParam === 'top';
   // Most recently marked done first; never-done ones (in All) come last.
   const recentlyDone = sortParam === 'done';
-  // Newest first pages by id; the others by offset, since scores change and done_at isn't unique.
-  const byOffset = top || recentlyDone;
+  // The one with the latest reply (from anyone) first; those without replies come last.
+  const recentlyAnswered = sortParam === 'answered';
+  // Newest first pages by id; the others by offset, since scores change and times aren't unique.
+  const byOffset = top || recentlyDone || recentlyAnswered;
   const cursor = parseId(url.searchParams.get('cursor') ?? url.searchParams.get('before'));
   const sender = await senderHash(request, env);
   const where = [];
@@ -153,7 +156,10 @@ async function listSuggestions(request, url, env) {
     ' (s.sender = ?) AS mine' +
     ' FROM suggestions s' +
     (where.length ? ' WHERE ' + where.join(' AND ') : '') +
-    (top ? ' ORDER BY score DESC, s.id DESC' : recentlyDone ? ' ORDER BY s.done_at IS NULL, s.done_at DESC, s.id DESC' : ' ORDER BY s.id DESC') +
+    (top ? ' ORDER BY score DESC, s.id DESC' : recentlyDone ? ' ORDER BY s.done_at IS NULL, s.done_at DESC, s.id DESC'
+      // NULL counts as the smallest, so without a reply is last.
+      : recentlyAnswered ? ' ORDER BY (SELECT MAX(created_at) FROM replies WHERE suggestion_id = s.id) DESC, s.id DESC'
+      : ' ORDER BY s.id DESC') +
     ' LIMIT ? OFFSET ?';
   const [{ results: rows }, { results: countRows }] = await env.DB.batch([
     env.DB.prepare(sql).bind(sender, sender, ...args, PAGE_SIZE + 1, offset),
