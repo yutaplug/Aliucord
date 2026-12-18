@@ -1,6 +1,6 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-27">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-28">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
 <script src="/Aliucord/assets/js/suggestions.js?v=17" defer></script>
