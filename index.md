@@ -523,6 +523,7 @@ It disables MessageLogger and SimpleMessageLogger when Aliucord starts, since it
 - **Dashboard** (top of the settings): browse and search the logged messages, with their Markdown. Tap one to jump to it, copy it, show its spoilers or remove it from the log.
 - **Tag color and Text color:** picked with Discord's own color picker.
 - **Hide Message:** hides any message from its long-press menu. Off by default, turn it on in the settings.
+- **Import database** (bottom of the settings): adds another log to yours, like the `BetterMessageLogger.db` in the Aliucord folder of your old phone, or the log of the MessageLogger plugin (from this phone, or its exported `message_logger.db`). Messages you already have are not doubled, and places and people you ignore are left out. Saved images and videos are not part of it.
 
 ### FakeDecor
 Allow users to upload custom avatar decorations locally and through Decor API. Shares API with Vencord, meaning you can also see Vencord users avatar decorations.
