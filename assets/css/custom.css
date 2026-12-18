@@ -460,7 +460,8 @@ details > summary + p { margin-top: 0; }
   cursor: pointer;
 }
 .suggestion-link:hover { color: var(--accent-hover); text-decoration: underline; }
-.suggestion-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+/* minmax(0, ...) so a long link or log line wraps instead of widening the whole list. */
+.suggestion-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 .suggestion-list:empty { display: none; }
 .suggestion-list > li.suggestion {
   margin: 0;
