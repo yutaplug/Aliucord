@@ -16,6 +16,7 @@
   const PRIORITIES = { urgent: 'Urgent', high: 'High', medium: 'Medium', low: 'Low' };
   const ADMIN_KEY = 'suggestions-admin';
   const NAME_KEY = 'suggestions-name';
+  const SORT_KEY = 'suggestions-sort';
 
   const $ = id => document.getElementById(id);
   const nameField = $('suggestion-name');
@@ -39,6 +40,8 @@
   let password = localStorage.getItem(ADMIN_KEY);
   let status = 'open';
   let sort = 'new';
+  // The sorting picked last, also on an earlier visit. It's the one used wherever the tab has it.
+  let pickedSort = localStorage.getItem(SORT_KEY);
   let searchText = '';
   let videosOn = false; // the server says whether it can store videos
   let loadId = 0;
@@ -1077,7 +1080,7 @@
         if (cursor) query.set('cursor', cursor);
         const page = await request(`/suggestions?${query}`, { admin: Boolean(password) }); // the owner also gets log names
         if (id !== loadId) return;
-        // Top voted and Recently done page by position, so a change between pages can repeat one: it's shown once.
+        // Top voted, Recently answered and Recently done page by position, so a change between pages can repeat one: it's shown once.
         const items = page.items.filter(item => !seen.has(item.id) && seen.add(item.id)).map(renderSuggestion);
         if (first) list.replaceChildren(...items);
         else list.append(...items);
@@ -1102,24 +1105,27 @@
     applySearch();
   });
 
-  function pickSort(value) {
-    sort = value;
-    sortButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sort === value)));
+  /** Uses the picked sorting, or Newest when the open tab doesn't have it. */
+  function applySort() {
+    // Recently done (by when each was marked done) only means something in the Done tab.
+    for (const button of sortButtons) {
+      if (button.dataset.sort === 'done') button.hidden = status !== 'done';
+    }
+    sort = sortButtons.some(button => !button.hidden && button.dataset.sort === pickedSort) ? pickedSort : 'new';
+    sortButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sort === sort)));
   }
 
   function selectTab(value) {
     status = value;
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.status === value)));
-    // Recently done (by when each was marked done) only means something in the Done tab.
-    for (const button of sortButtons) {
-      if (button.dataset.sort === 'done') button.hidden = value !== 'done';
-    }
-    if (sort === 'done' && value !== 'done') pickSort('new');
+    applySort();
     loadSuggestions();
   }
   tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab.dataset.status)));
   sortButtons.forEach(button => button.addEventListener('click', () => {
-    pickSort(button.dataset.sort);
+    pickedSort = button.dataset.sort;
+    localStorage.setItem(SORT_KEY, pickedSort);
+    applySort();
     loadSuggestions();
   }));
 
@@ -1162,5 +1168,6 @@
     return;
   }
   showAdmin();
+  applySort();
   loadSuggestions();
 })();
