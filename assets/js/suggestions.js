@@ -441,6 +441,9 @@
 
   /* ---------- Listing ---------- */
 
+  // TBD: the developer is waiting for a reply.
+  const STATUSES = { open: 'Open', tbd: 'TBD', done: 'Done' };
+
   // To the second, in the reader's own time zone.
   const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' });
 
@@ -458,7 +461,8 @@
     meta.className = 'suggestion-meta';
     const badge = document.createElement('span');
     badge.className = `status-badge status-${item.status}`;
-    badge.textContent = item.status === 'done' ? 'Done' : 'Open';
+    badge.textContent = STATUSES[item.status] ?? 'Open';
+    if (item.status === 'tbd') badge.title = 'Waiting for a reply';
     const time = document.createElement('time');
     time.dateTime = new Date(item.created_at).toISOString();
     time.textContent = dateFormat.format(item.created_at);
@@ -935,7 +939,7 @@
         });
         actions.append(link);
       };
-      if (item.status === 'open') {
+      if (item.status !== 'done') {
         ownAction('Mark done', "Mark your suggestion as done? It moves to the Done tab, and you can't reopen it yourself.", {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
@@ -994,7 +998,15 @@
       });
       return element;
     };
-    const nextStatus = item.status === 'done' ? 'open' : 'done';
+    const statusButton = (label, value) => button(label, '', async () => {
+      await request(`/suggestions/${item.id}`, {
+        method: 'PATCH',
+        admin: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: value }),
+      });
+      loadSuggestions();
+    });
     actions.append(
       button('Reply', '', async () => {
         const editor = renderReplyEditor(item, () => { actions.hidden = false; });
@@ -1003,15 +1015,8 @@
         editor.querySelector('textarea').focus();
       }),
       button('Edit', '', async () => editMessage(text, item, `/suggestions/${item.id}`, MIN_TEXT)),
-      button(nextStatus === 'done' ? 'Mark done' : 'Reopen', '', async () => {
-        await request(`/suggestions/${item.id}`, {
-          method: 'PATCH',
-          admin: true,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: nextStatus }),
-        });
-        loadSuggestions();
-      }),
+      item.status === 'open' ? statusButton('Mark TBD', 'tbd') : statusButton('Reopen', 'open'),
+      ...(item.status === 'done' ? [] : [statusButton('Mark done', 'done')]),
       renderPriorityPicker(item),
       button('Delete', 'suggestion-button-danger', async () => {
         if (!confirm('Delete this suggestion?')) return;
@@ -1029,7 +1034,7 @@
   }
 
   function renderCounts(counts) {
-    const values = { open: counts.open, done: counts.done, all: counts.open + counts.done };
+    const values = { open: counts.open, tbd: counts.tbd, done: counts.done, all: counts.open + counts.tbd + counts.done };
     browser.querySelectorAll('[data-count]').forEach(element => {
       element.textContent = values[element.dataset.count];
     });
@@ -1050,7 +1055,7 @@
     if (loading && !shown) {
       setStatus(listStatus, 'Loading suggestions…');
     } else if (!list.children.length) {
-      const empty = { open: 'No open suggestions right now.', done: 'Nothing is marked done yet.', all: 'No suggestions yet. Be the first!' };
+      const empty = { open: 'No open suggestions right now.', tbd: 'Nothing is waiting for a reply.', done: 'Nothing is marked done yet.', all: 'No suggestions yet. Be the first!' };
       setStatus(listStatus, empty[status]);
     } else if (!shown) {
       setStatus(listStatus, `No suggestions match "${searchText.trim()}".`);

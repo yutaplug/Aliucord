@@ -1,6 +1,6 @@
 // API for the Suggestions section of the site (assets/js/suggestions.js).
 //
-//   GET    /suggestions?status=open|done|all&sort=new|top|done&cursor=<next>  public list, with each one's replies (done: by when it was marked done)
+//   GET    /suggestions?status=open|tbd|done|all&sort=new|top|done&cursor=<next>  public list, with each one's replies (done: by when it was marked done)
 //   POST   /suggestions        multipart form: text, name (optional), beta ("1" if sent from the Fixes beta), images, logs,
 //                              videos (1), website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
@@ -10,7 +10,7 @@
 //   GET    /logs/<id>          admin or log reader: a log file (text/plain, or application/gzip as the browser packed it)
 //   GET    /videos/<id>        a video (from R2; supports Range)
 //   GET    /admin              204 if the Authorization password is right
-//   PATCH  /suggestions/<id>   JSON {"status": "open" | "done"} (admin; its sender can only send "done"), {"priority": "low" | "medium" | "high" | "urgent" | null}
+//   PATCH  /suggestions/<id>   JSON {"status": "open" | "tbd" | "done"} (admin; its sender can only send "done"), {"priority": "low" | "medium" | "high" | "urgent" | null}
 //                              (admin; null removes it), {"text": "..."} or {"beta": true | false} (admin or its sender),
 //                              or several of them;
 //                              or a multipart form (admin or its sender): text, beta ("1" or "0", unchanged without it),
@@ -24,6 +24,10 @@
 //
 // The log reader key (LOG_READ_KEY, sent like the password as "Authorization: Bearer <key>") can only read logs:
 // download them, and see their ids and names in the list. It changes nothing and passes no other admin check.
+
+// TBD (waiting for a reply) is an open suggestion with waiting = 1: the status column only allows open and done.
+const STATUS_SQL = "CASE WHEN status = 'open' AND waiting = 1 THEN 'tbd' ELSE status END";
+const STATUSES = ['open', 'tbd', 'done'];
 
 const MIN_TEXT = 5;
 const MAX_TEXT = 2000;
@@ -133,8 +137,8 @@ async function listSuggestions(request, url, env) {
   const sender = await senderHash(request, env);
   const where = [];
   const args = [];
-  if (status === 'open' || status === 'done') {
-    where.push('s.status = ?');
+  if (STATUSES.includes(status)) {
+    where.push(`${STATUS_SQL} = ?`);
     args.push(status);
   }
   if (cursor && !byOffset) {
@@ -142,7 +146,7 @@ async function listSuggestions(request, url, env) {
     args.push(cursor);
   }
   const offset = byOffset && cursor ? cursor : 0;
-  const sql = 'SELECT s.id, s.text, s.name, s.status, s.priority, s.beta, s.created_at, s.done_at, s.edited_at,' +
+  const sql = `SELECT s.id, s.text, s.name, ${STATUS_SQL} AS status, s.priority, s.beta, s.created_at, s.done_at, s.edited_at,` +
     ' COALESCE((SELECT SUM(value) FROM votes WHERE suggestion_id = s.id), 0) AS score,' +
     ' COALESCE((SELECT value FROM votes WHERE suggestion_id = s.id AND sender = ?), 0) AS my_vote,' +
     // Whether the one asking sent it: never the sender's hash itself.
@@ -153,7 +157,7 @@ async function listSuggestions(request, url, env) {
     ' LIMIT ? OFFSET ?';
   const [{ results: rows }, { results: countRows }] = await env.DB.batch([
     env.DB.prepare(sql).bind(sender, sender, ...args, PAGE_SIZE + 1, offset),
-    env.DB.prepare('SELECT status, COUNT(*) AS n FROM suggestions GROUP BY status'),
+    env.DB.prepare(`SELECT ${STATUS_SQL} AS state, COUNT(*) AS n FROM suggestions GROUP BY state`),
   ]);
 
   const items = rows.slice(0, PAGE_SIZE).map(({ mine, beta, ...row }) => ({
@@ -209,8 +213,8 @@ async function listSuggestions(request, url, env) {
     }
   }
 
-  const counts = { open: 0, done: 0 };
-  for (const row of countRows) counts[row.status] = row.n;
+  const counts = { open: 0, tbd: 0, done: 0 };
+  for (const row of countRows) counts[row.state] = row.n;
   return json({
     items,
     next: rows.length <= PAGE_SIZE ? null : byOffset ? offset + PAGE_SIZE : items[items.length - 1].id,
@@ -502,16 +506,16 @@ async function updateSuggestion(request, env, id) {
   const args = [];
   let files = null;
   if ('status' in body) {
-    if (body.status !== 'open' && body.status !== 'done') return json({ error: 'Invalid status.' }, 400);
+    if (!STATUSES.includes(body.status)) return json({ error: 'Invalid status.' }, 400);
     if (!admin) {
       const refused = await refuseOthers(request, env, row.sender, 'mark it done');
       if (refused) return refused;
-      if (body.status === 'open') return json({ error: 'Only the developer can reopen a suggestion.' }, 403);
+      if (body.status !== 'done') return json({ error: 'Only the developer can reopen a suggestion or mark it TBD.' }, 403);
     }
     // Marking a done one again keeps when it was done.
     if (admin || row.status !== body.status) {
-      sets.push('status = ?', 'done_at = ?');
-      args.push(body.status, body.status === 'done' ? now : null);
+      sets.push('status = ?', 'waiting = ?', 'done_at = ?');
+      args.push(body.status === 'done' ? 'done' : 'open', body.status === 'tbd' ? 1 : 0, body.status === 'done' ? now : null);
     }
   }
   if ('priority' in body) {

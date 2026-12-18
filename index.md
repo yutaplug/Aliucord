@@ -1,9 +1,9 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-26">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-27">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=15" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=16" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
@@ -987,6 +987,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
   <input class="suggestion-input suggestion-search" id="suggestion-search" type="search" placeholder="Search suggestions" aria-label="Search suggestions" autocomplete="off">
   <div class="suggestion-tabs" role="group" aria-label="Show suggestions">
     <button type="button" data-status="open" aria-pressed="true">Open <span class="suggestion-tab-count" data-count="open"></span></button>
+    <button type="button" data-status="tbd" aria-pressed="false" title="Waiting for a reply">TBD <span class="suggestion-tab-count" data-count="tbd"></span></button>
     <button type="button" data-status="done" aria-pressed="false">Done <span class="suggestion-tab-count" data-count="done"></span></button>
     <button type="button" data-status="all" aria-pressed="false">All <span class="suggestion-tab-count" data-count="all"></span></button>
   </div>
