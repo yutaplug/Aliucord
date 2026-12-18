@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-26">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=14" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=15" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
@@ -959,7 +959,7 @@ The beta is the newest build of [Fixes](#fixes), with changes that aren't releas
 </details>
 
 ### Suggest something for Fixes
-Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion unless you add a name. Everyone can see the suggestions below and vote on them, and they're marked done once they're in Fixes. Anyone can reply to a suggestion.
+Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion unless you add a name. Everyone can see the suggestions below and vote on them, and they're marked done once they're in Fixes and whoever sent them replied that it works. Anyone can reply to a suggestion. You can edit, delete or mark done the ones you sent yourself, as long as you're on the same internet connection you sent them from.
 
 <form class="suggestion-form" id="suggestion-form" data-api="https://aliucord-suggestions.pages.dev" novalidate>
   <p class="suggestion-warning" role="note"><strong>No NSFW content.</strong> Suggestions, replies, screenshots or videos with NSFW content are deleted, and whoever sent them is banned from sending suggestions.</p>
