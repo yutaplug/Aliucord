@@ -5,6 +5,8 @@ CREATE TABLE IF NOT EXISTS suggestions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   text TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
+  -- 1 while an open suggestion waits for a reply: the API calls its status tbd.
+  waiting INTEGER NOT NULL DEFAULT 0 CHECK (waiting IN (0, 1)),
   created_at INTEGER NOT NULL,
   done_at INTEGER,
   -- When the text was last edited (by its sender or the site owner).

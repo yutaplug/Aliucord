@@ -480,6 +480,7 @@ details > summary + p { margin-top: 0; }
 }
 .suggestion-meta .status-badge { padding: 0.1rem 0.55rem; font-size: 0.78rem; }
 .status-open { color: #d4c5ff; background: #b5a0ff12; border-color: #b5a0ff40; }
+.status-tbd { color: #ffc9a3; background: #ff9f5f12; border-color: #ff9f5f45; }
 .status-done { color: #9fe0b8; background: #5fd39012; border-color: #5fd39040; }
 .priority-urgent { color: #ffb4bd; background: #ff708518; border-color: #ff708566; }
 .priority-high { color: #ffc48a; background: #ff9f4314; border-color: #ff9f4355; }
