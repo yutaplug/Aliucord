@@ -5,9 +5,11 @@ twitter:
   card: summary  # small icon beside the text, not a big banner
 description: Guides, plugins, backports and answers for Aliucord, the Discord client mod for Android.
 
-# Notes for Claude Code, not a page of the site.
+# Instructions for AI agents, not pages of the site.
 exclude:
+  - AGENTS.md
   - CLAUDE.md
+  - docs
 
 # Link previews (Discord, etc.) show this image next to every page.
 defaults:
