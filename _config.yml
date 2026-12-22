@@ -9,7 +9,6 @@ description: Guides, plugins, backports and answers for Aliucord, the Discord cl
 exclude:
   - AGENTS.md
   - CLAUDE.md
-  - docs
 
 # Link previews (Discord, etc.) show this image next to every page.
 defaults:
