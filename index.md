@@ -603,7 +603,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Search history:** fixes cleared search history coming back after an app restart. Replaces SearchHistoryFix.
 - **Server sheet:** fixes the server sheet sometimes opening scrolled down, with its buttons over the banner, or see-through. Replaces ServerSheetFix.
 - **Server nickname:** fixes not being able to change your server nickname without Nitro. Replaces ServerNicknameFix.
-- **Server settings:** fixes the bans list and audit log not loading in server settings, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Replaces ServerSettingsFix.
+- **Server settings:** fixes the bans list and audit log not loading in server settings, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Integrations lists the server's bots and apps: tap one to see its description and who added it, or to remove it. Replaces ServerSettingsFix.
 - **Delete server:** fixes deleting a server failing with "You are unauthorized to perform this request" when you have 2FA.
 - **Server long press:** fixes holding a server or folder: its menu no longer closes by itself when you let go, and moving your finger after the menu opens drags it, instead of sliding the server list with the menu still open.
 - **QR code login:** fixes logging in on a computer by scanning its QR code when your account has 2FA or asks for your password. Replaces QRCodeLogin.
@@ -626,12 +626,12 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Full bios:** shows the whole About Me in profiles and the profile editor, instead of cutting it off after six lines. Replaces FullBio.
 - **Swiping out of forum posts:** forum posts opened from their forum swipe to the channel list, like posts opened from the channel list.
 - **Archived threads:** fixes archived threads showing as #deleted-channel after restarting the app, and not opening when tapped, also from search results. Inactive threads leave the channel list after the time in their archive settings, like newer Discord, unless they're unread, mention you or are open.
-- **In-app notifications:** tapping a notification at the top of the screen (a message from a server or DM while you use the app) opens it, and they no longer close as soon as they show up with Battery saver or animations turned off.
+- **In-app notifications:** tapping a notification at the top of the screen (a message from a server or DM while you use the app) opens it, and they no longer close as soon as they show up with Battery saver or animations turned off. They show people's server nicknames.
 - **Plugins page filter:** adds All, Enabled and Disabled tabs under the search bar of Aliucord's Plugins page, to see only the plugins you have on or off.
 - **Debug log:** Aliucord's Open Debug Log opens a debug log you can search, narrow down to warnings or errors, and share, save or copy with private data hidden. Tap an entry to see all of it. Replaces Logcat.
 - **Tapping emojis and links:** fixes tapping an emoji, link or mention in a message opening the one next to it.
 - **Role names in the member list:** fixes a renamed role keeping its old name in the member list until the app is restarted.
-- **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare.
+- **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare and MessageLinkContext.
 - **Plugin browser:** adds Browse Plugins to User Settings, to find, install, update and uninstall plugins from Aliucord's plugin repository without restarting. Replaces PluginRepo and PluginWeb.
   - Search, sort, or filter by status or developer.
   - Plugins you don't need because a Fixes option that's on does the same are hidden (a switch shows them).
@@ -651,12 +651,12 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Enable or disable all plugins:** adds Enable all plugins and Disable all plugins to the ⋮ menu of Aliucord's Plugins page, each after a confirmation listing the plugins it changes. Fixes and Aliucord's built-in plugins are left as they are, and plugins Fixes replaces stay off.
 - **Server security alerts:** AutoMod's raid alerts and security messages show what happened, instead of "null" or "Message could not be loaded."
 - **Display names in calls:** people in voice channels, calls and stages are shown by their display name when they have no server nickname, instead of their username, like everywhere else.
-- **Open at the first unread message:** opening a channel with many unread messages starts at the first of them, right under the bar that counts them, instead of somewhere in the middle of them.
+- **Open at the first unread message:** opening a channel with many unread messages starts at the first of them, right under the bar that counts them, instead of somewhere in the middle of them. Opening a channel from a notification, or right after returning to the app, does too.
 - **Remember chat position:** coming back to a channel returns to where you were in it, also after jumping to an older message from search, a reply or a link, instead of a few messages below it or the newest message.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it.
 - **Emoji and sticker server icons:** scrolling the row of server icons at the bottom of the emoji and sticker pickers no longer closes the picker when your swipe is a bit slanted.
-- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server.
+- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server. Tapping a server tag in the line above a reply jumps to the message, like the rest of the line.
 - **Policy updates screen:** the screen about Discord's updated terms and policies closes with one tap on Got it, instead of coming back until you tap the button many times.
 - **Copy token:** a Copy Token button in My Account, under Delete Account. It warns you before copying: anyone with your token has full access to your account, so never share it.
 - **Lock threads:** adds Lock Thread and Unlock Thread (Lock Post in forums) to the menu that opens when you hold a thread, if you can manage threads. In a locked thread, only people who can manage threads can send messages or open it again once it's archived.
@@ -667,6 +667,13 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Username changes:** changing your username or email works again instead of failing with a message asking you to update the app. It shows the captcha Discord asks for, like newer Discord.
 - **Turning on 2FA:** turning on two-factor authentication works again instead of failing with "You are unauthorized to perform this request". Other errors show what Discord actually said.
 - **Hold images for the message menu:** holding an image, video, file or an embed's picture in chat opens the message's menu, like holding the rest of the message.
+- **Sending spoilers:** fixes images you mark as a spoiler being sent without it when Auto-compress Images is on in Discord's Text & Images settings.
+- **Message notifications:** notifications from Android for messages with only an embed, a bot's layout, a poll or a sticker show what's in them instead of no text, and a long name in a reply no longer pushes the message out of view.
+- **Group icons in forwards:** the line under a message forwarded from a group DM shows the group's icon instead of an empty space.
+- **Flash when opening channels:** opening a channel or DM no longer sometimes shows the DM list, or the channel that was open before, for a moment first.
+- **DM list scroll:** the DM list stays at the top when a new message moves a DM up, and opens at the top when you come from a server, instead of ending up scrolled down.
+- **Editing replies:** editing a reply that doesn't ping no longer turns its ping on when the message it replies to was deleted or isn't loaded.
+- **Search after leaving the app:** opening the app again from its icon no longer closes your search, or the image or video you opened from it.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
 
 
@@ -679,11 +686,14 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Bot message layouts:** shows the newer layouts bots use (Components v2), with their text, media, files, colored boxes and buttons, also in link previews and forwarded messages. Replaces ComponentsV2Beta.
   - Videos in galleries play in the chat with the play button. Tap anywhere else to open them fullscreen.
   - Shared Checkpoint cards (Discord's yearly recap) show too.
-- **Forms:** shows the forms bots open in the current format: fields with labels and descriptions, choices, radio buttons, checkboxes, file uploads and text.
+  - Collapsibles open and close when you tap them, and the ... button next to a bot's buttons opens a menu with more actions.
+  - They show in search results too.
+- **Forms:** shows the forms bots open in the current format: fields with labels and descriptions, choices, radio buttons, checkboxes, file uploads, colors (with Discord's color picker) and text.
 - **Markdown:** adds newer Discord's headers, subtext, hyperlinks, lists, colored `ansi`, `diff`, `json` and `go` code blocks, hex colors, and command and game mentions. Replaces MarkdownFix, CopyCodeBlocks and BetterCodeBlocks.
   - Each heading can have its own color and size.
   - Code blocks have a copy button.
   - Fixes code blocks and broken posts in forums.
+  - Links to a server's own pages (Channels & Roles, Browse Channels, Server Guide and Linked Roles) show with their icon and open the page. Channels & Roles and Browse Channels need "Onboarding and Browse Channels" on.
 - **Discord links:** shows links to Discord channels, messages and files as mentions with their names, like newer Discord. Replaces NewLinks.
 - **@game mentions:** type @game and a game's name in the chat box to mention a game. Replaces GameMentions.
 - **@time timestamps:** type @time (optionally followed by a time, like @time 5pm) to insert a timestamp that shows in everyone's own time zone. Replaces Time.
@@ -725,8 +735,10 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - The button can sit inside the chat box, or be hidden and replaced by /voice.
   - **Hold to record:** hold the button to record, let go to send, or slide left to cancel.
   - **Quality:** 32, 64 (default) or 96 kbps.
+  - **Preview:** tap Preview while recording to listen before you send or delete it. With Hold to record, "Listen before sending" (off) opens the recording when you let go.
 - **Emoji skin tones:** pick a skin tone from the hand next to the emoji picker's search bar, like newer Discord. Emojis with skin tones are shown, sent and suggested while typing in it, recently used emojis included, and it's saved to your account.
 - **Media groups:** shows a message's images and videos together in a grid. When you open one, swipe between them, or swipe up or down to close it. Replaces GroupMedia, MosaicFork and SwipeMediaViewer.
+  - "Show them in a grid" (on): turn it off to keep them under each other without cropping, and still swipe between them.
 - **Call time:** shows how long the call in a server voice channel has been going, in green at the right of its row in the channel list, counting up every second, in Discord's monospace font. Replaces TotalCallTime.
 - **Message apps:** adds Apps to the message menu and the ⋮ menu of profiles, to find and use the app commands available there. Replaces MessageApps.
 - **Server discovery:** adds a Discover button (a compass) under Add a Server, to browse, search, preview and join public servers, or find apps and add them to your account or server. Replaces ServerDiscovery.
@@ -754,6 +766,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Leave groups silently:** adds "Leave without notifying other members" to the Leave Group dialog, like newer Discord, so the group gets no message that you left. Its "Checked by default" option starts it checked.
 - **All activities on profiles:** shows everything someone is doing (games, Spotify, ...) instead of only the first one, but only one game at a time. Turn off "Show all activities" to keep the others behind a "Show more" row.
 - **Activity in status lines:** the line under names in the member list, DMs and friends shows the song, video or game with newer Discord's green icon (and its Activities icon for Discord activities like Wordle), then the custom status (♫ Song • status), like newer Discord, instead of only one of them.
+  - Pick new or old icons, or let them match Newer icons, and turn the icon off for playing, streaming, listening, watching or competing to have words like "Playing" instead.
 - **Larger group DMs:** with Nitro, add up to 25 people to a group DM instead of 10, like newer Discord, with a Nitro icon next to the group's member count. Discord is still rolling this out, so until your account has it, adding more than 10 is refused.
 - **Enhanced role colors:** lets you give a role a gradient or Holographic color in Server Settings > Roles, in servers that can use them.
   - "Local style" shows every colored role in the servers you pick that way, only on your phone. It needs Profile effects on too.
@@ -766,7 +779,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **DM header profile:** a DM's header shows the person's avatar (or the group's icon, as in the DM list) instead of the @ icon, and their custom status or activity under their name, like newer Discord. Replaces ProfileInHeader and AvatarInHeader.
   - Each part can be turned off, and an option shows the server's icon in server channels. A preview at the top of its options shows the header as you change them, with a status you pick (playing, streaming, listening and so on).
 - **New member badge:** a green flower next to the name, in chat, of people who joined the server in the last 7 days, like newer Discord. Tap it to see what it means. Replaces NewMemberBadge.
-- **Unread pins:** a blue dot on the Pins button, above the member list, when a channel has pinned messages you haven't seen yet, like newer Discord. Opening the pins clears it, on your other devices too. Restart the app after turning it on.
+- **Unread pins:** a blue dot on the Pins button, above the member list, when a channel has pinned messages you haven't seen yet, like newer Discord. Opening the pins clears it, on your other devices too. Restart the app after turning it on. "Red dot" (off) makes the dot red, like in older Discord versions.
 - **Onboarding and Browse Channels:** lets you pick which channels you see in community servers, and answer the questions a server asks when you join. Replaces Onboarding and ChannelBrowser.
   - Channels you don't follow leave the channel list and no longer make the server unread. Show All Channels, in the server's menu, brings them back.
   - Change your answers later in Channels & Roles. You can't chat until you answer a server's questions.
@@ -778,6 +791,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Search filters:** adds newer Discord's message search filters, like dates, pinned, file type and name, links, polls, forwards and sorting. They're suggested while you type. Replaces Scout.
   - **exclude:** leaves messages out, like exclude: bot, exclude: link or exclude: image.
   - **from:** and **mentions:** work with just a username or a user ID.
+  - "Sort the filters" lets you drag them into the order you want, and put the ones you rarely use under a "More filters" row.
 - **Search preview:** tapping a message in search shows the messages around it on a page of their own, so you don't lose your search. Its Jump to Message button opens the channel. Replaces SearchPreview.
 - **Message grouping:** messages someone sends within a few minutes stay under one name and picture, also around images, embeds, stickers and mentions, and however many there are. Replaces Clump.
 - **Vibrate on taps:** a slight vibration when you open or close a server folder, tap Search in the bottom bar or tap a server's name above its channels. Pick where in its options.
@@ -812,6 +826,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Tap tap:** double-tap a message to reply to it, or to edit it when it's yours. Replaces TapTap.
   - **Edit your own messages** (on): turn it off to reply to them instead.
   - **Delete messages** (off): double-tapping a message you can delete asks to delete it instead. Only your own, unless you turn off "Delete only your own messages".
+  - **React to messages** (off): double-tapping a message reacts to it with an emoji you pick instead of replying, and double-tapping it again takes the reaction off.
   - **Other options:** open the keyboard after the double tap, change the double tap speed, and hide the menu buttons you no longer need.
 - **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead, and "Only my own messages" leaves other people's alone). Works on bot message layouts and buttons too. Replaces SwipeToReplyAndEdit.
 - **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
@@ -827,6 +842,10 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Hide server banners:** profiles show the person's own banner instead of the banner they set for that server.
 - **Always animate:** animated profile pictures play in chats, the member list, DMs and other lists, and animated server icons in the server list. Pick either or both. Uses more data and battery. Replaces AlwaysAnimate.
 - **Open the keyboard when replying:** replying to a message opens the keyboard, so you can start typing right away. Works with Swipe to reply too.
+- **Look up members:** adds the /profile command, which opens the profile of anyone in the server. Type a name and pick them from the list, without having to find a message or mention from them.
+- **Edit messages locally:** adds Edit Locally to a message's menu, to change the text of any message. Only you see it, nothing is sent, and the original is back when you restart the app. Replaces EditMessagesLocally.
+- **Unread while the chat is covered:** new messages in the open channel stay unread while you're in the channel list, the member list or another tab, until you go back to the chat.
+- **Clear the New messages line when sending:** sending a message takes away the red "New messages" line and the bar at the top that counts the new messages.
 
 </details>
 
@@ -866,14 +885,18 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab (s
 - **Newer forwarded messages:** shows forwarded messages like newer Discord, with a "Forwarded" line and a bar beside what was forwarded, instead of the FORWARDED tag next to the name.
 - **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes. Channels with threads keep their #, like newer Discord. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
 - **Line beside the open server's folder:** when the server you're in is in a closed folder, the folder has the line beside it that servers have.
+- **Compact messages:** shows chats in an IRC style, like compact mode on desktop: the time, the name and the message on one line, so more messages fit on the screen. "Show profile pictures" (off) adds a small picture before each name. Replaces IRC.
+- **Message menu:** hide the options you don't use in the menu from holding a message, drag the others into the order you want, and put the ones you rarely need behind "Show more". Options added by Fixes and other plugins work too. Replaces HideMessageChatActions.
+  - It also has newer Discord's Message and Mention, hidden until you add them.
+  - "Options shown at first" picks how many options show before you swipe the menu up.
+- **Download button on media:** a download button on images, videos and GIFs in chat, so you don't have to open them first. Its options pick what shows it: images, videos, GIFs, and images or videos in embeds. Replaces QuickDownload.
+- **Scheduled theme:** shows another theme between two times of the day, like a black one from 00:00 to 7:00, and your usual theme for the rest of it. Only on this device. With New themes on you can pick any of its themes, also the Nitro ones.
+- **Readable names:** names in a role color that's hard to see on your theme get a lighter or darker shade of it, in chat, above replies and in the member list. Pick how strong it is. Replaces LetMeRead.
 
 </details>
 
 ### CustomRPC
 Allows you to set a custom rich presence through plugin settings. Thanks to &lt;@477497542205243392&gt; for helping!
-
-### IRC
-IRC Layout.
 
 ### PlayEmbeds
 Plays video and audio embeds from anywhere (youtube, soundcloud, spotify, fxtwitter, etc.)
@@ -906,9 +929,6 @@ Better version of Themer. Works together with Fixes' New themes option.
 
 ### LocalMute
 Adds a button in channel context menu to block yourself from typing in that channel. This is useful to prevent accidentally typing in honeypot channels.
-
-### QuickDownload
-Adds a button in media previews (images/videos) and gifs to easily download without having to enter fullscreen.
 
 ### CustomTypingIndicator
 Allows seeing and setting a custom typing indicator. This feature is beta and nitro-only.
