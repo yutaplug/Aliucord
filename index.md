@@ -118,7 +118,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |DMTabsV2|[DMTabs](https://github.com/OmegaSunkey/awesomeplugins/raw/builds/DMTabs.zip)|
 |Remove attachments individually|[AttachmentRemover](https://github.com/RazerTexz/My-plugins/raw/builds/AttachmentRemover.zip)|
 |Silent messages|[SilentMessages](https://github.com/RazerTexz/My-plugins/raw/builds/SilentMessages.zip)|
-|Copy channel link|[CopyLinks](https://github.com/LampDelivery/AliucordPlugins/raw/builds/CopyLinks.zip)|
 |DM previews|[Glance](https://github.com/cillynder/Awoocord/raw/builds/Glance.zip)|
 |Muting voice channels|[MuteVoiceAndStageChannels](https://github.com/Ushie/Aliucord-Plugins/raw/builds/MuteVoiceAndStageChannels.zip)|
 |Persist message drafts|[PersistMessageDrafts](https://github.com/Ushie/Aliucord-Plugins/raw/builds/PersistMessageDrafts.zip)|
@@ -626,12 +625,13 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Full bios:** shows the whole About Me in profiles and the profile editor, instead of cutting it off after six lines. Replaces FullBio.
 - **Swiping out of forum posts:** forum posts opened from their forum swipe to the channel list, like posts opened from the channel list.
 - **Archived threads:** fixes archived threads showing as #deleted-channel after restarting the app, and not opening when tapped, also from search results. Inactive threads leave the channel list after the time in their archive settings, like newer Discord, unless they're unread, mention you or are open.
-- **In-app notifications:** tapping a notification at the top of the screen (a message from a server or DM while you use the app) opens it, and they no longer close as soon as they show up with Battery saver or animations turned off. They show people's server nicknames.
+- **In-app notifications:** tapping a notification at the top of the screen (a message from a server or DM while you use the app) opens it, and they no longer close as soon as they show up with Battery saver or animations turned off. They show people's server nicknames, and the server's icon.
 - **Plugins page filter:** adds All, Enabled and Disabled tabs under the search bar of Aliucord's Plugins page, to see only the plugins you have on or off.
 - **Debug log:** Aliucord's Open Debug Log opens a debug log you can search, narrow down to warnings or errors, and share, save or copy with private data hidden. Tap an entry to see all of it. Replaces Logcat.
 - **Tapping emojis and links:** fixes tapping an emoji, link or mention in a message opening the one next to it.
 - **Role names in the member list:** fixes a renamed role keeping its old name in the member list until the app is restarted.
 - **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare and MessageLinkContext.
+- **Copy channel link:** adds Copy Link to the menu from holding a channel, like newer Discord. Replaces CopyLinks.
 - **Plugin browser:** adds Browse Plugins to User Settings, to find, install, update and uninstall plugins from Aliucord's plugin repository without restarting. Replaces PluginRepo and PluginWeb.
   - Search, sort, or filter by status or developer.
   - Plugins you don't need because a Fixes option that's on does the same are hidden (a switch shows them).
@@ -706,7 +706,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **300-character bios:** lets your About Me and server profile bios be up to 300 characters instead of 190. Replaces Bio300.
 - **Leaderboard messages:** shows the server gaming leaderboard's messages (a new week, a new 1st place, the weekly winner) instead of "Original message was deleted".
 - **Yourself in voice channels:** shows you in a voice channel's member list and its voice sheet, greyed out, when you're in it on another device.
-- **Voice channel menu:** long-pressing a voice channel opens the channel menu like a text channel, with Copy Link, for everyone. Replaces VoiceChannelMenu.
+- **Voice channel menu:** long-pressing a voice channel opens the channel menu like a text channel, for everyone. Replaces VoiceChannelMenu.
 - **Paste images:** lets you paste images from the clipboard into the chat box as attachments.
 - **Fullscreen videos:** opening a video in fullscreen carries on from where it was playing in the chat, or where you left it the last time you opened it, instead of starting over.
 - **Text file previews:** shows the first lines of text files sent in chat (like .txt, .log, code and config files) under their card. Tap the preview to see more, and scroll it. Replaces TextFilePreviews.
@@ -755,8 +755,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Member since:** shows on profiles when the account was made and when they joined the server. Tap it to switch between dates and how long ago. Replaces UserDetails and BetterUserDetails.
   - "Last message" adds when they last wrote there, and "Number of days" adds how many days ago each date was.
 - **Profile board and wishlist:** adds Board and Wishlist tabs to the profiles that have them, with the person's games and app widgets, and the Shop items they wish for. Replaces ProfileBoard.
-- **Synced favorites and recents:** syncs your favorite emojis and GIFs, and your most used emojis and stickers, with your Discord account. Replaces Frecents.
+- **Synced favorites and recents:** syncs your favorite emojis, stickers and GIFs, and your most used emojis and stickers, with your Discord account. Replaces Frecents.
   - **GIFs:** the picker gets a Favorites category with search. Hold a GIF there to favorite it or copy its link, or tap the star when it's open from the chat.
+  - **Stickers:** your favorites come first in the sticker picker. Hold a sticker there, or tap one in the chat, to add or remove it.
   - **Favorite any media:** adds the star to every picture and video too.
   - **Recents:** they don't move while the picker is open ("Update recents when the picker closes"), and "Don't add used emojis to Frequently Used" stops counting the emojis you use.
   - Discord's limit is 100 favorite emojis.
@@ -772,6 +773,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - "Local style" shows every colored role in the servers you pick that way, only on your phone. It needs Profile effects on too.
 - **New themes:** adds newer Discord's themes to the Appearance page: Light, Ash, Dark and Onyx, and the Nitro gradient themes. Replaces NewThemes.
   - Your theme syncs with your account. Without Nitro, the Nitro themes stay on this device.
+  - "Custom gradient" makes your own gradient theme: pick up to 5 colors, their direction and intensity, and a light or dark theme, with a preview. With Nitro it syncs with newer Discord's custom theme.
   - "Old dark theme" goes back to Discord 126.21's own dark colors, on this device only.
   - On Android 10 and older, restart the app to see a new theme's colors.
   - Works with the Themes plugin 1.0.11 or later: your custom theme wins, and New themes colors the rest. It can't be used with Themer or an older Themes.
@@ -782,10 +784,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Unread pins:** a blue dot on the Pins button, above the member list, when a channel has pinned messages you haven't seen yet, like newer Discord. Opening the pins clears it, on your other devices too. Restart the app after turning it on. "Red dot" (off) makes the dot red, like in older Discord versions.
 - **Onboarding and Browse Channels:** lets you pick which channels you see in community servers, and answer the questions a server asks when you join. Replaces Onboarding and ChannelBrowser.
   - Channels you don't follow leave the channel list and no longer make the server unread. Show All Channels, in the server's menu, brings them back.
+  - Once you've picked channels in a server, holding a channel or category there can follow or unfollow it too.
   - Change your answers later in Channels & Roles. You can't chat until you answer a server's questions.
-- **Modern channel list:** makes a server's channel list look like newer Discord's, with the member count, Search, invite and Events buttons, and a header that stays on top while you scroll.
-  - Hold the invite button to copy an invite.
-  - Each part can be turned off, and you can also show how many members are online, or keep the server's name on its banner.
 - **Discoverable label:** shows "Discoverable" under the channel's name at the top of the chat when messages in the channel can be shown on web pages.
 - **Clone channel:** hold a channel and tap Clone Channel to copy it with its settings, but not its messages, to any server where you can manage channels. In another server, it only keeps the permissions for @everyone and isn't in a category. Replaces CloneChannels.
 - **Search filters:** adds newer Discord's message search filters, like dates, pinned, file type and name, links, polls, forwards and sorting. They're suggested while you type. Replaces Scout.
@@ -852,7 +852,18 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 <details markdown="1">
 <summary>Layout (off until you turn them on, except Fixes in settings and Reactions sheet)</summary>
 
-The Hide options are grouped behind one "Hide elements" row in the Layout tab (search still finds each one).
+The Hide options are grouped behind one "Hide elements" row in the Layout tab, and the Modern ones behind "Modern layout" (search still finds each one).
+
+**Modern layout** gives parts of the app the look of newer Discord. It's experimental: some things may look wrong or change in later updates.
+
+- **Modern channel list:** makes a server's channel list look like newer Discord's, with the member count, Search, invite and Events buttons, and a header that stays on top while you scroll.
+  - Hold the invite button to copy an invite.
+  - Each part can be turned off, and you can also show how many members are online, or keep the server's name on its banner.
+- **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type.
+- **Modern message menu:** the options in the menu from holding a message are on rounded cards, with the ones that delete or report in red at the bottom, and bigger emojis to react with. Sort the options in Message menu while this is on, and the cards follow your order.
+- **Modern channel menu:** the menu from holding a channel, a category or a DM has its options grouped on rounded cards, with newer Discord's icons and names. Works with Channel menu the same way.
+
+**The other options:**
 
 - **Hide gift button:** hides the Nitro gift button next to the chat box. Replaces LayoutController.
 - **Hide invite button:** hides the Invite members button at the top of a server's channel list. Replaces LayoutController.
@@ -889,6 +900,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab (s
 - **Message menu:** hide the options you don't use in the menu from holding a message, drag the others into the order you want, and put the ones you rarely need behind "Show more". Options added by Fixes and other plugins work too. Replaces HideMessageChatActions.
   - It also has newer Discord's Message and Mention, hidden until you add them.
   - "Options shown at first" picks how many options show before you swipe the menu up.
+- **Channel menu:** the same for the menu from holding a channel, a category or a DM: hide its options, drag them into the order you want, put some behind "Show more", and pick how many show at first. Works with or without Modern channel menu.
 - **Download button on media:** a download button on images, videos and GIFs in chat, so you don't have to open them first. Its options pick what shows it: images, videos, GIFs, and images or videos in embeds. Replaces QuickDownload.
 - **Scheduled theme:** shows another theme between two times of the day, like a black one from 00:00 to 7:00, and your usual theme for the rest of it. Only on this device. With New themes on you can pick any of its themes, also the Nitro ones.
 - **Readable names:** names in a role color that's hard to see on your theme get a lighter or darker shade of it, in chat, above replies and in the member list. Pick how strong it is. Replaces LetMeRead.
