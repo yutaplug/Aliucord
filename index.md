@@ -632,6 +632,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Role names in the member list:** fixes a renamed role keeping its old name in the member list until the app is restarted.
 - **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare and MessageLinkContext.
 - **Copy channel link:** adds Copy Link to the menu from holding a channel, like newer Discord. Replaces CopyLinks.
+- **Copied message:** fixes "Copied to clipboard" showing twice when you copy something on Android 13 and newer, where Android shows it too.
 - **Plugin browser:** adds Browse Plugins to User Settings, to find, install, update and uninstall plugins from Aliucord's plugin repository without restarting. Replaces PluginRepo and PluginWeb.
   - Search, sort, or filter by status or developer.
   - Plugins you don't need because a Fixes option that's on does the same are hidden (a switch shows them).
