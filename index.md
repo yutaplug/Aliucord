@@ -421,24 +421,28 @@ First of all, you need to enable the `Custom fonts` option in Themes plugin sett
 
 # UserPFP and BG
 
+Both are built into [Fixes](#fixes), so you don't need the separate UserPFP and UserBG plugins anymore: Fixes replaces them. Only people who use UserPFP or UserBG, with Fixes or another mod, see your picture or banner.
+
 ### UserPFP
-- Make sure you have the plugin installed
+- Turn on **UserPFP avatars** in Fixes' settings, in the **Other** tab under **Fake Nitro**
 - Join the [UserPFP server](https://discord.gg/userpfp-1129784704267210844)
 - Read `#avatar-rules` before proceeding
 - Go to `#request-here` and use the `/request` command
 - Add the gif you want
-- When it's accepted go to the plugin settings and click "Redownload databases"
-- Restart Aliucord to see the changes
+- When it's accepted, open the option's settings (the cog next to its switch) and tap **Check for yours**, then open your profile
+
+Pictures only show in profiles at first. To see them in chat, the member list and DMs too, turn on **Also outside of profiles** in the same settings (it uses more data and can lag).
 
 ### UserBG
-- Make sure you have the plugin installed
+- Turn on **UserBG banners** in Fixes' settings, in the **Other** tab under **Fake Nitro**
 - Join the [UserBG server](https://discord.gg/ECg96KZ3Fh)
 - Read `#usrbg-guide` before proceeding
 - Use the `/bg` command in any channel that you can type in
 - Add the image/gif you want
 - Check `#userbg-log` to see if it has been accepted or not
-- When it's accepted go to the plugin settings and click "Redownload databases"
-- Restart Aliucord to see the changes
+- When it's accepted, open the option's settings (the cog next to its switch) and tap **Check for yours**, then open your profile
+
+A banner from Nitro always shows instead of a UserBG one. The server and its guide can also be opened from the option's settings.
 
 # How to logcat
 
@@ -523,9 +527,6 @@ It disables MessageLogger and SimpleMessageLogger when Aliucord starts, since it
 - **Tag color and Text color:** picked with Discord's own color picker.
 - **Hide Message:** hides any message from its long-press menu. Off by default, turn it on in the settings.
 - **Import database** (bottom of the settings): adds another log to yours, like the `BetterMessageLogger.db` in the Aliucord folder of your old phone, or the log of the MessageLogger plugin (from this phone, or its exported `message_logger.db`). Messages you already have are not doubled, and places and people you ignore are left out. Saved images and videos are not part of it.
-
-### FakeDecor
-Allow users to upload custom avatar decorations locally and through Decor API. Shares API with Vencord, meaning you can also see Vencord users avatar decorations.
 
 ### Fixes
 Fixes what's broken in Discord 126.21 and backports features from newer Discord.
@@ -617,6 +618,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Videos loading forever:** fixes some videos (often tall, high-resolution screen recordings) never starting to play, by trying the phone's other video decoders when the first one can't play them, like newer Discord.
 - **Slow uploads and downloads:** fixes uploads and media loading very slowly on networks without IPv6, where the app first waited for IPv6 connections to time out before using IPv4.
 - **Screen refresh:** fixes the app reloading and jumping back to the start of the chat or settings after you close an image, a video or a settings page, on some phones.
+- **Emoji menu:** tapping an emoji in a message opens its menu right away, not up to half a second later or after other popups.
+- **Navigation bar color:** gives the bar with Android's back, home and recent apps buttons the color of the screen above it in dark themes, instead of a grey or bluish one. For Android 12 and later.
+- **Reaction width:** makes reactions only as wide as their number needs. Some had an empty space after it, left from a longer number on another message.
 - **Plugin menus:** fixes menus and popups from plugins doing nothing after you open and close another screen, like settings, search or an image.
 - **Keyboard in read-only channels:** stops the keyboard from opening in channels you can't send messages in, like after holding a message.
 - **Edited messages:** shows edits right away, including your own and in channels opened at an older message (like a pinned message), instead of only after the chat refreshes or the app restarts. Replaces FixEditUpdates.
@@ -652,7 +656,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Enable or disable all plugins:** adds Enable all plugins and Disable all plugins to the ⋮ menu of Aliucord's Plugins page, each after a confirmation listing the plugins it changes. Fixes and Aliucord's built-in plugins are left as they are, and plugins Fixes replaces stay off.
 - **Server security alerts:** AutoMod's raid alerts and security messages show what happened, instead of "null" or "Message could not be loaded."
 - **Display names in calls:** people in voice channels, calls and stages are shown by their display name when they have no server nickname, instead of their username, like everywhere else.
-- **Open at the first unread message:** opening a channel with many unread messages starts at the first of them, right under the bar that counts them, instead of somewhere in the middle of them. Opening a channel from a notification, or right after returning to the app, does too.
+- **Open at the first unread message:** opening a channel with many unread messages starts at the first of them, right under the bar that counts them, instead of somewhere in the middle of them. Opening a channel from a notification, or right after returning to the app, does too. It also fixes the bar saying "50+ new messages" without the red New Messages line when the last message you read was deleted.
 - **Remember chat position:** coming back to a channel returns to where you were in it, also after jumping to an older message from search, a reply or a link, instead of a few messages below it or the newest message.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it.
@@ -806,8 +810,20 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 <details markdown="1">
 <summary>Other (off until you turn them on)</summary>
 
+**Fake Nitro** is one row in the Other tab with five options behind it (search still finds each one). The first two get around Nitro's limits, which is against Discord's terms.
+
+- **Fake emojis:** use animated emojis and emojis from other servers without Nitro. They're sent as a link to their picture, and Fixes shows such links as normal emojis, also from people with other mods. Others see the picture. It doesn't work for reactions, and needs a restart after you turn it on. Replaces NitroSpoof and FreeNitroEmojis.
+  - **Size:** how big the picture is for people without it, from 32 to 128 pixels.
+  - **Invisible link text** (off): others see a gap instead of the emoji's name when there's other text in the message.
+- **Fake stickers:** the same for stickers from other servers and some of Discord's own, in the size you pick. Discord's own Lottie stickers stay locked. Replaces FakeStickers.
+- **UserPFP avatars:** shows the profile pictures people set in the UserPFP database, in profiles, or everywhere with "Also outside of profiles". [How to get your own](#userpfp). Replaces UserPFP.
+- **UserBG banners:** shows the profile banners people set in the USRBG database when they have none from Nitro. [How to get your own](#userbg). Replaces UserBG.
+- **Decor avatar decorations:** shows the avatar decorations people picked in Decor, also with Vencord, when they have none from Discord. Tap "Choose your decoration" in its options to sign in to Decor and pick your own. Replaces FakeDecor.
+
+**The other options:**
+
 - **Instant messages:** messages you send show up right away, without animations, flickering or jumping while they're sent. Its "Grey out messages being sent" option keeps Discord's grey on a message until it's sent. Replaces InstantMessages.
-- **Paste stickers:** picking a sticker puts it in the chat box instead of sending it right away, so you can add a message. Works with FakeStickers too: its sticker link goes with your message. Replaces StickerPaste.
+- **Paste stickers:** picking a sticker puts it in the chat box instead of sending it right away, so you can add a message. Works with Fake stickers too: the sticker's link goes with your message. Replaces StickerPaste.
 - **Message menu in search:** holding a message in search opens its menu, like in chat, instead of jumping to it. Tapping still jumps to the message.
 - **Darker images in search:** fixes images and videos in search results looking darker when searching in DMs.
 - **Keep channel list scroll:** remembers how far each server's channel list was scrolled, even after restarting, and opens it there again. Replaces KeepChannelScroll.
@@ -897,7 +913,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Newer forwarded messages:** shows forwarded messages like newer Discord, with a "Forwarded" line and a bar beside what was forwarded, instead of the FORWARDED tag next to the name.
 - **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes. Channels with threads keep their #, like newer Discord. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
 - **Line beside the open server's folder:** when the server you're in is in a closed folder, the folder has the line beside it that servers have.
-- **Compact messages:** shows chats in an IRC style, like compact mode on desktop: the time, the name and the message on one line, so more messages fit on the screen. "Show profile pictures" (off) adds a small picture before each name. Replaces IRC.
+- **Compact messages:** shows chats in an IRC style, like compact mode on desktop: the time, the name and the message on one line, so more messages fit on the screen. Messages with only emojis show them at their normal size. "Show profile pictures" (off) adds a small picture before each name and above replies. Replaces IRC.
 - **Message menu:** hide the options you don't use in the menu from holding a message, drag the others into the order you want, and put the ones you rarely need behind "Show more". Options added by Fixes and other plugins work too. Replaces HideMessageChatActions.
   - It also has newer Discord's Message and Mention, hidden until you add them.
   - "Options shown at first" picks how many options show before you swipe the menu up.
