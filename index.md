@@ -810,7 +810,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 <details markdown="1">
 <summary>Other (off until you turn them on)</summary>
 
-**Fake Nitro** is one row in the Other tab with five options behind it (search still finds each one). The first two get around Nitro's limits, which is against Discord's terms.
+**Fake Nitro** is one row in the Other tab with five options behind it (search finds the row and each option). The first two get around Nitro's limits, which is against Discord's terms.
 
 - **Fake emojis:** use animated emojis and emojis from other servers without Nitro. They're sent as a link to their picture, and Fixes shows such links as normal emojis, also from people with other mods. Others see the picture. It doesn't work for reactions, and needs a restart after you turn it on. Replaces NitroSpoof and FreeNitroEmojis.
   - **Size:** how big the picture is for people without it, from 32 to 128 pixels.
@@ -869,7 +869,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 <details markdown="1">
 <summary>Layout (off until you turn them on, except Fixes in settings and Reactions sheet)</summary>
 
-The Hide options are grouped behind one "Hide elements" row in the Layout tab, and the Modern ones behind "Modern layout" (search still finds each one).
+The Hide options are grouped behind one "Hide elements" row in the Layout tab, and the Modern ones behind "Modern layout" (search finds the rows and each option).
 
 **Modern layout** gives parts of the app the look of newer Discord. It's experimental: some things may look wrong or change in later updates.
 
