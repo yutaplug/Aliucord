@@ -118,7 +118,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |DMTabsV2|[DMTabs](https://github.com/OmegaSunkey/awesomeplugins/raw/builds/DMTabs.zip)|
 |Remove attachments individually|[AttachmentRemover](https://github.com/RazerTexz/My-plugins/raw/builds/AttachmentRemover.zip)|
 |Silent messages|[SilentMessages](https://github.com/RazerTexz/My-plugins/raw/builds/SilentMessages.zip)|
-|DM previews|[Glance](https://github.com/cillynder/Awoocord/raw/builds/Glance.zip)|
 |Muting voice channels|[MuteVoiceAndStageChannels](https://github.com/Ushie/Aliucord-Plugins/raw/builds/MuteVoiceAndStageChannels.zip)|
 |Persist message drafts|[PersistMessageDrafts](https://github.com/Ushie/Aliucord-Plugins/raw/builds/PersistMessageDrafts.zip)|
 |Fix attachment limit|[AttachmentLimitFix](https://github.com/Ushie/Aliucord-Plugins/raw/builds/AttachmentLimitFix.zip)|
@@ -622,6 +621,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Navigation bar color:** gives the bar with Android's back, home and recent apps buttons the color of the screen above it in dark themes, instead of a grey or bluish one. For Android 12 and later.
 - **Reaction width:** makes reactions only as wide as their number needs. Some had an empty space after it, left from a longer number on another message.
 - **Side panels on wide screens:** on tablets, unfolded phones and in landscape, the chat no longer turns grey and its images dark while the channel list or member list is open next to it, and the bar with the tabs swipes in from the side with the channel list instead of moving up over the chat box.
+- **Age-restricted warning flash:** switching between servers no longer shows the age-restricted channel warning for a moment when you already agreed to it.
 - **Plugin menus:** fixes menus and popups from plugins doing nothing after you open and close another screen, like settings, search or an image.
 - **Keyboard in read-only channels:** stops the keyboard from opening in channels you can't send messages in, like after holding a message.
 - **Edited messages:** shows edits right away, including your own and in channels opened at an older message (like a pinned message), instead of only after the chat refreshes or the app restarts. Replaces FixEditUpdates.
@@ -729,7 +729,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
 - **Favorite channels:** hold a channel to favorite it. Favorites show at the top of their server, and together in a Favorites server under the Direct Messages button. Replaces FavoriteChannels.
   - **Pinned channels:** an option to also pin channels in their own server, under Favorites.
-  - **Hiding Favorites:** tap the category's X, and bring it back with Show Favorites in the server's sheet. Hold the Favorites server to hide it or reset your favorites.
+  - **Hiding Favorites:** turn Show Favorites off or on in the server's sheet. "Close button on categories" (off) also puts an X on the category. Hold the Favorites server to hide it or reset your favorites.
   - **Sync:** both are saved to your account. Without Nitro, Discord keeps only 3 favorites: "Only on this device" keeps them on your phone instead, with no limit.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, their member list, the DM list and the friends list, and saved to your account like on newer Discord. Replaces FriendNicknames and NativeFriendNicknames.
 - **Account switcher:** switches between accounts from the settings' top bar or the status picker (hold your avatar), without logging you out of the others. Replaces AccountSwitcher.
@@ -799,11 +799,14 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **exclude:** leaves messages out, like exclude: bot, exclude: link or exclude: image.
   - **from:** and **mentions:** work with just a username or a user ID.
   - "Sort the filters" lets you drag them into the order you want, and put the ones you rarely use under a "More filters" row.
-- **Search preview:** tapping a message in search shows the messages around it on a page of their own, so you don't lose your search. Its Jump to Message button opens the channel. Replaces SearchPreview.
+- **Search preview:** tapping a message in search shows the messages around it on a page of their own, so you don't lose your search. Its Jump to Message button opens the channel. Works in a channel's pinned messages too. Replaces SearchPreview.
 - **Message grouping:** messages someone sends within a few minutes stay under one name and picture, also around images, embeds, stickers and mentions, and however many there are. Replaces Clump.
 - **Vibrate on taps:** a slight vibration when you open or close a server folder, tap Search in the bottom bar or tap a server's name above its channels. Pick where in its options.
 - **Go to the bottom when sending:** sending a message while you're scrolled up in a chat takes you to the bottom. When you're far up you stay where you are, unless you turn on "However far up".
 - **Rules channel icon:** a server's rules channel gets a book icon instead of the #, like newer Discord. Pick the new or the old book, or let it match Newer icons. Replaces UITweaks.
+- **DM previews:** shows the last message under each name in the DM list, also in group DMs, like newer Discord. It takes the place of the person's status and the group's member count. Replaces Glance.
+- **Jump to bottom button:** the button that takes you to the newest message shows up once you're about a screen up, instead of 15 messages up. You can pick another distance, from any amount to 5 screens.
+- **Emoji picker's search bar:** once you've scrolled down in the emoji, GIF and sticker picker, the tabs and search bar stay hidden until you're back at the top, instead of coming back on any scroll up.
 - More backports coming soon...
 
 
@@ -817,6 +820,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Fake emojis:** use animated emojis and emojis from other servers without Nitro. They're sent as a link to their picture, and Fixes shows such links as normal emojis, also from people with other mods. Others see the picture. It doesn't work for reactions, and needs a restart after you turn it on. Replaces NitroSpoof and FreeNitroEmojis.
   - **Size:** how big the picture is for people without it, from 32 to 128 pixels.
   - **Invisible link text** (off): others see a gap instead of the emoji's name when there's other text in the message.
+  - **Send as plain links** (off): emojis between text are sent as their full link, instead of as a name with the link behind it.
 - **Fake stickers:** the same for stickers from other servers and some of Discord's own, in the size you pick. Discord's own Lottie stickers stay locked. Replaces FakeStickers.
 - **UserPFP avatars:** shows the profile pictures people set in the UserPFP database, in profiles, or everywhere with "Also outside of profiles". [How to get your own](#userpfp). Replaces UserPFP.
 - **UserBG banners:** shows the profile banners people set in the USRBG database when they have none from Nitro. [How to get your own](#userbg). Replaces UserBG.
@@ -879,7 +883,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - Hold the invite button to copy an invite.
   - Each part can be turned off, and you can also show how many members are online, or keep the server's name on its banner.
 - **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type.
-- **Modern message menu:** the options in the menu from holding a message are on rounded cards, with the ones that delete or report in red at the bottom, and bigger emojis to react with. Sort the options in Message menu while this is on, and the cards follow your order.
+- **Modern message menu:** the options in the menu from holding a message are on rounded cards, with the ones that delete or report in red at the bottom, and bigger emojis to react with. Sort the options in Message menu while this is on, and choose which ones share a card: drag the dividers between them, tap one to remove it, or tap an option to add one above it.
 - **Modern channel menu:** the menu from holding a channel, a category or a DM has its options grouped on rounded cards, with newer Discord's icons and names. Works with Channel menu the same way.
 
 **The other options:**
@@ -913,16 +917,17 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Blurred spoilers:** hidden spoiler images show a blurred preview under their SPOILER label, like desktop. It's a tiny copy of the image, so it costs almost nothing.
 - **Collapsible settings:** tap a section's header in User Settings (Discord's, Aliucord's or a plugin's) to fold its rows away, and tap again to open them; an arrow at the header's end shows which way it is. Folded sections stay folded.
 - **Newer forwarded messages:** shows forwarded messages like newer Discord, with a "Forwarded" line and a bar beside what was forwarded, instead of the FORWARDED tag next to the name.
-- **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes. Channels with threads keep their #, like newer Discord. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
+- **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
+- **No threads icon on channels:** channels with active threads keep their normal icon in the channel list, like newer Discord. Works with the old and the newer icons.
 - **Line beside the open server's folder:** when the server you're in is in a closed folder, the folder has the line beside it that servers have.
-- **Compact messages:** shows chats in an IRC style, like compact mode on desktop: the time, the name and the message on one line, so more messages fit on the screen. Messages with only emojis show them at their normal size. "Show profile pictures" (off) adds a small picture before each name and above replies. Replaces IRC.
+- **Compact messages:** shows chats in an IRC style, like compact mode on desktop: the time, the name and the message on one line, so more messages fit on the screen. Messages with only emojis show them at their normal size. When someone sends several messages in a row, only the first shows the time. "Show profile pictures" (off) adds a small picture before each name and above replies, and "Show role icons" (off) shows role icons. Replaces IRC.
 - **Message menu:** hide the options you don't use in the menu from holding a message, drag the others into the order you want, and put the ones you rarely need behind "Show more". Options added by Fixes and other plugins work too. Replaces HideMessageChatActions.
   - It also has newer Discord's Message and Mention, hidden until you add them.
   - "Options shown at first" picks how many options show before you swipe the menu up.
 - **Channel menu:** the same for the menu from holding a channel, a category or a DM: hide its options, drag them into the order you want, put some behind "Show more", and pick how many show at first. Works with or without Modern channel menu.
 - **Download button on media:** a download button on images, videos and GIFs in chat, so you don't have to open them first. Its options pick what shows it: images, videos, GIFs, and images or videos in embeds. Replaces QuickDownload.
 - **Scheduled theme:** shows another theme between two times of the day, like a black one from 00:00 to 7:00, and your usual theme for the rest of it. Only on this device. With New themes on you can pick any of its themes, also the Nitro ones.
-- **Readable names:** names in a role color that's hard to see on your theme get a lighter or darker shade of it, in chat, above replies and in the member list. Pick how strong it is. Replaces LetMeRead.
+- **Readable names:** names in a role color that's hard to see on your theme get a lighter or darker shade of it, in chat, above replies and in the member list. Pick how strong it is, up to Very high. Replaces LetMeRead.
 
 </details>
 
