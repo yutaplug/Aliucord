@@ -621,6 +621,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Emoji menu:** tapping an emoji in a message opens its menu right away, not up to half a second later or after other popups.
 - **Navigation bar color:** gives the bar with Android's back, home and recent apps buttons the color of the screen above it in dark themes, instead of a grey or bluish one. For Android 12 and later.
 - **Reaction width:** makes reactions only as wide as their number needs. Some had an empty space after it, left from a longer number on another message.
+- **Side panels on wide screens:** on tablets, unfolded phones and in landscape, the chat no longer turns grey and its images dark while the channel list or member list is open next to it, and the bar with the tabs swipes in from the side with the channel list instead of moving up over the chat box.
 - **Plugin menus:** fixes menus and popups from plugins doing nothing after you open and close another screen, like settings, search or an image.
 - **Keyboard in read-only channels:** stops the keyboard from opening in channels you can't send messages in, like after holding a message.
 - **Edited messages:** shows edits right away, including your own and in channels opened at an older message (like a pinned message), instead of only after the chat refreshes or the app restarts. Replaces FixEditUpdates.
@@ -787,10 +788,11 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - Each part can be turned off, and an option shows the server's icon in server channels. A preview at the top of its options shows the header as you change them, with a status you pick (playing, streaming, listening and so on).
 - **New member badge:** a green flower next to the name, in chat, of people who joined the server in the last 7 days, like newer Discord. Tap it to see what it means. Replaces NewMemberBadge.
 - **Unread pins:** a blue dot on the Pins button, above the member list, when a channel has pinned messages you haven't seen yet, like newer Discord. Opening the pins clears it, on your other devices too. Restart the app after turning it on. "Red dot" (off) makes the dot red, like in older Discord versions.
-- **Onboarding and Browse Channels:** lets you pick which channels you see in community servers, and answer the questions a server asks when you join. Replaces Onboarding and ChannelBrowser.
+- **Onboarding and Browse Channels:** lets you pick which channels you see in community servers, and answer the questions a server asks when you join. Replaces Onboarding, ChannelBrowser and FixOnboardingFork.
   - Channels you don't follow leave the channel list and no longer make the server unread. Show All Channels, in the server's menu, brings them back.
   - Once you've picked channels in a server, holding a channel or category there can follow or unfollow it too.
   - Change your answers later in Channels & Roles. You can't chat until you answer a server's questions.
+- **Settings search:** a search box in User Settings that finds every row there (also ones added by plugins), the options on Discord's own pages, Fixes' options, and plugins with settings by name. Options inside other plugins' pages can't be searched.
 - **Discoverable label:** shows "Discoverable" under the channel's name at the top of the chat when messages in the channel can be shown on web pages.
 - **Clone channel:** hold a channel and tap Clone Channel to copy it with its settings, but not its messages, to any server where you can manage channels. In another server, it only keeps the permissions for @everyone and isn't in a category. Replaces CloneChannels.
 - **Search filters:** adds newer Discord's message search filters, like dates, pinned, file type and name, links, polls, forwards and sorting. They're suggested while you type. Replaces Scout.
