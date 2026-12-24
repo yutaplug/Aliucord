@@ -675,6 +675,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Hold images for the message menu:** holding an image, video, file or an embed's picture in chat opens the message's menu, like holding the rest of the message.
 - **Sending spoilers:** fixes images you mark as a spoiler being sent without it when Auto-compress Images is on in Discord's Text & Images settings.
 - **Message notifications:** notifications from Android for messages with only an embed, a bot's layout, a poll or a sticker show what's in them instead of no text, and a long name in a reply no longer pushes the message out of view.
+- **Notification light, vibration and sounds:** the switches that turn these off in Discord's Notifications settings work on Android 8 and newer, where they did nothing before. They count for calls too. After Android closes Discord in the background, they work again once you open it.
 - **Group icons in forwards:** the line under a message forwarded from a group DM shows the group's icon instead of an empty space.
 - **Flash when opening channels:** opening a channel or DM no longer sometimes shows the DM list, or the channel that was open before, for a moment first.
 - **DM list scroll:** the DM list stays at the top when a new message moves a DM up, and opens at the top when you come from a server, instead of ending up scrolled down.
