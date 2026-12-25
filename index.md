@@ -603,7 +603,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Search history:** fixes cleared search history coming back after an app restart. Replaces SearchHistoryFix.
 - **Server sheet:** fixes the server sheet sometimes opening scrolled down, with its buttons over the banner, or see-through. Replaces ServerSheetFix.
 - **Server nickname:** fixes not being able to change your server nickname without Nitro. Replaces ServerNicknameFix.
-- **Server settings:** fixes the bans list and audit log not loading in server settings, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Integrations lists the server's bots and apps: tap one to see its description and who added it, or to remove it. Replaces ServerSettingsFix.
+- **Server settings:** fixes the bans list and audit log not loading in server settings, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Integrations lists the server's bots and apps: tap one to see its description and who added it, or to remove it. Its Command permissions choose which roles, members and channels can use a bot's commands, all together or one by one (needs Manage Roles). Replaces ServerSettingsFix.
 - **Delete server:** fixes deleting a server failing with "You are unauthorized to perform this request" when you have 2FA.
 - **Server long press:** fixes holding a server or folder: its menu no longer closes by itself when you let go, and moving your finger after the menu opens drags it, instead of sliding the server list with the menu still open.
 - **QR code login:** fixes logging in on a computer by scanning its QR code when your account has 2FA or asks for your password. Replaces QRCodeLogin.
@@ -637,7 +637,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Tapping emojis and links:** fixes tapping an emoji, link or mention in a message opening the one next to it.
 - **Role names in the member list:** fixes a renamed role keeping its old name in the member list until the app is restarted.
 - **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare and MessageLinkContext.
-- **Copy channel link:** adds Copy Link to the menu from holding a channel, like newer Discord. Replaces CopyLinks.
+- **Copy channel link:** adds Copy Link to the menu from holding a channel, a thread or a forum post, like newer Discord. Replaces CopyLinks.
 - **Copied message:** fixes "Copied to clipboard" showing twice when you copy something on Android 13 and newer, where Android shows it too.
 - **Plugin browser:** adds Browse Plugins to User Settings, to find, install, update and uninstall plugins from Aliucord's plugin repository without restarting. Replaces PluginRepo and PluginWeb.
   - Search, sort, or filter by status or developer.
@@ -675,7 +675,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Turning on 2FA:** turning on two-factor authentication works again instead of failing with "You are unauthorized to perform this request". Other errors show what Discord actually said.
 - **Hold images for the message menu:** holding an image, video, file or an embed's picture in chat opens the message's menu, like holding the rest of the message.
 - **Sending spoilers:** fixes images you mark as a spoiler being sent without it when Auto-compress Images is on in Discord's Text & Images settings.
-- **Message notifications:** notifications from Android for messages with only an embed, a bot's layout, a poll or a sticker show what's in them instead of no text, and a long name in a reply no longer pushes the message out of view.
+- **Message notifications:** notifications from Android for messages with only an embed, a bot's layout, a poll, a sticker, a file, a voice message or a forward show what's in them instead of no text, and a long name in a reply no longer pushes the message out of view. After Android closes Discord in the background, they can still be empty until you open it.
 - **Notification light, vibration and sounds:** the switches that turn these off in Discord's Notifications settings work on Android 8 and newer, where they did nothing before. They count for calls too. After Android closes Discord in the background, they work again once you open it.
 - **Group icons in forwards:** the line under a message forwarded from a group DM shows the group's icon instead of an empty space.
 - **Flash when opening channels:** opening a channel or DM no longer sometimes shows the DM list, or the channel that was open before, for a moment first.
@@ -683,6 +683,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Editing replies:** editing a reply that doesn't ping no longer turns its ping on when the message it replies to was deleted or isn't loaded.
 - **Search after leaving the app:** opening the app again from its icon no longer closes your search, or the image or video you opened from it.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
+- **Image order in the gallery:** old images from some apps (like Ancestry) no longer stay above your newest ones when you pick an image to send.
+- **Missing messages:** messages sent while the app was in the background are no longer missing when you open their channel, like from a notification.
+- **Flickering mentions in embeds:** roles, people and channels mentioned in an embed no longer turn into "deleted-role", "invalid-user" or "deleted-channel" for a moment, like when you react to a message to get a role.
 
 
 </details>
@@ -714,7 +717,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **300-character bios:** lets your About Me and server profile bios be up to 300 characters instead of 190. Replaces Bio300.
 - **Leaderboard messages:** shows the server gaming leaderboard's messages (a new week, a new 1st place, the weekly winner) instead of "Original message was deleted".
 - **Yourself in voice channels:** shows you in a voice channel's member list and its voice sheet, greyed out, when you're in it on another device.
-- **Voice channel menu:** long-pressing a voice channel opens the channel menu like a text channel, for everyone. Replaces VoiceChannelMenu.
+- **Voice channel menu:** long-pressing a voice or stage channel opens the channel menu like a text channel, for everyone, with Mute Channel in it. Replaces VoiceChannelMenu.
 - **Paste images:** lets you paste images from the clipboard into the chat box as attachments.
 - **Fullscreen videos:** opening a video in fullscreen carries on from where it was playing in the chat, or where you left it the last time you opened it, instead of starting over.
 - **Text file previews:** shows the first lines of text files sent in chat (like .txt, .log, code and config files) under their card. Tap the preview to see more, and scroll it. Replaces TextFilePreviews.
@@ -754,7 +757,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Apps and activities:** adds newer Discord's app launcher, with app commands and activities like Wordle to play with others. Replaces ActivitiesV2.
   - **Where to open it:** the compass in the chat box, the Apps tab in the + menu, Activities in a call, or the button in a voice channel's sheet.
   - **While playing:** the activity's bar shows who's in it, and you can minimize it to a small window to keep using the app.
-  - **Buttons:** hold one to hide it, move it or change its icon. With the chat box button hidden, /apps opens the launcher.
+  - **Buttons:** hold one to hide it, move it or change its icon. With the chat box button hidden, /apps opens the launcher. With Modern chat box on, an option hides the button while you type.
 - **Recent avatars:** changing your avatar in User Profile shows your six most recent profile pictures, synced with Discord. Tap one to use it again (saved with Save, like a picked picture), or hold it to remove it from the list. Replaces RecentProfilePictures.
 - **Delete app replies:** delete an app's reply to a command or app you used, in servers and DMs, like in newer Discord.
 - **Profile effects:** shows people's name styles, role gradients, profile colors, frames and animated effects. Each can be turned off. Replaces ProfileEffects.
@@ -809,6 +812,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **DM previews:** shows the last message under each name in the DM list, also in group DMs, like newer Discord. It takes the place of the person's status and the group's member count. Replaces Glance.
 - **Jump to bottom button:** the button that takes you to the newest message shows up once you're about a screen up, instead of 15 messages up. You can pick another distance, from any amount to 5 screens.
 - **Emoji picker's search bar:** once you've scrolled down in the emoji, GIF and sticker picker, the tabs and search bar stay hidden until you're back at the top, instead of coming back on any scroll up.
+- **Reaction popups:** a popup at the top of the screen shows when someone reacts to one of your messages while you use the app. Tap it to open the message. "Show for" can limit it to direct messages. Muted servers and channels don't show any. Replaces ReactionNotifier.
 - More backports coming soon...
 
 
@@ -819,11 +823,11 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 
 **Fake Nitro** is one row in the Other tab with five options behind it (search finds the row and each option). The first two get around Nitro's limits, which is against Discord's terms.
 
-- **Fake emojis:** use animated emojis and emojis from other servers without Nitro. They're sent as a link to their picture, and Fixes shows such links as normal emojis, also from people with other mods. Others see the picture. It doesn't work for reactions, and needs a restart after you turn it on. Replaces NitroSpoof and FreeNitroEmojis.
+- **Fake emojis:** use animated emojis and emojis from other servers without Nitro, and emojis that are locked because their server lost its boosts. They're sent as a link to their picture, and Fixes shows such links as normal emojis, also from people with other mods. Others see the picture. It doesn't work for reactions, and needs a restart after you turn it on. Replaces NitroSpoof and FreeNitroEmojis.
   - **Size:** how big the picture is for people without it, from 32 to 128 pixels.
   - **Invisible link text** (off): others see a gap instead of the emoji's name when there's other text in the message.
   - **Send as plain links** (off): emojis between text are sent as their full link, instead of as a name with the link behind it.
-- **Fake stickers:** the same for stickers from other servers and some of Discord's own, in the size you pick. Discord's own Lottie stickers stay locked. Replaces FakeStickers.
+- **Fake stickers:** the same for stickers from other servers and Discord's own, in the size you pick. Most of Discord's own are sent as a GIF made on your phone, so you need to be allowed to send files in the channel. Replaces FakeStickers.
 - **UserPFP avatars:** shows the profile pictures people set in the UserPFP database, in profiles, or everywhere with "Also outside of profiles". [How to get your own](#userpfp). Replaces UserPFP.
 - **UserBG banners:** shows the profile banners people set in the USRBG database when they have none from Nitro. [How to get your own](#userbg). Replaces UserBG.
 - **Decor avatar decorations:** shows the avatar decorations people picked in Decor, also with Vencord, when they have none from Discord. Tap "Choose your decoration" in its options to sign in to Decor and pick your own. Replaces FakeDecor.
@@ -886,7 +890,9 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - Each part can be turned off, and you can also show how many members are online, or keep the server's name on its banner.
 - **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type.
 - **Modern message menu:** the options in the menu from holding a message are on rounded cards, with the ones that delete or report in red at the bottom, and bigger emojis to react with. Sort the options in Message menu while this is on, and choose which ones share a card: drag the dividers between them, tap one to remove it, or tap an option to add one above it.
-- **Modern channel menu:** the menu from holding a channel, a category or a DM has its options grouped on rounded cards, with newer Discord's icons and names. Works with Channel menu the same way.
+- **Modern channel menu:** the menu from holding a channel, a category, a DM, a thread or a forum post has its options grouped on rounded cards, with newer Discord's icons and names. Works with Channel menu and Thread menu the same way.
+- **Floating profile bar:** a floating card with your picture, name and status takes the place of the tabs at the bottom, with Friends, Search and a bell for your mentions next to it. Each icon can be hidden.
+  - Tap your name for your settings and again to go back, or hold it to change your status.
 
 **The other options:**
 
@@ -905,7 +911,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - Tap someone to open their profile, or hold an emoji to see its details.
 - **Channel list spacing:** less space between categories and between channels in the channel list, each set on its own.
 - **Fully collapse categories:** collapsed muted categories also hide their voice channels with people in them (the one you're in stays), like they hide unread channels, with an optional small voice icon on the category while someone's there. Turn off "Only muted categories" to do it in every collapsed category.
-- **Square server icons:** server icons in the server list are rounded squares like in newer Discord instead of circles, along with Direct Messages and folders. Pick how rounded their corners are, from square to very rounded, and whether unread DMs get them too. Two options, both on, give folders and the small servers inside them newer Discord's corners. Replaces SquareServers.
+- **Square server icons:** server icons in the server list are rounded squares like in newer Discord instead of circles, along with Direct Messages and folders. Pick how rounded their corners are, from square to very rounded, and whether unread DMs get them too. Two options, both on, give folders and the small servers inside them newer Discord's corners. "Add a Server and Discover too" (on) does the same for the round buttons under your servers. Replaces SquareServers.
 - **Spaced channel names:** server channel names show with spaces instead of hyphens in the channel list and the chat's header, so plugin-support reads as plugin support. Only the look changes. Replaces CleanChannels.
 - **Hide Create Group DM:** hides the Create Group DM button at the top of a DM's member list. Its "Also in group DMs" option hides the Add Friends to DM button in group DMs too. Replaces LayoutController.
 - **Hide notes:** hides the Note box on profiles. Replaces LayoutController.
@@ -927,6 +933,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - It also has newer Discord's Message and Mention, hidden until you add them.
   - "Options shown at first" picks how many options show before you swipe the menu up.
 - **Channel menu:** the same for the menu from holding a channel, a category or a DM: hide its options, drag them into the order you want, put some behind "Show more", and pick how many show at first. Works with or without Modern channel menu.
+- **Thread menu:** the same for the menu from holding a thread or a forum post.
 - **Download button on media:** a download button on images, videos and GIFs in chat, so you don't have to open them first. Its options pick what shows it: images, videos, GIFs, and images or videos in embeds. Replaces QuickDownload.
 - **Scheduled theme:** shows another theme between two times of the day, like a black one from 00:00 to 7:00, and your usual theme for the rest of it. Only on this device. With New themes on you can pick any of its themes, also the Nitro ones.
 - **Readable names:** names in a role color that's hard to see on your theme get a lighter or darker shade of it, in chat, above replies and in the member list. Pick how strong it is, up to Very high. Replaces LetMeRead.
