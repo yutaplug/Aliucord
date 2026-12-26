@@ -732,7 +732,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
-- **Favorite channels:** hold a channel to favorite it. Favorites show at the top of their server, and together in a Favorites server under the Direct Messages button. Replaces FavoriteChannels.
+- **Favorite channels:** hold a channel to favorite it. Favorites show at the top of their server, and together in a Favorites server under the Direct Messages button, in the order and categories you gave them in newer Discord. Replaces FavoriteChannels.
   - **Pinned channels:** an option to also pin channels in their own server, under Favorites.
   - **Hiding Favorites:** turn Show Favorites off or on in the server's sheet. "Close button on categories" (off) also puts an X on the category. Hold the Favorites server to hide it or reset your favorites.
   - **Sync:** both are saved to your account. Without Nitro, Discord keeps only 3 favorites: "Only on this device" keeps them on your phone instead, with no limit.
@@ -891,7 +891,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type.
 - **Modern message menu:** the options in the menu from holding a message are on rounded cards, with the ones that delete or report in red at the bottom, and bigger emojis to react with. Sort the options in Message menu while this is on, and choose which ones share a card: drag the dividers between them, tap one to remove it, or tap an option to add one above it.
 - **Modern channel menu:** the menu from holding a channel, a category, a DM, a thread or a forum post has its options grouped on rounded cards, with newer Discord's icons and names. Works with Channel menu and Thread menu the same way.
-- **Floating profile bar:** a floating card with your picture, name and status takes the place of the tabs at the bottom, with Friends, Search and a bell for your mentions next to it. Each icon can be hidden.
+- **Floating profile bar:** a floating card with your picture, name and status takes the place of the tabs at the bottom, with Friends, Search and a bell for your mentions next to it. Each icon can be hidden. Swipe the bar to switch between your direct messages and the server you were last in. It can also have a smaller picture that fits inside the bar, and fully round ends.
   - Tap your name for your settings and again to go back, or hold it to change your status.
 
 **The other options:**
@@ -921,7 +921,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - "Search in the side menu" puts Search in place of Threads in the menu you open by swiping left. Hold it to open the threads.
 - **Hide chat scrollbar:** hides the scrollbar at the side of a chat.
 - **Full timestamps:** a message's whole time is shown, however long it is, instead of being cut off. When it doesn't fit next to the name, it goes on its own line under it. Replaces UncappedTimestamps.
-- **No gap above attachments:** a message with only attachments, embeds, stickers or a bot message layout (or only a GIF or image link, or a forwarded one) no longer leaves an empty gap under the author's name; the attachment starts right under it, like newer Discord.
+- **No gap above attachments:** a message with only attachments, embeds, stickers, a poll or a bot message layout (or only a GIF or image link, or a forwarded one) no longer leaves an empty gap under the author's name; the attachment starts right under it, like newer Discord.
 - **Blurred spoilers:** hidden spoiler images show a blurred preview under their SPOILER label, like desktop. It's a tiny copy of the image, so it costs almost nothing.
 - **Collapsible settings:** tap a section's header in User Settings (Discord's, Aliucord's or a plugin's) to fold its rows away, and tap again to open them; an arrow at the header's end shows which way it is. Folded sections stay folded.
 - **Newer forwarded messages:** shows forwarded messages like newer Discord, with a "Forwarded" line and a bar beside what was forwarded, instead of the FORWARDED tag next to the name.
