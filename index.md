@@ -658,8 +658,6 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Enable or disable all plugins:** adds Enable all plugins and Disable all plugins to the ⋮ menu of Aliucord's Plugins page, each after a confirmation listing the plugins it changes. Fixes and Aliucord's built-in plugins are left as they are, and plugins Fixes replaces stay off.
 - **Server security alerts:** AutoMod's raid alerts and security messages show what happened, instead of "null" or "Message could not be loaded."
 - **Display names in calls:** people in voice channels, calls and stages are shown by their display name when they have no server nickname, instead of their username, like everywhere else.
-- **Open at the first unread message:** opening a channel with many unread messages starts at the first of them, right under the bar that counts them, instead of somewhere in the middle of them. Opening a channel from a notification, or right after returning to the app, does too. It also fixes the bar saying "50+ new messages" without the red New Messages line when the last message you read was deleted.
-- **Remember chat position:** coming back to a channel returns to where you were in it, also after jumping to an older message from search, a reply or a link, instead of a few messages below it or the newest message.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it.
 - **Emoji and sticker server icons:** scrolling the row of server icons at the bottom of the emoji and sticker pickers no longer closes the picker when your swipe is a bit slanted.
@@ -686,6 +684,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Image order in the gallery:** old images from some apps (like Ancestry) no longer stay above your newest ones when you pick an image to send.
 - **Missing messages:** messages sent while the app was in the background are no longer missing when you open their channel, like from a notification.
 - **Flickering mentions in embeds:** roles, people and channels mentioned in an embed no longer turn into "deleted-role", "invalid-user" or "deleted-channel" for a moment, like when you react to a message to get a role.
+- **Blurry server icons:** server icons no longer turn blurry when you move servers around in the server list.
 
 
 </details>
@@ -732,7 +731,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
-- **Favorite channels:** hold a channel to favorite it. Favorites show at the top of their server, and together in a Favorites server under the Direct Messages button, in the order and categories you gave them in newer Discord. Replaces FavoriteChannels.
+- **Favorite channels:** hold a channel to favorite it. Favorites show at the top of their server, and together in a Favorites server under the Direct Messages button, in the order and categories you gave them in newer Discord. The Favorites server also lists the threads you're in under their channels. Replaces FavoriteChannels.
   - **Pinned channels:** an option to also pin channels in their own server, under Favorites.
   - **Hiding Favorites:** turn Show Favorites off or on in the server's sheet. "Close button on categories" (off) also puts an X on the category. Hold the Favorites server to hide it or reset your favorites.
   - **Sync:** both are saved to your account. Without Nitro, Discord keeps only 3 favorites: "Only on this device" keeps them on your phone instead, with no limit.
@@ -813,6 +812,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Jump to bottom button:** the button that takes you to the newest message shows up once you're about a screen up, instead of 15 messages up. You can pick another distance, from any amount to 5 screens.
 - **Emoji picker's search bar:** once you've scrolled down in the emoji, GIF and sticker picker, the tabs and search bar stay hidden until you're back at the top, instead of coming back on any scroll up.
 - **Reaction popups:** a popup at the top of the screen shows when someone reacts to one of your messages while you use the app. Tap it to open the message. "Show for" can limit it to direct messages. Muted servers and channels don't show any. Replaces ReactionNotifier.
+- **Post and thread options:** the menu from holding a forum post gets more of newer Discord's options: react to the post without opening it, and follow, close, pin or delete it. Threads get Join, Close and Delete. You only see the ones you're allowed to use, and an option hides the emojis to react with.
 - More backports coming soon...
 
 
@@ -873,8 +873,14 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Open the keyboard when replying:** replying to a message opens the keyboard, so you can start typing right away. Works with Swipe to reply too.
 - **Look up members:** adds the /profile command, which opens the profile of anyone in the server. Type a name and pick them from the list, without having to find a message or mention from them.
 - **Edit messages locally:** adds Edit Locally to a message's menu, to change the text of any message. Only you see it, nothing is sent, and the original is back when you restart the app. Replaces EditMessagesLocally.
-- **Unread while the chat is covered:** new messages in the open channel stay unread while you're in the channel list, the member list or another tab, until you go back to the chat.
-- **Clear the New messages line when sending:** sending a message takes away the red "New messages" line and the bar at the top that counts the new messages.
+- **Unread messages:** changes where chats open and when new messages count as read. Each part has its own switch in its options:
+  - **Open at the first unread message** (on): opening a channel with many unread messages starts at the first of them, right under the bar that counts them, instead of somewhere in the middle of them. Opening a channel from a notification, or right after returning to the app, does too, and messages you missed aren't marked as read before you see them.
+  - **Remember chat position** (on): coming back to a channel returns to where you were in it, also after jumping to an older message from search, a reply or a link, instead of a few messages below it or the newest message.
+  - **Keep the number of new messages** (on): going to an older message, like by tapping a reply, doesn't change the number on the bar above the chat.
+  - **Exact number of new messages** (off): that bar counts up to 1000, instead of stopping at "50+".
+  - **Unread while the chat is covered** (off): new messages in the open channel stay unread while you're in the channel list, the member list or another tab, until you go back to the chat.
+  - **Clear the New messages line when sending** (off): sending a message takes away the red "New messages" line and that bar.
+- **Bluetooth call quality:** calls on Bluetooth headphones sound as good as music, instead of like a phone call. Your phone's own microphone is used then, not the one in the headphones. Wired earphones and the speaker keep working as they always did. Replaces FixBluetoothAudioQuality.
 
 </details>
 
