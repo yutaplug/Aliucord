@@ -592,6 +592,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Screen sharing:** pick Default, Performance or High Quality, and whether to share the app's audio (Android 10 and newer). "Advanced screen share quality" lists every resolution (480p to 1440p, or your screen's own) and frame rate (15, 30 or 60 FPS) instead.
   - **Pinch to zoom:** into a camera or screen share that fills the call screen (Android 7 and newer).
   - **Voice channel statuses:** show in the channel list and in calls. Tap the channel name at the top of a call to set one.
+  - **Microphone in calls:** choose what others hear you through: your phone's own microphone, a wired headset's or a USB one (Android 6 and newer). You can change it during a call.
   - **Off by default:** "Ask before turning on the camera", "Swipe up for voice settings", "Fill the screen when sideways", "Floating camera window" (a small window with someone's camera after you leave the call screen) and "Sync who you mute" (across your devices).
   - Its options are in Discord's Voice & Video settings too.
   - Type /davevoice in a call to see its status and the privacy code.
@@ -607,6 +608,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Delete server:** fixes deleting a server failing with "You are unauthorized to perform this request" when you have 2FA.
 - **Server long press:** fixes holding a server or folder: its menu no longer closes by itself when you let go, and moving your finger after the menu opens drags it, instead of sliding the server list with the menu still open.
 - **QR code login:** fixes logging in on a computer by scanning its QR code when your account has 2FA or asks for your password. Replaces QRCodeLogin.
+- **Safe login:** Discord now cancels a token when another app than the one it was made for uses it, like one copied from a browser, which can log you out on all your devices. This warns you before you log in with a token, and adds "Log in with QR code" to the login screen: scan it with the official Discord app, or open it in the one on the same phone, and approve the login there.
 - **Message width:** lets embeds and stickers use the full chat width, so you can long-press beside them like other messages. Replaces MessageWidthFix.
 - **GIF downloads:** fixes downloading GIFs from Tenor, Klipy and Giphy. Replaces GifDownloadFix.
 - **GIF sticker animation:** makes GIF stickers follow the sticker animation setting in Text & Images instead of always animating.
@@ -626,6 +628,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Plugin menus:** fixes menus and popups from plugins doing nothing after you open and close another screen, like settings, search or an image.
 - **Keyboard in read-only channels:** stops the keyboard from opening in channels you can't send messages in, like after holding a message.
 - **Edited messages:** shows edits right away, including your own and in channels opened at an older message (like a pinned message), instead of only after the chat refreshes or the app restarts. Replaces FixEditUpdates.
+- **Typed text when editing:** editing a message no longer deletes what you were typing: it's back in the chat box once you send or cancel the edit.
 - **Copy text:** "Copy Text" copies messages as they were written, with their Markdown, mentions and emojis, instead of the plain text you see. Replaces CopyWithMarkdown.
 - **Emojis with the same name:** fixes typed emojis like :Cat: being sent as text when another emoji has the same name with other capitals (:cat:), or the same name as a built-in emoji. Replaces FixEmotes.
 - **Full bios:** shows the whole About Me in profiles and the profile editor, instead of cutting it off after six lines. Replaces FullBio.
@@ -673,7 +676,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Turning on 2FA:** turning on two-factor authentication works again instead of failing with "You are unauthorized to perform this request". Other errors show what Discord actually said.
 - **Hold images for the message menu:** holding an image, video, file or an embed's picture in chat opens the message's menu, like holding the rest of the message.
 - **Sending spoilers:** fixes images you mark as a spoiler being sent without it when Auto-compress Images is on in Discord's Text & Images settings.
-- **Message notifications:** notifications from Android for messages with only an embed, a bot's layout, a poll, a sticker, a file, a voice message or a forward show what's in them instead of no text, and a long name in a reply no longer pushes the message out of view. After Android closes Discord in the background, they can still be empty until you open it.
+- **Message notifications:** notifications from Android for messages with only an embed, a bot's layout, a poll, a sticker, a file, a voice message or a forward show what's in them instead of no text, and a long name in a reply no longer pushes the message out of view. When a poll ends, its notification shows the winner, with the server nickname and avatar of who made it. After Android closes Discord in the background, they can still be empty until you open it.
 - **Notification light, vibration and sounds:** the switches that turn these off in Discord's Notifications settings work on Android 8 and newer, where they did nothing before. They count for calls too. After Android closes Discord in the background, they work again once you open it.
 - **Group icons in forwards:** the line under a message forwarded from a group DM shows the group's icon instead of an empty space.
 - **Flash when opening channels:** opening a channel or DM no longer sometimes shows the DM list, or the channel that was open before, for a moment first.
@@ -731,7 +734,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Message reminders:** get reminded about a message later, from its long-press menu, with a notification when it's due. A clock button in Recent Mentions lists your reminders. Reminders are saved to your account, like on newer Discord. Replaces MessageReminders.
 - **Close DMs:** Close DM in the sheet that opens when you hold a DM in the DM list, and Leave Group for group DMs. Replaces CloseDMs.
 - **Pinned DMs:** pin DMs to the top of the DM list from the sheet that opens when you hold one, with a pin at the right of their row. Pins are saved to your account, like on newer Discord. Replaces DMPins.
-- **Favorite channels:** hold a channel to favorite it. Favorites show at the top of their server, and together in a Favorites server under the Direct Messages button, in the order and categories you gave them in newer Discord. The Favorites server also lists the threads you're in under their channels. Replaces FavoriteChannels.
+- **Favorite channels:** hold a channel, a DM or a group DM to favorite it. Favorites show at the top of their server, and together in a Favorites server under the Direct Messages button, in the order and categories you gave them in newer Discord. The Favorites server also lists the threads you're in under their channels, and who's in your favorite voice channels and stages. Replaces FavoriteChannels.
+  - **Favorites at the top of their server** (on): turn it off to leave favorite channels in their own categories in their server, like on desktop, so only the Favorites server has them together.
   - **Pinned channels:** an option to also pin channels in their own server, under Favorites.
   - **Hiding Favorites:** turn Show Favorites off or on in the server's sheet. "Close button on categories" (off) also puts an X on the category. Hold the Favorites server to hide it or reset your favorites.
   - **Sync:** both are saved to your account. Without Nitro, Discord keeps only 3 favorites: "Only on this device" keeps them on your phone instead, with no limit.
@@ -787,6 +791,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - "Old dark theme" goes back to Discord 126.21's own dark colors, on this device only.
   - On Android 10 and older, restart the app to see a new theme's colors.
   - Works with the Themes plugin 1.0.11 or later: your custom theme wins, and New themes colors the rest. It can't be used with Themer or an older Themes.
+  - With a background picture from the Themes plugin and its transparency set to "Chat" or "Chat & Settings", the picture is behind the chat and the Nitro theme's gradient everywhere else. With "Full" the picture replaces the gradient.
 - **Muted and deafened in DM calls:** in DM and group DM calls without video, a badge on each person's avatar shows when they're muted or deafened, like newer Discord.
 - **DM header profile:** a DM's header shows the person's avatar (or the group's icon, as in the DM list) instead of the @ icon, and their custom status or activity under their name, like newer Discord. Replaces ProfileInHeader and AvatarInHeader.
   - Each part can be turned off, and an option shows the server's icon in server channels. A preview at the top of its options shows the header as you change them, with a status you pick (playing, streaming, listening and so on).
@@ -894,11 +899,12 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Modern channel list:** makes a server's channel list look like newer Discord's, with the member count, Search, invite and Events buttons, and a header that stays on top while you scroll.
   - Hold the invite button to copy an invite.
   - Each part can be turned off, and you can also show how many members are online, or keep the server's name on its banner.
-- **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type.
+- **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type. Slowmode and who's typing show on the chat's own color instead of a darker band, except with see-through themes.
 - **Modern message menu:** the options in the menu from holding a message are on rounded cards, with the ones that delete or report in red at the bottom, and bigger emojis to react with. Sort the options in Message menu while this is on, and choose which ones share a card: drag the dividers between them, tap one to remove it, or tap an option to add one above it.
 - **Modern channel menu:** the menu from holding a channel, a category, a DM, a thread or a forum post has its options grouped on rounded cards, with newer Discord's icons and names. Works with Channel menu and Thread menu the same way.
 - **Floating profile bar:** a floating card with your picture, name and status takes the place of the tabs at the bottom, with Friends, Search and a bell for your mentions next to it. Each icon can be hidden. Swipe the bar to switch between your direct messages and the server you were last in. It can also have a smaller picture that fits inside the bar, and fully round ends.
-  - Tap your name for your settings and again to go back, or hold it to change your status.
+  - Tap your name for your settings and again to go back, or hold it to change your status. Your settings slide up and down, unless you turn off "Slide your settings".
+  - It shows your avatar decoration, server tag and nameplate (which can be turned off), an icon for what you're doing in front of your custom status, and a red number on the bell for unread mentions in servers.
 
 **The other options:**
 
