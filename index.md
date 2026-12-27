@@ -781,7 +781,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Stickers:** your favorites come first in the sticker picker. Hold a sticker there, or tap one in the chat, to add or remove it.
   - **Favorite any media:** adds the star to every picture and video too.
   - **Recents:** they don't move while the picker is open ("Update recents when the picker closes"), and "Don't add used emojis to Frequently Used" stops counting the emojis you use.
-  - Discord's limit is 100 favorite emojis.
+  - Discord's limit is 250 favorite emojis.
 - **Forum search and filters:** a bar above a forum's posts, like newer Discord: a search box that finds posts by title (archived ones too), a Sort button (Recent Activity or Creation Time) and a Tags button that shows only posts with any or all of the tags you pick.
 - **Friends search and tabs:** a search box and Online, All and Pending tabs pinned under the Friends screen's title. The search looks through friend nicknames, display names and usernames, and the Pending tab shows how many requests are waiting.
 - **Collapsible emoji sections:** tap a server's name in the emoji picker (or a category's, like Favorites) to collapse its emojis, and tap again to open them; an arrow after the name shows which way it is, like desktop. They stay collapsed after a restart, and searching still finds their emojis.
