@@ -525,6 +525,11 @@ It disables MessageLogger and SimpleMessageLogger when Aliucord starts, since it
 - **Deleted images and videos:** saved ones still show in chat, and download like any other. Discord often deletes the files before they can be saved, so turn on **Pre-download media** in the settings to save them as messages arrive (uses extra data).
 - **Tag color and Text color:** picked with Discord's own color picker.
 - **Hide Message:** hides any message from its long-press menu. Off by default, turn it on in the settings.
+- **Other accounts:** also logs the accounts you pick there, without switching to them. Off by default.
+  - The accounts have to be saved in **Account switcher** of Fixes.
+  - Covers DMs, group chats and servers with up to 250 members, and only messages that arrive while Discord is open.
+  - Set **Keep logs** to **Across restarts** to still have the logs after switching accounts.
+  - It keeps a second connection to Discord open, which uses more battery and data. The account may show as online, and Discord could log it out or flag it.
 - **Import database** (bottom of the settings): adds another log to yours, like the `BetterMessageLogger.db` in the Aliucord folder of your old phone, or the log of the MessageLogger plugin (from this phone, or its exported `message_logger.db`). Messages you already have are not doubled, and places and people you ignore are left out. Saved images and videos are not part of it.
 
 ### Fixes
