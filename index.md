@@ -130,7 +130,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Auto idle status|[AutoIdle](https://github.com/autodistries/aliucord-plugins/raw/builds/AutoIdle.zip)|
 |Managing stickers in server settings|[ManageStickers](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/ManageStickers.zip)|
 |Keep video playing when scrolling|[KeepVideoPlaying](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/KeepVideoPlaying.zip)|
-|Friend request codes|[FriendCodes](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/FriendCodes.zip)|
 |Shop|[Shop](https://github.com/yutaplug/yutaplugins/raw/builds/Shop.zip)|
 |DM activities|[DMActivities](https://github.com/yutaplug/yutaplugins/raw/builds/DMActivities.zip)|
 |Custom typing indicators|[CustomTypingIndicator](https://github.com/yutaplug/yutaplugins/raw/builds/CustomTypingIndicator.zip)|
@@ -740,10 +739,12 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Hiding Favorites:** turn Show Favorites off or on in the server's sheet. "Close button on categories" (off) also puts an X on the category. Hold the Favorites server to hide it or reset your favorites.
   - **Sync:** both are saved to your account. Without Nitro, Discord keeps only 3 favorites: "Only on this device" keeps them on your phone instead, with no limit.
 - **Friend nicknames:** give friends a nickname only you see, from the ⋮ menu on their profile. It's shown in DMs, their member list, the DM list and the friends list, and saved to your account like on newer Discord. Replaces FriendNicknames and NativeFriendNicknames.
+- **New Add Friend page:** add a note to a friend request, and share or copy a link that adds you as a friend, like on newer Discord. The friends list shows the notes of pending requests, the ones you got and the ones you sent. The page no longer asks for a tag, and Nearby Scan is gone, since the Google service it used was shut down. Replaces FriendCodes.
 - **Account switcher:** switches between accounts from the settings' top bar or the status picker (hold your avatar), without logging you out of the others. Replaces AccountSwitcher.
   - Accounts you log in to are added by themselves.
   - You can export your accounts to a file and import them on another device. Keep that file private: it holds your login tokens.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
+- **Profile decorations and server tag:** the User Profile settings show your avatar decoration, nameplate, display name style and server tag, like on newer Discord. Tap one to pick another, or None to take it off. Decorations and nameplates have to be yours already, and display name styles need Nitro.
 - **Devices:** adds a Devices page to User Settings, to see where your account is logged in and log out of one device or all the others. Replaces Devices.
 - **Voice messages:** adds a microphone button by the chat box, to record a voice message or turn an audio file into one. Replaces VoiceMessages.
   - The button can sit inside the chat box, or be hidden and replaced by /voice.
