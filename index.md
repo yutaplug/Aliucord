@@ -562,6 +562,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Plugins you keep:** aren't asked about again unless you reinstall them. While any are still enabled, a warning under the settings tabs opens the same dialog.
 - **Uninstall replaced plugins** (behind the filter button): turning on an option uninstalls the plugin instead of disabling it, and the dialog starts with uninstalling picked.
 - **Remove all replaced plugins** (red button at the top of the settings): uninstalls every installed plugin Fixes replaces, after a warning listing them, and turns on the options that replace them.
+- **Get replaced plugins back** (behind the filter button): lists every plugin Fixes replaces, with a switch to use the plugin instead. The option in Fixes is turned off for you, and a plugin that isn't installed is downloaded again, except for some that aren't offered anywhere anymore.
 
 </details>
 
@@ -900,7 +901,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Modern channel list:** makes a server's channel list look like newer Discord's, with the member count, Search, invite and Events buttons, and a header that stays on top while you scroll.
   - Hold the invite button to copy an invite.
   - Each part can be turned off, and you can also show how many members are online, or keep the server's name on its banner.
-- **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type. Slowmode and who's typing show on the chat's own color instead of a darker band, except with see-through themes.
+- **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type. Messages go behind it as you scroll, and slowmode and who's typing show on the chat's own color instead of a darker band, both except with see-through themes.
 - **Modern message menu:** the options in the menu from holding a message are on rounded cards, with the ones that delete or report in red at the bottom, and bigger emojis to react with. Sort the options in Message menu while this is on, and choose which ones share a card: drag the dividers between them, tap one to remove it, or tap an option to add one above it.
 - **Modern channel menu:** the menu from holding a channel, a category, a DM, a thread or a forum post has its options grouped on rounded cards, with newer Discord's icons and names. Works with Channel menu and Thread menu the same way.
 - **Floating profile bar:** a floating card with your picture, name and status takes the place of the tabs at the bottom, with Friends, Search and a bell for your mentions next to it. Each icon can be hidden. Swipe the bar to switch between your direct messages and the server you were last in. It can also have a smaller picture that fits inside the bar, and fully round ends.
