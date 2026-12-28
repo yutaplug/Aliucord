@@ -711,7 +711,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - Collapsibles open and close when you tap them, and the ... button next to a bot's buttons opens a menu with more actions.
   - They show in search results too.
 - **Forms:** shows the forms bots open in the current format: fields with labels and descriptions, choices, radio buttons, checkboxes, file uploads, colors (with Discord's color picker) and text.
-- **Markdown:** adds newer Discord's headers, subtext, hyperlinks, lists, colored `ansi`, `diff`, `json` and `go` code blocks, hex colors, and command and game mentions. Replaces MarkdownFix, CopyCodeBlocks and BetterCodeBlocks.
+- **Markdown:** adds newer Discord's headers, subtext, hyperlinks, lists, colored `ansi`, `diff`, `json` and `go` code blocks, hex colors, and command and game mentions (in custom statuses too). Replaces MarkdownFix, CopyCodeBlocks and BetterCodeBlocks.
   - Each heading can have its own color and size.
   - Code blocks have a copy button.
   - Fixes code blocks and broken posts in forums.
@@ -738,7 +738,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Floating player:** a small player for when the message isn't on screen. Tap it to go to the message, or drag it off the side to close it.
   - **Hold the time** to see the file's whole name, download it or copy its link.
   - **Long names:** options make them a bit smaller to fit ("Smaller text for long names"), or scroll them in the floating player.
-  - **Other options:** "Keep playing in the background", "Show position and length", "Hide the download button" and "Old layout".
+  - **Other options:** "Keep playing in the background", "Show position and length", "Circle on the seek bar", "Hide the download button" and "Old layout".
 - **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Options choose the newer or older look of 🥺 and 🥹. Replaces NewEmojis.
 - **Forward messages:** adds Forward to the message menu, to send a message to one or more DMs, channels and threads, with an optional message. Star the ones you use most to keep them at the top. Replaces ForwardMessages.
   - "Go to the channel after forwarding" (off) opens where the message went.
@@ -880,6 +880,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Delete messages** (off): double-tapping a message you can delete asks to delete it instead. Only your own, unless you turn off "Delete only your own messages".
   - **React to messages** (off): double-tapping a message reacts to it with an emoji you pick instead of replying, and double-tapping it again takes the reaction off.
   - **Other options:** open the keyboard after the double tap, change the double tap speed, and hide the menu buttons you no longer need.
+- **Quick actions:** tap a message to open a small bar with actions and emojis to react with. Replaces QuickMessageActions.
+  - Pick what's in it and drag it into the order you want: anything from the message menu (also options other plugins add there), and as many emojis as you want.
+  - Set how long after your tap it opens, from 0 to 5000 milliseconds. "Open above the message" (off) opens it above instead of below.
 - **Swipe to reply and edit:** swipe a message from right to left to reply to it, and swipe your own message further to edit it (an option edits it with a short swipe instead, and "Only my own messages" leaves other people's alone). Works on bot message layouts and buttons too. Replaces SwipeToReplyAndEdit.
 - **Skip Hold Up for links:** opens links straight in your browser, without Discord's Hold Up prompt asking if you're sure. Replaces LayoutController and AlwaysTrust.
 - **Hide incoming calls:** incoming calls don't ring: no ringing screen, sound or notification. You can still join a call from its DM. Replaces BlockCalls.
@@ -926,6 +929,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Floating profile bar:** a floating card with your picture, name and status takes the place of the tabs at the bottom, with Friends, Search and a bell for your mentions next to it. Each icon can be hidden. Swipe the bar to switch between your direct messages and the server you were last in. It can also have a smaller picture that fits inside the bar, and fully round ends.
   - Tap your name for your settings and again to go back, or hold it to change your status. Your settings slide up and down, unless you turn off "Slide your settings".
   - It shows your avatar decoration, server tag and nameplate (which can be turned off), an icon for what you're doing in front of your custom status, and a red number on the bell for unread mentions in servers.
+- **Newer activity cards:** activities on profiles look like in newer Discord: a green timer that keeps counting after a day, how many are in a game's party, a progress bar for music and videos, and the small picture on the corner of the big one. Games come before music.
 
 **The other options:**
 
@@ -954,6 +958,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - "Search in the side menu" puts Search in place of Threads in the menu you open by swiping left. Hold it to open the threads.
 - **Hide chat scrollbar:** hides the scrollbar at the side of a chat.
 - **Hide mention badges of muted servers and channels:** servers, categories, channels and threads you muted no longer show the red number for unread mentions. The mentions are still in Recent Mentions, and direct messages keep their numbers.
+- **No threads icon on channels:** channels with active threads keep their normal icon in the channel list, like in newer Discord. Works with the old icons too, and turns on by itself with Newer icons.
 - **Always show the threads button:** keeps the threads button above a chat when the channel has no active threads, without a number. Tap it to see the archived ones or start a new one.
 - **Full timestamps:** a message's whole time is shown, however long it is, instead of being cut off. When it doesn't fit next to the name, it goes on its own line under it. Replaces UncappedTimestamps.
 - **No gap above attachments:** a message with only attachments, embeds, stickers, a poll or a bot message layout (or only a GIF or image link, or a forwarded one) no longer leaves an empty gap under the author's name; the attachment starts right under it, like newer Discord.
@@ -961,7 +966,6 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Collapsible settings:** tap a section's header in User Settings (Discord's, Aliucord's or a plugin's) to fold its rows away, and tap again to open them; an arrow at the header's end shows which way it is. Folded sections stay folded.
 - **Newer forwarded messages:** shows forwarded messages like newer Discord, with a "Forwarded" line and a bar beside what was forwarded, instead of the FORWARDED tag next to the name.
 - **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
-  - "No threads icon on channels" (on): channels with active threads keep their normal icon in the channel list, like newer Discord.
 - **Line beside the open server's folder:** when the server you're in is in a closed folder, the folder has the line beside it that servers have.
 - **Compact messages:** shows chats in an IRC style, like compact mode on desktop: the time, the name and the message on one line, so more messages fit on the screen. Messages with only emojis show them at their normal size. When someone sends several messages in a row, only the first shows the time. "Show profile pictures" (off) adds a small picture before each name and above replies, and "Show role icons" (off) shows role icons. Replaces IRC.
 - **Message menu:** hide the options you don't use in the menu from holding a message, drag the others into the order you want, and put the ones you rarely need behind "Show more". Options added by Fixes and other plugins work too. Replaces HideMessageChatActions.
