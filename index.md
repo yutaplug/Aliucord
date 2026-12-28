@@ -596,6 +596,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Voice Changer:** higher, deeper, robot, radio and echo voices in the call controls, with a switch to hear yourself.
   - **Screen sharing:** pick Default, Performance or High Quality, and whether to share the app's audio (Android 10 and newer). "Advanced screen share quality" lists every resolution (480p to 1440p, or your screen's own) and frame rate (15, 30 or 60 FPS) instead.
   - **Pinch to zoom:** into a camera or screen share that fills the call screen (Android 7 and newer).
+  - **While you share your screen:** tap Show All Participants to see the others and watch their streams, without ending yours.
+  - **Voice overlay:** its menu shows everyone in the call, with buttons to deafen and to share your screen.
   - **Voice channel statuses:** show in the channel list and in calls. Tap the channel name at the top of a call to set one.
   - **Microphone in calls:** choose what others hear you through: your phone's own microphone, a wired headset's or a USB one (Android 6 and newer). You can change it during a call.
   - **Off by default:** "Ask before turning on the camera", "Swipe up for voice settings", "Fill the screen when sideways", "Floating camera window" (a small window with someone's camera after you leave the call screen) and "Sync who you mute" (across your devices).
@@ -693,6 +695,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Missing messages:** messages sent while the app was in the background are no longer missing when you open their channel, like from a notification.
 - **Flickering mentions in embeds:** roles, people and channels mentioned in an embed no longer turn into "deleted-role", "invalid-user" or "deleted-channel" for a moment, like when you react to a message to get a role.
 - **Blurry server icons:** server icons no longer turn blurry when you move servers around in the server list.
+- **Original file names:** files show and download with the name they were sent with, including spaces and characters like Japanese ones, instead of a name with those left out or replaced with _.
+- **Spoilers in search and pins:** tapping a spoiler in search, pins or your mentions reveals it instead of jumping to the message.
 
 
 </details>
@@ -723,7 +727,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Profile connections:** shows connection details (member since, Steam games, Reddit karma, followers) and icons for newer connection types on profiles. Replaces ConnectionInfo.
 - **300-character bios:** lets your About Me and server profile bios be up to 300 characters instead of 190. Replaces Bio300.
 - **Leaderboard messages:** shows the server gaming leaderboard's messages (a new week, a new 1st place, the weekly winner) instead of "Original message was deleted".
-- **Yourself in voice channels:** shows you in a voice channel's member list and its voice sheet, greyed out, when you're in it on another device.
+- **Yourself in voice channels:** shows you in a voice channel's member list and its voice sheet when you're in it on another device, with your mute, deafen, camera and LIVE icons and your stream's preview. You're greyed out, unless you turn off "Grey yourself out".
+- **Games and activities in voice channels:** shows the game people in voice channels are playing, and the channel's running activity and who's in it, in the channel list and the voice sheet.
 - **Voice channel menu:** long-pressing a voice or stage channel opens the channel menu like a text channel, for everyone, with Mute Channel in it. Replaces VoiceChannelMenu.
 - **Paste images:** lets you paste images from the clipboard into the chat box as attachments.
 - **Fullscreen videos:** opening a video in fullscreen carries on from where it was playing in the chat, or where you left it the last time you opened it, instead of starting over.
@@ -731,7 +736,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Audio player:** plays audio files and voice messages right in the chat, with a waveform you can drag on voice messages. Replaces AudioPlayer.
   - Files continue where you left them, until the app restarts.
   - **Floating player:** a small player for when the message isn't on screen. Tap it to go to the message, or drag it off the side to close it.
-  - **Other options:** "Keep playing in the background", "Show position and length" and "Old layout".
+  - **Hold the time** to see the file's whole name, download it or copy its link.
+  - **Long names:** options make them a bit smaller to fit ("Smaller text for long names"), or scroll them in the floating player.
+  - **Other options:** "Keep playing in the background", "Show position and length", "Hide the download button" and "Old layout".
 - **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Options choose the newer or older look of 🥺 and 🥹. Replaces NewEmojis.
 - **Forward messages:** adds Forward to the message menu, to send a message to one or more DMs, channels and threads, with an optional message. Star the ones you use most to keep them at the top. Replaces ForwardMessages.
   - "Go to the channel after forwarding" (off) opens where the message went.
@@ -750,7 +757,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - Accounts you log in to are added by themselves.
   - You can export your accounts to a file and import them on another device. Keep that file private: it holds your login tokens.
 - **Display name and pronouns:** change your display name and pronouns from Edit Profile, and your pronouns in each server from its server profile, like on newer Discord. When Discord asks for a captcha, it opens Discord's own captcha and saves once it's solved. Replaces ProfileIdentity.
-- **Profile decorations and server tag:** the User Profile settings show your avatar decoration, nameplate, display name style and server tag, like on newer Discord. Tap one to pick another, or None to take it off. Decorations and nameplates have to be yours already, and display name styles need Nitro.
+- **Profile decorations and server tag:** the User Profile settings show your avatar decoration, nameplate, profile effect, profile frame, display name style and server tag, like on newer Discord. Tap one to pick another, or None to take it off. Decorations, nameplates, effects and frames have to be yours already, and display name styles need Nitro.
+  - **Badges:** hide the ones you don't want on your profile, or sort them (sorting needs Nitro).
+- **Status bubble in settings:** your custom status is in a bubble next to your avatar in the settings, like in newer Discord. Tap it to set or change your status.
 - **Devices:** adds a Devices page to User Settings, to see where your account is logged in and log out of one device or all the others. Replaces Devices.
 - **Voice messages:** adds a microphone button by the chat box, to record a voice message or turn an audio file into one. Replaces VoiceMessages.
   - The button can sit inside the chat box, or be hidden and replaced by /voice.
@@ -806,6 +815,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Unread pins:** a blue dot on the Pins button, above the member list, when a channel has pinned messages you haven't seen yet, like newer Discord. Opening the pins clears it, on your other devices too. Restart the app after turning it on. "Red dot" (off) makes the dot red, like in older Discord versions.
 - **Onboarding and Browse Channels:** lets you pick which channels you see in community servers, and answer the questions a server asks when you join. Replaces Onboarding, ChannelBrowser and FixOnboardingFork.
   - Channels you don't follow leave the channel list and no longer make the server unread. Show All Channels, in the server's menu, brings them back.
+  - In servers without questions, the Browse Channels row is hidden while you see all channels. Turn off Show All Channels to get it back.
   - Once you've picked channels in a server, holding a channel or category there can follow or unfollow it too.
   - Change your answers later in Channels & Roles. You can't chat until you answer a server's questions.
 - **Settings search:** a search box in User Settings that finds every row there (also ones added by plugins), the options on Discord's own pages, Fixes' options, and plugins with settings by name. Options inside other plugins' pages can't be searched.
@@ -861,6 +871,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - "Keyboard button in the chat box" adds a button to turn it on and off, which can be see-through or hidden while you type.
 - **No delete confirmation:** Delete Message in a message's menu deletes it right away, without asking if you're sure. Replaces 1ClickDelete.
 - **Hide blocked messages:** messages from people you blocked are hidden completely, instead of showing as "blocked messages" you can tap to see. Replaces HideBlockedMessages.
+  - "Hide ignored messages too" (off) does the same for people you ignored in newer Discord.
 - **No number highlighting:** numbers in messages and channel topics aren't turned into blue phone number links. Links and emails still work. Replaces NoLinkify.
 - **Show spoilers:** spoilers are shown right away, without tapping them: text, images, videos and embeds. Replaces AutoShowSpoilers.
 - **No embed copying:** holding the text of an embed, like a link preview, no longer copies it. Replaces NoCopyEmbeds.
@@ -878,7 +889,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - "Search with" always uses the one you pick. Tap a result to open it, or hold it to copy the link.
 - **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers (with their threads and forum posts), as read. Replaces ReadAll and ReadAllButton.
 - **Install plugins from anywhere:** install plugin zips and links from any server, channel or DM, not only the Aliucord server's plugin channels: from the message and link menus, and with Plugin install buttons, which ask first for plugins nobody there has checked. Replaces PluginDownloaderEverywhere.
-- **Device status:** status dots show the device someone is on (a phone, a computer or a browser) in their status's color. Replaces BetterStatusIndicators.
+- **Device status:** status dots show the device someone is on (a phone, a computer, a browser, a console or a VR headset) in their status's color. Replaces BetterStatusIndicators.
+  - Options add icons for each of their devices next to names in the member list, DMs, friends list and profiles, with or without the status dot's.
 - **View profile pictures:** tap the avatar (decorations included) or banner in someone's profile, or a server's icon or banner in its profile, to see it in full screen. Replaces ViewProfileImages.
 - **Hide server banners:** profiles show the person's own banner instead of the banner they set for that server.
 - **Always animate:** animated profile pictures play in chats, the member list, DMs and other lists, and animated server icons in the server list. Pick either or both. Uses more data and battery. Replaces AlwaysAnimate.
@@ -905,8 +917,10 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 
 - **Modern channel list:** makes a server's channel list look like newer Discord's, with the member count, Search, invite and Events buttons, and a header that stays on top while you scroll.
   - Hold the invite button to copy an invite.
-  - Each part can be turned off, and you can also show how many members are online, or keep the server's name on its banner.
-- **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type. Messages go behind it as you scroll, and slowmode and who's typing show on the chat's own color instead of a darker band, both except with see-through themes.
+  - Each part can be turned off, and you can also show how many members are online (before or after the member count), or keep the server's name on its banner.
+  - "Compact" (off) makes the boost bar thinner and the gaps at the top of the list smaller.
+- **Modern chat box:** the chat box is one rounded card with its buttons inside, and the + stays while you type. Messages go behind it as you scroll, except with see-through themes. "Bigger icons" (off) makes its icons as big as in the normal chat box, and closer together.
+- **Modern typing line:** "Slowmode is enabled" and who's typing show on the chat's own color, which messages fade out into, instead of a darker band above the chat box. Works with or without Modern chat box, but not with see-through themes.
 - **Modern message menu:** the options in the menu from holding a message are on rounded cards, with the ones that delete or report in red at the bottom, and bigger emojis to react with. Sort the options in Message menu while this is on, and choose which ones share a card: drag the dividers between them, tap one to remove it, or tap an option to add one above it.
 - **Modern channel menu:** the menu from holding a channel, a category, a DM, a thread or a forum post has its options grouped on rounded cards, with newer Discord's icons and names. Works with Channel menu and Thread menu the same way.
 - **Floating profile bar:** a floating card with your picture, name and status takes the place of the tabs at the bottom, with Friends, Search and a bell for your mentions next to it. Each icon can be hidden. Swipe the bar to switch between your direct messages and the server you were last in. It can also have a smaller picture that fits inside the bar, and fully round ends.
@@ -939,13 +953,15 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Hide top bar items:** pick what to hide in the bar above a chat: the members, search, threads, call and menu buttons, the unread count, or the channel's icon, name, status and the text under it, or the whole bar, so the chat starts at the top of the screen. Replaces NoBurnIn.
   - "Search in the side menu" puts Search in place of Threads in the menu you open by swiping left. Hold it to open the threads.
 - **Hide chat scrollbar:** hides the scrollbar at the side of a chat.
+- **Hide mention badges of muted servers and channels:** servers, categories, channels and threads you muted no longer show the red number for unread mentions. The mentions are still in Recent Mentions, and direct messages keep their numbers.
+- **Always show the threads button:** keeps the threads button above a chat when the channel has no active threads, without a number. Tap it to see the archived ones or start a new one.
 - **Full timestamps:** a message's whole time is shown, however long it is, instead of being cut off. When it doesn't fit next to the name, it goes on its own line under it. Replaces UncappedTimestamps.
 - **No gap above attachments:** a message with only attachments, embeds, stickers, a poll or a bot message layout (or only a GIF or image link, or a forwarded one) no longer leaves an empty gap under the author's name; the attachment starts right under it, like newer Discord.
 - **Blurred spoilers:** hidden spoiler images show a blurred preview under their SPOILER label, like desktop. It's a tiny copy of the image, so it costs almost nothing.
 - **Collapsible settings:** tap a section's header in User Settings (Discord's, Aliucord's or a plugin's) to fold its rows away, and tap again to open them; an arrow at the header's end shows which way it is. Folded sections stay folded.
 - **Newer forwarded messages:** shows forwarded messages like newer Discord, with a "Forwarded" line and a bar beside what was forwarded, instead of the FORWARDED tag next to the name.
 - **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
-- **No threads icon on channels:** channels with active threads keep their normal icon in the channel list, like newer Discord. Works with the old and the newer icons.
+  - "No threads icon on channels" (on): channels with active threads keep their normal icon in the channel list, like newer Discord.
 - **Line beside the open server's folder:** when the server you're in is in a closed folder, the folder has the line beside it that servers have.
 - **Compact messages:** shows chats in an IRC style, like compact mode on desktop: the time, the name and the message on one line, so more messages fit on the screen. Messages with only emojis show them at their normal size. When someone sends several messages in a row, only the first shows the time. "Show profile pictures" (off) adds a small picture before each name and above replies, and "Show role icons" (off) shows role icons. Replaces IRC.
 - **Message menu:** hide the options you don't use in the menu from holding a message, drag the others into the order you want, and put the ones you rarely need behind "Show more". Options added by Fixes and other plugins work too. Replaces HideMessageChatActions.
