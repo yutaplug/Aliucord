@@ -697,6 +697,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Blurry server icons:** server icons no longer turn blurry when you move servers around in the server list.
 - **Original file names:** files show and download with the name they were sent with, including spaces and characters like Japanese ones, instead of a name with those left out or replaced with _.
 - **Spoilers in search and pins:** tapping a spoiler in search, pins or your mentions reveals it instead of jumping to the message.
+- **Search button on small screens:** the search button is above a server's channels on narrow phones too, instead of in the side menu in place of Threads.
 
 
 </details>
@@ -724,7 +725,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Notification settings:** the Notifications settings page has newer Discord's options: reactions, friends, events, badges and waking the screen. Replaces Notifications.
 - **Report menus:** reports messages with Discord's current report categories and questions instead of the old report form. Replaces ReportForm.
 - **Report Raid:** adds Report Raid to the server menu of Community servers you moderate, to tell Discord your server is being raided. Replaces ReportRaid.
-- **Profile connections:** shows connection details (member since, Steam games, Reddit karma, followers) and icons for newer connection types on profiles. Replaces ConnectionInfo.
+- **Profile connections:** shows connection details (member since, Steam games and items, Reddit karma, followers), a check on verified ones, and icons for newer connection types on profiles. Replaces ConnectionInfo.
 - **300-character bios:** lets your About Me and server profile bios be up to 300 characters instead of 190. Replaces Bio300.
 - **Leaderboard messages:** shows the server gaming leaderboard's messages (a new week, a new 1st place, the weekly winner) instead of "Original message was deleted".
 - **Yourself in voice channels:** shows you in a voice channel's member list and its voice sheet when you're in it on another device, with your mute, deafen, camera and LIVE icons and your stream's preview. You're greyed out, unless you turn off "Grey yourself out".
@@ -784,7 +785,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - "Name fonts in system messages" (on) shows them in messages like the ones about people joining a server too.
 - **Member since:** shows on profiles when the account was made and when they joined the server. Tap it to switch between dates and how long ago. Replaces UserDetails and BetterUserDetails.
   - "Last message" adds when they last wrote there, and "Number of days" adds how many days ago each date was.
-- **Profile board and wishlist:** adds Board and Wishlist tabs to the profiles that have them, with the person's games and app widgets, and the Shop items they wish for. Replaces ProfileBoard.
+- **Profile board and wishlist:** adds Board, Activity and Wishlist tabs to the profiles that have them, with the person's games and app widgets, what they played, watched and listened to lately, and the Shop items they wish for. Replaces ProfileBoard.
+  - "Recent activity", "Wishlists" and "Newer tabs" (tabs that look like newer Discord's) can each be turned off.
 - **Synced favorites and recents:** syncs your favorite emojis, stickers and GIFs, and your most used emojis and stickers, with your Discord account. Replaces Frecents.
   - **GIFs:** the picker gets a Favorites category with search. Hold a GIF there to favorite it or copy its link, or tap the star when it's open from the chat.
   - **Stickers:** your favorites come first in the sticker picker. Hold a sticker there, or tap one in the chat, to add or remove it.
@@ -835,6 +837,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Emoji picker's search bar:** once you've scrolled down in the emoji, GIF and sticker picker, the tabs and search bar stay hidden until you're back at the top, instead of coming back on any scroll up.
 - **Reaction popups:** a popup at the top of the screen shows when someone reacts to one of your messages while you use the app. Tap it to open the message. "Show for" can limit it to direct messages. Muted servers and channels don't show any. Replaces ReactionNotifier.
 - **Post and thread options:** the menu from holding a forum post gets more of newer Discord's options: react to the post without opening it, and follow, close, pin or delete it. Threads get Join, Close and Delete. You only see the ones you're allowed to use, and an option hides the emojis to react with.
+- **Follow announcement channels:** adds Follow to the menu from holding an announcement channel you can post in, to get its posts in a server of yours. In the ones you can't post in, Discord already has a Follow button at the bottom.
 - More backports coming soon...
 
 
@@ -869,6 +872,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Paste GIFs into the chat box:** picking a GIF puts its link in the chat box instead of sending it right away, so you can add a message. The GIF picker stays open, or closes after picking (always, or only after a search) with the "After picking a GIF" option. Replaces AppendGifAsUrl.
 - **Silent typing:** others don't see "is typing..." while you type. Replaces BetterSilentTyping and BestSilentTyping.
   - "Keyboard button in the chat box" adds a button to turn it on and off, which can be see-through or hidden while you type.
+- **Show your own typing:** "is typing..." above the chat box shows you too, as others see it: not while Silent typing is on, and also when you type on another device. Works with CustomTypingIndicator.
 - **No delete confirmation:** Delete Message in a message's menu deletes it right away, without asking if you're sure. Replaces 1ClickDelete.
 - **Hide blocked messages:** messages from people you blocked are hidden completely, instead of showing as "blocked messages" you can tap to see. Replaces HideBlockedMessages.
   - "Hide ignored messages too" (off) does the same for people you ignored in newer Discord.
@@ -930,6 +934,11 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - Tap your name for your settings and again to go back, or hold it to change your status. Your settings slide up and down, unless you turn off "Slide your settings".
   - It shows your avatar decoration, server tag and nameplate (which can be turned off), an icon for what you're doing in front of your custom status, and a red number on the bell for unread mentions in servers.
 - **Newer activity cards:** activities on profiles look like in newer Discord: a green timer that keeps counting after a day, how many are in a game's party, a progress bar for music and videos, and the small picture on the corner of the big one. Games come before music.
+- **Modern profiles:** profiles look more like in newer Discord. Each part can be turned off:
+  - **Under the name:** the badges in a row, and your mutual friends and servers, which you can tap to see who and which.
+  - **Status bubble:** the custom status is in a bubble next to the avatar. Tap your own to set or change it.
+  - **Buttons:** they're rounded, and one Call button asks if you want a voice or a video call.
+  - **Notes:** the note is one row that opens its own screen, where you save it with Save.
 
 **The other options:**
 
