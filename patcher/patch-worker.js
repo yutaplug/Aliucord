@@ -5,12 +5,12 @@
 // say newKey.
 "use strict";
 
-importScripts(
+importScripts(...[
   "sha256.js", "storage.js", "download.js", "zip.js", "signing.js",
   "axml.js", "manifest.js", "des.js", "keystore.js", "parts.js", "startup-fix.js",
   "dex.js", "disassemble.js", "assemble.js", "dex-writer.js", "code-patches.js",
   "arsc.js", "resources.js", "icons.js", "certificates.js", "old-apk.js",
-);
+].map((name) => name + location.search)); // the page's version, see page.js
 
 // 16 KB pages need more than the usual 4 KB
 const LIBRARY_ALIGNMENT = 16384;

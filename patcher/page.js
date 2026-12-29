@@ -8,6 +8,10 @@ const ALIUCORD_COLOR = "#00c853";
 const DISCORD_ICON_COLOR = "#5865f2";
 const STEPS = { download: "Downloading Discord", build: "Making your Aliucord" };
 
+// The "?v=" that index.html loads this with, for the other scripts too: browsers
+// keep files for a while, and old ones don't fit a new page.
+const VERSION = new URL(document.currentScript.src).search;
+
 let worker = null;
 // "", "reading" (the old APK) or "making"
 let busy = "";
@@ -21,7 +25,7 @@ const isUpdate = () => form.elements.kind.value === "update";
 
 function startWorker() {
   if (worker) worker.terminate();
-  worker = new Worker("patch-worker.js");
+  worker = new Worker(`patch-worker.js${VERSION}`);
   worker.onmessage = ({ data }) => handlers[data.type](data);
   worker.onerror = () => {
     worker = null;
