@@ -8,7 +8,7 @@
 importScripts(...[
   "sha256.js", "storage.js", "download.js", "zip.js", "signing.js",
   "axml.js", "manifest.js", "des.js", "keystore.js", "parts.js", "startup-fix.js",
-  "dex.js", "disassemble.js", "assemble.js", "dex-writer.js", "code-patches.js",
+  "dex.js", "disassemble.js", "assemble.js", "dex-writer.js", "code-patches.js", "separate-folder.js",
   "arsc.js", "resources.js", "icons.js", "certificates.js", "old-apk.js",
 ].map((name) => name + location.search)); // the page's version, see page.js
 
@@ -35,6 +35,8 @@ function orderDex(discord, first, last) {
 function metadata(options, versions) {
   return JSON.stringify({
     customManager: true,
+    // Only for this page: the Manager ignores it
+    separateFolder: options.separateFolder,
     managerVersion: MANAGER_VERSION,
     aliuhookVersion: versions.aliuhook,
     injectorVersion: versions.injector,
@@ -95,7 +97,8 @@ async function build(source, target, parts, options, key) {
   const number = (entry) => Number(DEX.exec(entry.name)[1] || 1);
   const discordDex = zip.entries.filter((entry) => DEX.test(entry.name)).sort((a, b) => number(a) - number(b));
   const patched = await makePatchedDex(parts.patches, discordDex.map((entry) => () => zip.bytes(entry)));
-  const dexFiles = orderDex(discordDex, [parts.injector, patched], [parts.aliuhook, parts.kotlin]);
+  const separate = options.separateFolder ? [await makeSeparateFolder(parts.injector, options.packageName)] : [];
+  const dexFiles = orderDex(discordDex, [...separate, parts.injector, patched], [parts.aliuhook, parts.kotlin]);
   for (let i = 0; i < dexFiles.length; i++) {
     const nameBytes = new TextEncoder().encode(`classes${i ? i + 1 : ""}.dex`);
     const name = new TextDecoder().decode(nameBytes);
@@ -161,7 +164,7 @@ async function newKey() {
 }
 
 // options: abi, sdk (the phone's Android as an API level), packageName, appName,
-// debuggable, icon (see icons.js), startupFix and newKey
+// debuggable, icon (see icons.js), startupFix, separateFolder and newKey
 async function run(options) {
   checkNames(options);
   checkIcon(options.icon);

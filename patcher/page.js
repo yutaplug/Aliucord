@@ -126,6 +126,7 @@ async function remember(keyFile) {
     packageName: byId("package").value.trim(),
     appName: byId("app-name").value.trim(),
     icon: pickedIcon(),
+    separateFolder: byId("separate-folder").checked,
     sdk: byId("sdk").value,
     abi: byId("abi").value,
     madeAt: Date.now(),
@@ -156,7 +157,7 @@ const handlers = {
   },
 
   old(found) {
-    const { packageName, appName, icon } = savedItem || found;
+    const { packageName, appName, icon, separateFolder } = savedItem || found;
     hasOldKey = true;
     if (savedItem && fillsIn) {
       byId("abi").value = savedItem.abi;
@@ -168,6 +169,7 @@ const handlers = {
       byId("package").dataset.fromApk = "yes";
       if (fillsIn) byId("app-name").value = appName || "Aliucord";
       if (fillsIn && icon) pickIcon(icon);
+      if (fillsIn) byId("separate-folder").checked = Boolean(separateFolder);
     }
     let text = "This is a key. Check that the package name below is the one of the Aliucord you have.";
     if (packageName) text = `Found the key of ${appName || packageName}.`;
@@ -271,6 +273,7 @@ form.addEventListener("submit", (event) => {
       debuggable: false,
       icon: pickedIcon(),
       startupFix: byId("startup-fix").checked,
+      separateFolder: byId("separate-folder").checked,
       newKey: !isUpdate(),
     },
   });

@@ -12,9 +12,9 @@
   <meta name="theme-color" content="#7C4DFF">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/css/custom.css">
-  <link rel="stylesheet" href="patcher.css?v=4">
-  <script src="saved-keys.js?v=4" defer></script>
-  <script src="page.js?v=4" defer></script>
+  <link rel="stylesheet" href="patcher.css?v=5">
+  <script src="saved-keys.js?v=5" defer></script>
+  <script src="page.js?v=5" defer></script>
 </head>
 <body>
 <main>
@@ -111,7 +111,11 @@
         <summary>Package name</summary>
         <label class="field"><span>Package name</span>
           <input id="package" value="com.aliucord" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200"></label>
-        <p id="package-note" class="muted" style="margin-top: .6rem">Leave this as it is, unless you want a second Aliucord next to the one you have. That one needs another package name, like <code>com.aliucord.second</code>. Both use the same plugins and settings, so don't run them at the same time.</p>
+        <p id="package-note" class="muted" style="margin-top: .6rem">Leave this as it is, unless you want a second Aliucord next to the one you have. That one needs another package name, like <code>com.aliucord.second</code>.</p>
+        <div class="choices">
+          <label><input id="separate-folder" type="checkbox">
+            <span><strong>Separate plugins and settings</strong>Off, every Aliucord on your phone uses the same ones, so don't run two at the same time. On, this one starts empty and keeps its own in the <code>Aliucord</code> folder inside a folder named like the package. Update it on this page only: the Manager would put it back to the shared ones.</span></label>
+        </div>
       </details>
     </fieldset>
 

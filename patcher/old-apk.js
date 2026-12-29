@@ -8,7 +8,8 @@ const KEYSTORE_NAME = "aliucord.keystore";
 const BIGGEST_KEYSTORE = 65536;
 
 // file is an old Aliucord APK, or a key that was saved. Gives { key }, and for
-// an APK packageName, appName and icon too. icon is null for one this can't make.
+// an APK packageName, appName, icon and separateFolder too. icon is null for one
+// this can't make.
 async function readOld(file) {
   const start = new Uint8Array(await file.slice(0, 4).arrayBuffer());
   const isZip = start.length === 4 && viewOf(start).getUint32(0, true) === LOCAL_HEADER;
@@ -34,19 +35,28 @@ async function readOld(file) {
     key,
     packageName: textOf("manifest", "package"),
     appName: textOf("application", "label"),
-    icon: await oldIcon(zip),
+    ...(await oldOptions(zip)),
   };
 }
 
-async function oldIcon(zip) {
+// Older ones have no such file or another format, and that isn't worth failing for
+async function oldOptions(zip) {
+  let info;
   try {
-    const info = JSON.parse(new TextDecoder().decode(await zip.bytes(zip.find("aliucord.json"))));
+    info = JSON.parse(new TextDecoder().decode(await zip.bytes(zip.find("aliucord.json"))));
+  } catch {
+    return { icon: null, separateFolder: false };
+  }
+  return { icon: oldIcon(info), separateFolder: info?.separateFolder === true };
+}
+
+function oldIcon(info) {
+  try {
     const { type, color } = info.options.iconReplacement;
     const icon = type === "color" ? { type, color } : { type };
     checkIcon(icon);
     return icon;
   } catch {
-    // Older ones have no such file or another format, and the icon isn't worth failing for
     return null;
   }
 }

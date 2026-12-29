@@ -5,7 +5,7 @@
 const SAVED_KEYS = "aliucord-patcher-keys";
 const MOST_SAVED = 8;
 
-// Newest first: { key (Base64), packageName, appName, icon, sdk, abi, madeAt }
+// Newest first: { key (Base64), packageName, appName, icon, separateFolder, sdk, abi, madeAt }
 function savedKeys() {
   try {
     const saved = JSON.parse(localStorage.getItem(SAVED_KEYS));
