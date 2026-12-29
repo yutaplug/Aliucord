@@ -970,6 +970,7 @@ Newer server settings (Backports) is listed there too.
 
 **Cards** is one row too, and puts parts of the app on rounded cards. Some of the options in Modern layout are listed there as well.
 
+- **Card colors:** choose the color of cards, Modern channel list's search button, Modern chat box and the status bubble, each on its own: slightly lighter than what's behind it (darker in light themes), from your custom theme, or any color. While this is off, they use your custom theme's own background colors.
 - **Fixes settings on cards:** each option in Fixes' settings is on a card of its own. Replaces Cards.
 - **Discord settings on cards:** each section of User Settings is on a card, also Aliucord's and plugins'. With Newer server settings on, a server's settings are on cards too. Replaces Cards.
 
