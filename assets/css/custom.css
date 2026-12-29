@@ -137,6 +137,18 @@ a:focus-visible, summary:focus-visible {
   background: #35294f;
   border-color: var(--accent);
 }
+/* Something new that people should notice; it opens a page of its own */
+.section-links a.featured { color: #fff; background: #7c4dff; border-color: #9471ff; font-weight: 600; }
+.section-links a.featured:hover { background: #8c62ff; border-color: var(--accent); }
+.section-links .featured span {
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #5a2fd6;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
 .documentation-section[hidden] { display: none !important; }
 .documentation-section > h1:first-child { margin-top: 0; }
 

@@ -1,6 +1,6 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-28">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-29">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
 <script src="/Aliucord/assets/js/suggestions.js?v=17" defer></script>
@@ -16,7 +16,7 @@
     <a href="#missing-features">Missing features</a>
     <a href="#new-ui">New UI</a>
     <a href="#old-ui">Old UI</a>
-    <a href="/Aliucord/patcher/">Patcher (beta)</a>
+    <a class="featured" href="/Aliucord/patcher/">Patcher (beta) <span>New</span></a>
     <a href="#sounds">Sounds</a>
     <a href="#theming">Theming</a>
     <a href="#userpfp-and-bg">UserPFP and BG</a>
