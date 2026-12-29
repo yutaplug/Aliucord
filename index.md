@@ -16,6 +16,7 @@
     <a href="#missing-features">Missing features</a>
     <a href="#new-ui">New UI</a>
     <a href="#old-ui">Old UI</a>
+    <a href="/Aliucord/patcher/">Patcher (beta)</a>
     <a href="#sounds">Sounds</a>
     <a href="#theming">Theming</a>
     <a href="#userpfp-and-bg">UserPFP and BG</a>
