@@ -12,8 +12,9 @@
   <meta name="theme-color" content="#7C4DFF">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/css/custom.css">
-  <link rel="stylesheet" href="patcher.css?v=3">
-  <script src="page.js?v=3" defer></script>
+  <link rel="stylesheet" href="patcher.css?v=4">
+  <script src="saved-keys.js?v=4" defer></script>
+  <script src="page.js?v=4" defer></script>
 </head>
 <body>
 <main>
@@ -36,14 +37,27 @@
           <span><strong>Update</strong>You have Aliucord and want to stay logged in.</span></label>
       </div>
       <div id="old-part" hidden>
-        <label class="field"><span>The APK of the Aliucord you have, or its saved key</span>
-          <input id="old" type="file"></label>
+        <div id="saved-part" hidden>
+          <label class="field"><span>Which one do you want to update?</span>
+            <select id="saved"></select></label>
+          <button id="forget" class="link" type="button">Forget this one's key</button>
+        </div>
+        <div id="file-part">
+          <label class="field"><span>The APK of the Aliucord you have, or its saved key</span>
+            <input id="old" type="file"></label>
+        </div>
         <p id="old-status" class="muted" role="status"></p>
-        <details>
-          <summary>Where do I get that?</summary>
-          <p>If you made your Aliucord here, it's the APK you saved then, or the key. If the Manager made it, use an app that saves installed apps as APK files, or update with the Manager as before.</p>
-          <p>It has to be from the Aliucord that's installed now. Android only accepts an update that's signed with the same key, and that key is inside the APK.</p>
-          <p>Without it, uninstall Aliucord and pick "New install". You'll have to log in again, but your plugins and settings in the <code>Aliucord</code> folder stay.</p>
+        <details id="old-help">
+          <summary>How do I get the APK or key?</summary>
+          <p><strong>If you made it on this page:</strong> open the page in the same browser as last time, and it's already picked for you. In another browser, tap the file button and pick the APK or key you saved. It's usually in your <code>Download</code> folder.</p>
+          <p><strong>If the Manager made it:</strong> updating with the Manager is easier, since it needs no file. To do it here:</p>
+          <ol>
+            <li>Install <a href="https://f-droid.org/packages/io.github.muntashirakon.AppManager/">App Manager</a>, or another app that can save installed apps as APKs.</li>
+            <li>Open Aliucord's page in it and tap "Save APK". App Manager puts the file in the <code>AppManager/apks</code> folder.</li>
+            <li>Come back here, tap the file button and pick that APK.</li>
+          </ol>
+          <p>If this page then says the APK has no key in it, an old Manager made it. Pick <code>ks.keystore</code> from your phone's <code>Aliucord</code> folder instead.</p>
+          <p><strong>If you can't get either:</strong> uninstall Aliucord and pick "New install". You'll have to log in again, but your plugins and settings in the <code>Aliucord</code> folder stay.</p>
         </details>
       </div>
     </fieldset>
@@ -138,8 +152,9 @@
       <li id="first-step">Open Aliucord and allow access to all files when it asks. It downloads the rest and restarts by itself.</li>
     </ol>
     <div class="key">
-      <h3>Keep this APK for the next update</h3>
-      <p>You'll need it, or just its key, to update without logging in again. Don't share either of them: the key inside lets anyone make a fake update for your Aliucord.</p>
+      <h3>For the next update</h3>
+      <p id="remembered">Just open this page in the same browser again: it remembers the key, so you don't have to pick a file.</p>
+      <p><strong>Keep the APK or its key too.</strong> You'll need one of them if you clear the browser's data, or use another browser. Don't share them: the key inside lets anyone make a fake update for your Aliucord.</p>
       <a id="save-key" class="button">Save only the key</a>
     </div>
   </section>

@@ -19,6 +19,10 @@ let oldFile = null;
 let hasOldKey = false;
 // Whether the old APK's name and icon go into the form
 let fillsIn = true;
+// What this browser saved about the picked one, when it isn't from a file
+let savedItem = null;
+// The Android version, when the browser told it
+let foundSdk = null;
 let screenLock = null;
 
 const isUpdate = () => form.elements.kind.value === "update";
@@ -89,6 +93,50 @@ function showKind() {
   byId("package").readOnly = isUpdate() && hasOldKey && byId("package").dataset.fromApk === "yes";
 }
 
+// Lists the Aliucords made in this browser, with the given one picked
+function listSaved(key) {
+  const items = savedKeys();
+  const options = items.map(({ key: value, appName, packageName, madeAt }) =>
+    new Option(`${appName} (${packageName}), ${new Date(madeAt).toLocaleDateString()}`, value));
+  byId("saved").replaceChildren(...options, new Option("Another one, from its APK or key", ""));
+  byId("saved").value = items.some((item) => item.key === key) ? key : "";
+  showSource();
+}
+
+function showSource() {
+  const isSaved = byId("saved").value !== "";
+  byId("saved-part").hidden = byId("saved").options.length < 2;
+  byId("file-part").hidden = byId("old-help").hidden = isSaved;
+  byId("forget").hidden = !isSaved;
+}
+
+// Takes the key of what's picked in the list, or of the picked file
+function pickSaved() {
+  savedItem = savedKeys().find(({ key }) => key === byId("saved").value) || null;
+  if (savedItem) oldFile = keyToFile(savedItem.key);
+  else [oldFile = null] = byId("old").files;
+  showSource();
+  readOldFile(true);
+}
+
+async function remember(keyFile) {
+  const key = await keyToText(keyFile);
+  const isSaved = rememberKey({
+    key,
+    packageName: byId("package").value.trim(),
+    appName: byId("app-name").value.trim(),
+    icon: pickedIcon(),
+    sdk: byId("sdk").value,
+    abi: byId("abi").value,
+    madeAt: Date.now(),
+  });
+  byId("remembered").hidden = !isSaved;
+  listSaved(isSaved ? key : "");
+  // Loads the key again when it's updated next, as a new one was made for this
+  hasOldKey = false;
+  savedItem = null;
+}
+
 function offer(id, file, name) {
   const link = byId(id);
   if (link.href) URL.revokeObjectURL(link.href);
@@ -107,8 +155,14 @@ const handlers = {
     setProgress(step === "download" ? part * 0.9 : 0.9 + part * 0.1);
   },
 
-  old({ packageName, appName, icon }) {
+  old(found) {
+    const { packageName, appName, icon } = savedItem || found;
     hasOldKey = true;
+    if (savedItem && fillsIn) {
+      byId("abi").value = savedItem.abi;
+      if (!foundSdk) byId("sdk").value = savedItem.sdk;
+      showProcessorWarning();
+    }
     if (packageName) {
       byId("package").value = packageName;
       byId("package").dataset.fromApk = "yes";
@@ -117,6 +171,7 @@ const handlers = {
     }
     let text = "This is a key. Check that the package name below is the one of the Aliucord you have.";
     if (packageName) text = `Found the key of ${appName || packageName}.`;
+    if (savedItem) text = "Ready to update. Everything below is as you picked it last time.";
     if (packageName && !icon) text += " Its icon can't be kept, so pick a color.";
     byId("old-status").textContent = text;
     byId("old-status").className = "good";
@@ -137,6 +192,7 @@ const handlers = {
       ? "Install it over the Aliucord you have. Don't uninstall that one, or you'll have to log in again."
       : "Install it. If Play Protect warns about it, that's because it isn't from the Play Store.";
     byId("first-step").hidden = isUpdate();
+    remember(keyFile);
     byId("result").hidden = false;
     byId("result-title").focus();
   },
@@ -231,18 +287,26 @@ byId("cancel").onclick = () => {
 byId("again").onclick = () => {
   byId("result").hidden = true;
   form.hidden = false;
+  if (isUpdate()) pickSaved();
   form.querySelector("input").focus();
 };
 
-byId("old").onchange = () => {
+byId("old").onchange = byId("saved").onchange = () => {
   showError("");
-  [oldFile = null] = byId("old").files;
-  readOldFile(true);
+  pickSaved();
+};
+byId("forget").onclick = () => {
+  const { appName } = savedKeys().find(({ key }) => key === byId("saved").value);
+  if (!confirm(`Forget the key of ${appName}? You can only update that one with its APK or saved key then.`)) return;
+  forgetKey(byId("saved").value);
+  listSaved((savedKeys()[0] || {}).key);
+  pickSaved();
 };
 for (const input of form.querySelectorAll("[name=kind]")) {
   input.onchange = () => {
     showError("");
     showKind();
+    if (isUpdate() && !hasOldKey && !busy) pickSaved();
   };
 }
 byId("color").oninput = byId("color").onclick = () => {
@@ -331,6 +395,7 @@ if (lacks) {
   startWorker();
   // Browsers keep what was picked when the page is loaded again, but not the file's key
   byId("old").value = "";
+  listSaved("");
   showKind();
   showLook();
   detectPhone().then(({ sdk, abi, note, tooOld }) => {
@@ -338,10 +403,17 @@ if (lacks) {
       refuse("This needs Android 7 or newer.");
       return;
     }
+    foundSdk = sdk;
     if (sdk) byId("sdk").value = sdk;
     if (abi) byId("abi").value = abi;
     byId("phone-note").textContent = note;
     showProcessorWarning();
+    // Whoever made one here before most likely comes back to update it
+    const [newest] = savedKeys();
+    if (!newest) return;
+    form.elements.kind.value = "update";
+    listSaved(newest.key);
+    pickSaved();
   });
   byId("abi").addEventListener("change", showProcessorWarning);
 }

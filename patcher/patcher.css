@@ -86,6 +86,12 @@ main details[open] > summary { margin-bottom: 0.8rem; padding-bottom: 0.7rem; }
 .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .button.main { background: #7c4dff; border-color: #9471ff; color: #fff; }
 .button.main:hover { background: #8c62ff; border-color: var(--accent); }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: #b5a0ff; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#old-status { margin: 0.6rem 0 0.85rem; }
+#old-status:empty { margin: 0 0 0.85rem; }
+main details li { margin-bottom: 0.35rem; }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .row .muted { flex: 1 1 260px; margin: 0; }

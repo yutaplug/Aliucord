@@ -21,7 +21,7 @@ async function readOld(file) {
   const saved = zip.find(KEYSTORE_NAME);
   const manifest = zip.find("AndroidManifest.xml");
   if (!saved || !manifest || saved.size > BIGGEST_KEYSTORE) {
-    throw new Error("This APK has no key in it, so it isn't an Aliucord that can be updated here.");
+    throw new Error("This APK has no key in it. If it's an Aliucord made by an old Manager, see below how to get its key.");
   }
   const key = await readKeystore(await zip.bytes(saved));
   const nodes = readAxml(await zip.bytes(manifest));
