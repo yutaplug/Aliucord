@@ -1,7 +1,9 @@
 // API for the Suggestions section of the site (assets/js/suggestions.js).
 //
 //   GET    /suggestions?status=open|tbd|done|all&sort=new|top|answered|done&cursor=<next>  public list, with each one's replies
-//                              (answered: by its latest reply, done: by when it was marked done)
+//                              (answered: by its latest reply, done: by when it was marked done). The first page also has
+//                              announcement: {"text", "updated_at"}, or null when there's none
+//   PATCH  /announcement       admin: JSON {"text": "..."} sets the announcement above the suggestions; an empty text removes it
 //   POST   /suggestions        multipart form: text, name (optional), beta ("1" if sent from the Fixes beta), images, logs,
 //                              videos (1), website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
@@ -120,10 +122,26 @@ async function route(request, env) {
     const imageId = parseId(id);
     return imageId ? getImage(env, imageId) : notFound();
   }
+  if (resource === 'announcement' && !id && method === 'PATCH') {
+    return (await isAdmin(request, env)) ? setAnnouncement(request, env) : json({ error: 'Wrong password.' }, 401);
+  }
   if (resource === 'admin' && !id && method === 'GET') {
     return (await isAdmin(request, env)) ? new Response(null, { status: 204 }) : json({ error: 'Wrong password.' }, 401);
   }
   return notFound();
+}
+
+async function setAnnouncement(request, env) {
+  const body = await request.json().catch(() => null);
+  if (typeof body?.text !== 'string') return json({ error: 'Invalid request.' }, 400);
+  const text = body.text.replace(/\r\n?/g, '\n').trim();
+  if (text.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters.` }, 400);
+  if (text) {
+    await env.DB.prepare('INSERT OR REPLACE INTO announcement (id, text, updated_at) VALUES (1, ?, ?)').bind(text, Date.now()).run();
+  } else {
+    await env.DB.prepare('DELETE FROM announcement').run();
+  }
+  return new Response(null, { status: 204 });
 }
 
 async function listSuggestions(request, url, env) {
@@ -161,9 +179,10 @@ async function listSuggestions(request, url, env) {
       : recentlyAnswered ? ' ORDER BY (SELECT MAX(created_at) FROM replies WHERE suggestion_id = s.id) DESC, s.id DESC'
       : ' ORDER BY s.id DESC') +
     ' LIMIT ? OFFSET ?';
-  const [{ results: rows }, { results: countRows }] = await env.DB.batch([
+  const [{ results: rows }, { results: countRows }, announcement] = await env.DB.batch([
     env.DB.prepare(sql).bind(sender, sender, ...args, PAGE_SIZE + 1, offset),
     env.DB.prepare(`SELECT ${STATUS_SQL} AS state, COUNT(*) AS n FROM suggestions GROUP BY state`),
+    ...(cursor ? [] : [env.DB.prepare('SELECT text, updated_at FROM announcement')]),
   ]);
 
   const items = rows.slice(0, PAGE_SIZE).map(({ mine, beta, ...row }) => ({
@@ -225,6 +244,7 @@ async function listSuggestions(request, url, env) {
     items,
     next: rows.length <= PAGE_SIZE ? null : byOffset ? offset + PAGE_SIZE : items[items.length - 1].id,
     counts,
+    ...(announcement && { announcement: announcement.results[0] ?? null }),
     videos: Boolean(env.MEDIA), // whether videos can be sent (they need the R2 bucket)
   }, 200, { 'Cache-Control': 'no-store' });
 }

@@ -1,9 +1,9 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-29">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-30">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=17" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=18" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
@@ -1133,7 +1133,8 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
     <button type="button" data-sort="answered" aria-pressed="false">Recently answered</button>
     <button type="button" data-sort="done" aria-pressed="false" hidden>Recently done</button>
   </div>
-  <div class="suggestion-admin-bar" id="suggestion-admin-bar" hidden>Managing suggestions <button type="button" class="suggestion-link" id="suggestion-logout">Log out</button></div>
+  <div class="suggestion-admin-bar" id="suggestion-admin-bar" hidden>Managing suggestions <button type="button" class="suggestion-link" id="suggestion-announce" hidden>Add announcement</button> <button type="button" class="suggestion-link" id="suggestion-logout">Log out</button></div>
+  <div class="suggestion-announcement" id="suggestion-announcement" role="note" aria-label="Announcement" hidden></div>
   <p class="suggestion-status" id="suggestion-list-status" role="status">Loading suggestions…</p>
   <ol class="suggestion-list" id="suggestion-list"></ol>
   <details class="suggestion-manage" id="suggestion-manage">

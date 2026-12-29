@@ -463,6 +463,21 @@ details > summary + p { margin-top: 0; }
   font-size: 0.88rem;
 }
 .suggestion-admin-bar[hidden], .suggestion-manage[hidden] { display: none; }
+/* The owner's announcement above the suggestions. */
+.suggestion-announcement[hidden], .suggestion-link[hidden] { display: none; }
+.suggestion-announcement {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid #b5a0ff59;
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: #b5a0ff1f;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.suggestion-announcement-label { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin: 0 0 0.3rem; color: #d4c5ff; font-size: 0.82rem; font-weight: 650; }
+.suggestion-announcement-label time { color: var(--muted); font-weight: 400; }
+.suggestion-announcement .suggestion-reply-editor { margin-top: 0.4rem; }
 .suggestion-link {
   padding: 0;
   border: 0;

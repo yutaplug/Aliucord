@@ -33,6 +33,8 @@
   const tabs = [...browser.querySelectorAll('.suggestion-tabs button')];
   const sortButtons = [...browser.querySelectorAll('.suggestion-sort button')];
   const adminBar = $('suggestion-admin-bar');
+  const announcementBox = $('suggestion-announcement');
+  const announceButton = $('suggestion-announce');
   const manage = $('suggestion-manage');
   const login = $('suggestion-login');
   const loginStatus = $('suggestion-login-status');
@@ -1036,6 +1038,129 @@
     return actions;
   }
 
+  /* ---------- Announcement ---------- */
+
+  let announcement; // { text, updated_at }, null when there's none, undefined until the server said
+
+  /** [text] with its links made clickable. Everything else stays plain text. */
+  function withLinks(text) {
+    return text.split(/(https?:\/\/[^\s<>"]*[^\s<>"'.,:;!?)\]])/).map((part, index) => {
+      if (index % 2 === 0) return part;
+      const link = document.createElement('a');
+      link.href = part;
+      link.textContent = part;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      return link;
+    });
+  }
+
+  async function saveAnnouncement(text) {
+    await request('/announcement', {
+      method: 'PATCH',
+      admin: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    announcement = text ? { text, updated_at: Date.now() } : null;
+    renderAnnouncement();
+  }
+
+  /** Shows the announcement above the suggestions. The site owner gets Edit and Remove under it, or Add without one. */
+  function renderAnnouncement() {
+    announceButton.hidden = !password || announcement !== null;
+    announcementBox.hidden = !announcement;
+    announcementBox.replaceChildren();
+    if (!announcement) return;
+    const time = document.createElement('time');
+    time.dateTime = new Date(announcement.updated_at).toISOString();
+    time.textContent = dateFormat.format(announcement.updated_at);
+    const text = document.createElement('p');
+    text.className = 'suggestion-text';
+    text.append(...withLinks(announcement.text));
+    announcementBox.append(announcementLabel(time), text);
+    if (!password) return;
+    const row = document.createElement('div');
+    row.className = 'suggestion-admin-actions';
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'suggestion-button';
+    edit.textContent = 'Edit';
+    edit.addEventListener('click', editAnnouncement);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'suggestion-button suggestion-button-danger';
+    remove.textContent = 'Remove';
+    remove.addEventListener('click', async () => {
+      if (!confirm('Remove the announcement?')) return;
+      remove.disabled = true;
+      try {
+        await saveAnnouncement('');
+      } catch (error) {
+        alert(error.message);
+        remove.disabled = false;
+      }
+    });
+    row.append(edit, remove);
+    announcementBox.append(row);
+  }
+
+  function announcementLabel(...more) {
+    const label = document.createElement('p');
+    label.className = 'suggestion-announcement-label';
+    label.append('Announcement', ...more);
+    return label;
+  }
+
+  function editAnnouncement() {
+    const editor = document.createElement('form');
+    editor.className = 'suggestion-reply-editor';
+    const field = document.createElement('textarea');
+    field.rows = 4;
+    field.maxLength = MAX_TEXT;
+    field.required = true;
+    field.value = announcement?.text ?? '';
+    field.placeholder = 'Everyone sees this above the suggestions.';
+    field.setAttribute('aria-label', 'Announcement');
+    const row = document.createElement('div');
+    row.className = 'suggestion-admin-actions';
+    const save = document.createElement('button');
+    save.type = 'submit';
+    save.className = 'suggestion-button suggestion-button-primary';
+    save.textContent = announcement ? 'Save' : 'Post';
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'suggestion-button';
+    cancel.textContent = 'Cancel';
+    cancel.addEventListener('click', renderAnnouncement);
+    const status = document.createElement('p');
+    status.className = 'suggestion-status';
+    status.setAttribute('role', 'status');
+    row.append(save, cancel);
+    editor.append(field, row, status);
+    editor.addEventListener('submit', async event => {
+      event.preventDefault();
+      const text = field.value.trim();
+      if (!text) {
+        setStatus(status, 'Write something, or cancel.', 'error');
+        return;
+      }
+      save.disabled = cancel.disabled = true;
+      setStatus(status, 'Saving…');
+      try {
+        await saveAnnouncement(text);
+      } catch (error) {
+        setStatus(status, error.message, 'error');
+        save.disabled = cancel.disabled = false;
+      }
+    });
+    announceButton.hidden = true;
+    announcementBox.hidden = false;
+    announcementBox.replaceChildren(announcementLabel(), editor);
+    field.focus();
+  }
+  announceButton.addEventListener('click', editAnnouncement);
+
   function renderCounts(counts) {
     const values = { open: counts.open, tbd: counts.tbd, done: counts.done, all: counts.open + counts.tbd + counts.done };
     browser.querySelectorAll('[data-count]').forEach(element => {
@@ -1089,6 +1214,11 @@
           formFiles.refresh();
         }
         if (first) renderCounts(page.counts);
+        // Not while it's being edited, or picking another tab would throw the text away.
+        if (first && !announcementBox.querySelector('form')) {
+          announcement = page.announcement;
+          renderAnnouncement();
+        }
         first = false;
         cursor = page.next;
         applySearch(Boolean(cursor));
@@ -1140,6 +1270,7 @@
     password = null;
     localStorage.removeItem(ADMIN_KEY);
     showAdmin();
+    renderAnnouncement(); // also closes its editor
     loadSuggestions(); // log names and the owner's buttons go; the sender's Reply button may come back
   }
 
