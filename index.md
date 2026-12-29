@@ -668,7 +668,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Links with parentheses:** links that end in a parenthesis, like Wikipedia's, keep their last ")" instead of opening a page that doesn't exist, also in masked links ([text](link)), and links in <> (no embed) show as links instead of text with brackets.
 - **Spoiler images:** hidden spoiler images get rounded corners like other images, and a cover exactly as big as the image (so small images aren't shown stretched). The blurred preview is the Blurred spoilers fix in the Layout tab.
 - **Enable or disable all plugins:** adds Enable all plugins and Disable all plugins to the ⋮ menu of Aliucord's Plugins page, each after a confirmation listing the plugins it changes. Fixes and Aliucord's built-in plugins are left as they are, and plugins Fixes replaces stay off.
-- **Server security alerts:** AutoMod's raid alerts and security messages show what happened, instead of "null" or "Message could not be loaded."
+- **Server security alerts:** AutoMod's raid alerts and security messages show what happened, instead of "null" or "Message could not be loaded." Moderators can pause invites and DMs and mark a raid as resolved from the alert.
 - **Display names in calls:** people in voice channels, calls and stages are shown by their display name when they have no server nickname, instead of their username, like everywhere else.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it.
@@ -728,7 +728,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Notification settings:** the Notifications settings page has newer Discord's options: reactions, friends, events, badges and waking the screen. Replaces Notifications.
 - **Report menus:** reports messages with Discord's current report categories and questions instead of the old report form. Replaces ReportForm.
 - **Report Raid:** adds Report Raid to the server menu of Community servers you moderate, to tell Discord your server is being raided. Replaces ReportRaid.
-- **Profile connections:** shows connection details (member since, Steam games and items, Reddit karma, followers), a check on verified ones, and icons for newer connection types on profiles. Replaces ConnectionInfo.
+- **Profile connections:** shows connection details (member since, Steam games and items, Reddit karma, followers), a check on verified ones, and icons for newer connection types on profiles. Riot Games and Battle.net accounts linked in newer Discord show too. Replaces ConnectionInfo.
 - **300-character bios:** lets your About Me and server profile bios be up to 300 characters instead of 190. Replaces Bio300.
 - **Leaderboard messages:** shows the server gaming leaderboard's messages (a new week, a new 1st place, the weekly winner) instead of "Original message was deleted".
 - **Yourself in voice channels:** shows you in a voice channel's member list and its voice sheet when you're in it on another device, with your mute, deafen, camera and LIVE icons and your stream's preview. You're greyed out, unless you turn off "Grey yourself out".
@@ -737,7 +737,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Paste images:** lets you paste images from the clipboard into the chat box as attachments.
 - **Fullscreen videos:** opening a video in fullscreen carries on from where it was playing in the chat, or where you left it the last time you opened it, instead of starting over.
 - **Text file previews:** shows the first lines of text files sent in chat (like .txt, .log, code and config files) under their card. Tap the preview to see more, and scroll it. Replaces TextFilePreviews.
-- **Audio player:** plays audio files and voice messages right in the chat, with a waveform you can drag on voice messages. Replaces AudioPlayer.
+- **Audio player:** plays audio files and voice messages right in the chat, with a waveform you can drag on voice messages and a button to play them at 1.5, 2 or 0.75 times the speed. Replaces AudioPlayer.
   - Files continue where you left them, until the app restarts.
   - **Floating player:** a small player for when the message isn't on screen. Tap it to go to the message, or drag it off the side to close it.
   - **Hold the time** to see the file's whole name, download it or copy its link.
@@ -849,7 +849,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 <details markdown="1">
 <summary>Other (off until you turn them on)</summary>
 
-**Fake Nitro** is one row in the Other tab with five options behind it (search finds the row and each option). The first two get around Nitro's limits, which is against Discord's terms.
+**Fake Nitro** is one row in the Other tab with six options behind it (search finds the row and each option). The first two get around Nitro's limits, which is against Discord's terms.
 
 - **Fake emojis:** use animated emojis and emojis from other servers without Nitro, and emojis that are locked because their server lost its boosts. They're sent as a link to their picture, and Fixes shows such links as normal emojis, also from people with other mods. Others see the picture. It doesn't work for reactions, and needs a restart after you turn it on. Replaces NitroSpoof and FreeNitroEmojis.
   - **Size:** how big the picture is for people without it, from 32 to 128 pixels.
@@ -859,6 +859,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **UserPFP avatars:** shows the profile pictures people set in the UserPFP database, in profiles, or everywhere with "Also outside of profiles". [How to get your own](#userpfp). Replaces UserPFP.
 - **UserBG banners:** shows the profile banners people set in the USRBG database when they have none from Nitro. [How to get your own](#userbg). Replaces UserBG.
 - **Decor avatar decorations:** shows the avatar decorations people picked in Decor, also with Vencord, when they have none from Discord. Tap "Choose your decoration" in its options to sign in to Decor and pick your own. Replaces FakeDecor.
+- **Fake profile colors:** shows the profile colors people hid in their About Me (3y3), also with Vencord, when they have none from Nitro. Tap "Choose your colors" in its options to hide your own. They use up some of your About Me's length. Needs Profile effects, with its Profile colors on.
 
 **The other options:**
 
@@ -938,7 +939,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - It shows your avatar decoration, server tag and nameplate (which can be turned off), an icon for what you're doing in front of your custom status, and a red number on the bell for unread mentions in servers.
 - **Newer activity cards:** activities on profiles look like in newer Discord: a green timer that keeps counting after a day, how many are in a game's party, a progress bar for music and videos, and the small picture on the corner of the big one. Games come before music.
 - **Modern profiles:** profiles look more like in newer Discord. Each part can be turned off:
-  - **Under the name:** the badges in a row, and your mutual friends and servers, which you can tap to see who and which.
+  - **Under the name:** the badges in a row, and your mutual friends and servers, which you can tap to see who and which. An option shows the servers below the friends, each with their pictures.
   - **Status bubble:** the custom status is in a bubble next to the avatar. Tap your own to set or change it.
   - **Buttons:** they're rounded, and one Call button asks if you want a voice or a video call.
   - **Notes:** the note is one row that opens its own screen, where you save it with Save.
