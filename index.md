@@ -14,11 +14,10 @@
     <a href="#changelog">Changelog</a>
     <a href="#forks">Forks</a>
     <a href="#missing-features">Missing features</a>
-    <a href="#new-ui">New UI</a>
-    <a href="#old-ui">Old UI</a>
     <a class="featured" href="/Aliucord/patcher/">Patcher (beta) <span>New</span></a>
     <a href="#sounds">Sounds</a>
     <a href="#theming">Theming</a>
+    <a href="#ui">UI</a>
     <a href="#userpfp-and-bg">UserPFP and BG</a>
     <a href="#how-to-logcat">How to logcat</a>
     <a href="#themer-fixer">Themer Fixer</a>
@@ -306,9 +305,9 @@ If a feature isn't here, see the [Backports](/Aliucord/#backports) page in case 
 |In-game friends|In-game friends|
 |Security keys|Security key to login|
 
-# New UI
+# UI
 
-**How to get modern Discord interface (UI) in Aliucord**
+### How to get modern Discord interface (UI) in Aliucord {#new-ui}
 
 Aliucord uses an old Discord version, so it can't look exactly the same, but you can get close with [Fixes](#fixes). Turn these on in its settings:
 
@@ -321,9 +320,7 @@ For newer Discord's font too, use the [DiscordRN Dark](https://discord.com/chann
 
 Alternatively, you can search for another modified Discord client that uses the new version instead of the old one [here](https://github.com/Discord-Client-Encyclopedia-Management/Discord3rdparties).
 
-# Old UI
-
-**Why does Aliucord use an old Discord version?**
+### Why does Aliucord use an old Discord version? {#old-ui}
 
 1. The new Discord app is React Native while the Discord version that Aliucord uses (126.21) is Kotlin. React Native is a framework for building apps using JavaScript, which is not as performant as Kotlin code. Discord's React Native version is known to have performance issues, especially on lower-end devices, because the app has been ported from iOS over to Android.
 
@@ -1143,7 +1140,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
 ### Can Aliucord be used with the new Discord UI?
 No. Aliucord can only be used with 126.21 Discord version and the devs won't update the base version to a newer one due to several reasons (a list can be found [here](/Aliucord/#old-ui)). This doesn't mean Aliucord is abandoned, it is still actively maintained and plugins are still being created and worked on, along with backports of features from new Discord. You can use [another client](https://github.com/Discord-Client-Encyclopedia-Management/Discord3rdparties) that uses the new version if you prefer it.
 
-Note: You can still make Aliucord look a lot like new Discord with [Fixes](#fixes): turn on **Modern layout**, **Newer icons** and **New themes** in its settings. See [New UI](#new-ui) for what each one does, and how to get the font too.
+Note: You can still make Aliucord look a lot like new Discord with [Fixes](#fixes): turn on **Modern layout**, **Newer icons** and **New themes** in its settings. See [UI](#new-ui) for what each one does, and how to get the font too.
 
 ### What features from new Discord have been backported? and which ones are missing?
 See [this list](/Aliucord/#backports) for backported features and [this one](/Aliucord/#missing-features) for missing features.
