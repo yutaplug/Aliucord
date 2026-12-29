@@ -636,6 +636,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Emoji menu:** tapping an emoji in a message opens its menu right away, not up to half a second later or after other popups.
 - **Navigation bar color:** gives the bar with Android's back, home and recent apps buttons the color of the screen above it in dark themes, instead of a grey or bluish one. For Android 12 and later.
 - **Reaction width:** makes reactions only as wide as their number needs. Some had an empty space after it, left from a longer number on another message.
+- **Tablet layout:** on tablets and in big windows, the channel list stays open next to the chat, with your profile, friends, search, mentions and settings below it. Settings and the other pages open where the chat is, and the members button shows or hides the member list on the other side.
 - **Side panels on wide screens:** on tablets, unfolded phones and in landscape, the chat no longer turns grey and its images dark while the channel list or member list is open next to it, and the bar with the tabs swipes in from the side with the channel list instead of moving up over the chat box.
 - **Age-restricted warning flash:** switching between servers no longer shows the age-restricted channel warning for a moment when you already agreed to it.
 - **Plugin menus:** fixes menus and popups from plugins doing nothing after you open and close another screen, like settings, search or an image.
@@ -698,7 +699,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Search after leaving the app:** opening the app again from its icon no longer closes your search, or the image or video you opened from it.
 - **Hide chat box in read-only channels:** in channels you can't send messages in, only the "You do not have permission" message shows, without the chat box's buttons and text field showing through it with transparent themes.
 - **Image order in the gallery:** old images from some apps (like Ancestry) no longer stay above your newest ones when you pick an image to send.
-- **Missing messages:** messages sent while the app was in the background are no longer missing when you open their channel, like from a notification.
+- **Missing messages:** messages sent while the app was in the background are no longer missing when you open their channel, like from a notification. Opening a reaction's notification shows the reactions on the message too.
 - **Flickering mentions in embeds:** roles, people and channels mentioned in an embed no longer turn into "deleted-role", "invalid-user" or "deleted-channel" for a moment, like when you react to a message to get a role.
 - **Blurry server icons:** server icons no longer turn blurry when you move servers around in the server list.
 - **Original file names:** files show and download with the name they were sent with, including spaces and characters like Japanese ones, instead of a name with those left out or replaced with _. Files you send keep their name too, instead of having ? for such characters.
@@ -714,7 +715,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 <details markdown="1">
 <summary>Backports</summary>
 
-- **Slash commands:** brings back bot slash commands: type / to see and use the commands of the server's bots, of a bot in its DM, and of apps added to your account or to a group DM, like newer Discord. Aliucord's own commands keep their section. An image you paste goes into the command's image option. Replaces SlashCommandsFixBeta.
+- **Slash commands:** brings back bot slash commands: type / to see and use the commands of the server's bots, of a bot in its DM, and of apps added to your account or to a group DM, like newer Discord. Aliucord's own commands keep their section. An image you paste goes into the command's image option. With Discord's Developer Mode on, hold a command in the list to copy its ID. Replaces SlashCommandsFixBeta.
+- **Newer built-in commands:** adds newer Discord's own commands: /ban, /gif, /kick, /leave (in groups), /msg, /nick, /schedule, /sticker, /thread, /timeout and /tts. You only see the ones you're allowed to use in the open channel.
+  - **/schedule:** sends a message by itself at a time you pick, from 10 minutes to 8 days ahead. You can have one waiting at a time, or 25 with full Nitro (not Basic). The option's settings list them, to send one now, change its time or cancel it.
 - **Bot message layouts:** shows the newer layouts bots use (Components v2), with their text, media, files, colored boxes and buttons, also in link previews and forwarded messages. Replaces ComponentsV2Beta.
   - Videos in galleries play in the chat with the play button. Tap anywhere else to open them fullscreen.
   - Shared Checkpoint cards (Discord's yearly recap) show too.
@@ -912,7 +915,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers (with their threads and forum posts), as read. Replaces ReadAll and ReadAllButton.
 - **Install plugins from anywhere:** install plugin zips and links from any server, channel or DM, not only the Aliucord server's plugin channels: from the message and link menus, and with Plugin install buttons, which ask first for plugins nobody there has checked. Replaces PluginDownloaderEverywhere.
 - **Device status:** status dots show the device someone is on (a phone, a computer, a browser, a console or a VR headset) in their status's color. Replaces BetterStatusIndicators.
-  - Options add a ring in the status's color around avatars, separately for the member list, DMs, friends list, chat, profiles, User Settings and the bottom bar.
+  - Options add a ring in the status's color around avatars, separately for the member list, DMs, friends list, chat, profiles, User Settings and the bottom bar. "Ring thickness" makes them thinner or thicker.
   - Options add icons for each of their devices next to names in the member list, DMs, friends list and profiles, with or without the status dot's.
 - **View profile pictures:** tap the avatar (decorations included) or banner in someone's profile, or a server's icon or banner in its profile, to see it in full screen. Replaces ViewProfileImages.
 - **Favorite any emoji:** tap an emoji in a message to add it to your favorites, also when you're not in its server, and pick it in the chat box. It's sent as a link to the emoji's picture, which looks like a normal emoji to you with Fake emojis on. Doesn't work for reactions.
@@ -937,7 +940,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 
 The Hide options are grouped behind one "Hide elements" row in the Layout tab, and the Modern ones behind "Modern layout" (search finds the rows and each option).
 
-**Modern layout** gives parts of the app the look of newer Discord. It's experimental: some things may look wrong or change in later updates.
+**Modern layout** gives parts of the app the look of newer Discord. It's experimental: some things may look wrong or change in later updates. With a custom theme from Themes or Themer, cards, buttons and the chat box use the theme's own background colors.
 
 - **Modern channel list:** makes a server's channel list look like newer Discord's, with the member count, Search, invite and Events buttons, and a header that stays on top while you scroll.
   - Hold the invite button to copy an invite.
@@ -983,6 +986,7 @@ Newer server settings (Backports) is listed there too.
 - **Channel list spacing:** less space between categories and between channels in the channel list, each set on its own.
 - **Fully collapse categories:** collapsed muted categories also hide their voice channels with people in them (the one you're in stays), like they hide unread channels, with an optional small voice icon on the category while someone's there. Turn off "Only muted categories" to do it in every collapsed category.
 - **Square server icons:** server icons in the server list are rounded squares like in newer Discord instead of circles, along with Direct Messages and folders. Pick how rounded their corners are, from square to very rounded, and whether unread DMs get them too. Two options, both on, give folders and the small servers inside them newer Discord's corners. "Add a Server and Discover too" (on) does the same for the round buttons under your servers. Replaces SquareServers.
+- **Square avatars:** profile pictures are squares instead of circles. Pick how rounded their corners are, and turn it off for some places: chat, the member list, DMs, the friends list, profiles, User Settings, the bottom bar, calls, or everywhere else. Device status' rings follow the same shape. Replaces SquareAvatars.
 - **Spaced channel names:** server channel names show with spaces instead of hyphens in the channel list and the chat's header, so plugin-support reads as plugin support. Only the look changes. Replaces CleanChannels.
 - **Hide Create Group DM:** hides the Create Group DM button at the top of a DM's member list. Its "Also in group DMs" option hides the Add Friends to DM button in group DMs too. Replaces LayoutController.
 - **Hide notes:** hides the Note box on profiles. Replaces LayoutController.
