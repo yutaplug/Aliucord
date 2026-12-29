@@ -1,0 +1,231 @@
+From 4f7091c2b18620ecc8fbf54a1950e421ecdf264f Mon Sep 17 00:00:00 2001
+From: yutaplug <213663917+yutaplug@users.noreply.github.com>
+Date: Tue, 29 Dec 2026 01:44:07 +0100
+Subject: [PATCH 2/2] Avoid GC deadlocks while initializing internal hooks
+
+Backport of LSPosed/LSPlant b5156e4
+---
+ .../src/main/jni/art/runtime/class_linker.cxx | 46 ++++++++++---------
+ .../main/jni/art/runtime/instrumentation.cxx  |  4 +-
+ .../jni/art/runtime/jni/jni_id_manager.cxx    |  4 +-
+ lsplant/src/main/jni/include/lsplant.hpp      |  4 +-
+ .../main/jni/include/utils/hook_helper.hpp    |  2 +-
+ lsplant/src/main/jni/lsplant.cc               | 42 +++++++++++------
+ 6 files changed, 59 insertions(+), 43 deletions(-)
+
+diff --git a/lsplant/src/main/jni/art/runtime/class_linker.cxx b/lsplant/src/main/jni/art/runtime/class_linker.cxx
+index 6165a80..2225bb1 100644
+--- a/lsplant/src/main/jni/art/runtime/class_linker.cxx
++++ b/lsplant/src/main/jni/art/runtime/class_linker.cxx
+@@ -168,6 +168,31 @@ private:
+ 
+ public:
+     static bool Init(JNIEnv *env, const HookHandler &handler) {
++        if (!handler(SetEntryPointsToInterpreter_)) [[likely]] {
++            if (handler(GetOptimizedCodeFor_, true)) [[likely]] {
++                auto obj = JNI_FindClass(env, "java/lang/Object");
++                if (!obj) {
++                    return false;
++                }
++                auto method = JNI_GetMethodID(env, obj, "equals", "(Ljava/lang/Object;)Z");
++                if (!method) {
++                    return false;
++                }
++                auto dummy = ArtMethod::FromReflectedMethod(
++                        env, JNI_ToReflectedMethod(env, obj, method, false).get())->Clone();
++                JavaDebuggableGuard guard;
++                // just in case
++                dummy->SetNonNative();
++                art_quick_to_interpreter_bridge_ = GetOptimizedCodeFor_(dummy.get());
++            } else if (!handler(art_quick_to_interpreter_bridge_)) [[unlikely]] {
++                return false;
++            }
++        }
++        LOGD("art_quick_to_interpreter_bridge = %p", &art_quick_to_interpreter_bridge_);
++        return true;
++    }
++
++    static bool InitHooks(const HookHandler &handler) {
+         int sdk_int = GetAndroidApiLevel();
+         bool method_FixupStaticTrampolines_hooked = false;
+ 
+@@ -196,27 +221,6 @@ public:
+             }
+         }
+ 
+-        if (!handler(SetEntryPointsToInterpreter_)) [[likely]] {
+-            if (handler(GetOptimizedCodeFor_, true)) [[likely]] {
+-                auto obj = JNI_FindClass(env, "java/lang/Object");
+-                if (!obj) {
+-                    return false;
+-                }
+-                auto method = JNI_GetMethodID(env, obj, "equals", "(Ljava/lang/Object;)Z");
+-                if (!method) {
+-                    return false;
+-                }
+-                auto dummy = ArtMethod::FromReflectedMethod(
+-                        env, JNI_ToReflectedMethod(env, obj, method, false).get())->Clone();
+-                JavaDebuggableGuard guard;
+-                // just in case
+-                dummy->SetNonNative();
+-                art_quick_to_interpreter_bridge_ = GetOptimizedCodeFor_(dummy.get());
+-            } else if (!handler(art_quick_to_interpreter_bridge_)) [[unlikely]] {
+-                return false;
+-            }
+-        }
+-        LOGD("art_quick_to_interpreter_bridge = %p", &art_quick_to_interpreter_bridge_);
+         return true;
+     }
+ 
+diff --git a/lsplant/src/main/jni/art/runtime/instrumentation.cxx b/lsplant/src/main/jni/art/runtime/instrumentation.cxx
+index 281c68e..66a214c 100644
+--- a/lsplant/src/main/jni/art/runtime/instrumentation.cxx
++++ b/lsplant/src/main/jni/art/runtime/instrumentation.cxx
+@@ -58,8 +58,8 @@ export class Instrumentation {
+         };
+ 
+ public:
+-    static bool Init(JNIEnv *env, const HookHandler &handler) {
+-        if (!IsJavaDebuggable(env)) [[likely]] {
++    static bool Init(bool java_debuggable, const HookHandler &handler) {
++        if (!java_debuggable) [[likely]] {
+             return true;
+         }
+         int sdk_int = GetAndroidApiLevel();
+diff --git a/lsplant/src/main/jni/art/runtime/jni/jni_id_manager.cxx b/lsplant/src/main/jni/art/runtime/jni/jni_id_manager.cxx
+index 60f4984..1f47451 100644
+--- a/lsplant/src/main/jni/art/runtime/jni/jni_id_manager.cxx
++++ b/lsplant/src/main/jni/art/runtime/jni/jni_id_manager.cxx
+@@ -25,10 +25,10 @@ private:
+     };
+ 
+ public:
+-    static bool Init(JNIEnv *env, const HookHandler &handler) {
++    static bool Init(bool java_debuggable, const HookHandler &handler) {
+         int sdk_int = GetAndroidApiLevel();
+         if (sdk_int >= __ANDROID_API_R__) {
+-            if (IsJavaDebuggable(env) && !handler(EncodeGenericId_)) {
++            if (java_debuggable && !handler(EncodeGenericId_)) {
+                 LOGW("Failed to hook EncodeGenericId, attaching debugger may crash the process");
+             }
+         }
+diff --git a/lsplant/src/main/jni/include/lsplant.hpp b/lsplant/src/main/jni/include/lsplant.hpp
+index 6bed78b..c3df12e 100644
+--- a/lsplant/src/main/jni/include/lsplant.hpp
++++ b/lsplant/src/main/jni/include/lsplant.hpp
+@@ -69,8 +69,8 @@ struct InitInfo {
+ /// You can obtain such a \ref JNIEnv in JNI_OnLoad().
+ /// Internal hook callbacks on other threads wait until initialization succeeds or fails.
+ /// Hooks reentered on the initializing thread execute without waiting.
+-/// Initialize as early as possible: a waiting thread must not hold an ART lock or resource
+-/// needed by the initializing thread.
++/// JNI preparation finishes before installing hooks, which runs with ART threads suspended.
++/// Inline hookers and symbol resolvers must not call JNI or wait for suspended ART threads.
+ /// \param[in] env The Java environment. Must not be null.
+ /// \param[in] info The information for initialized.
+ /// Basically, the info provides the inline hooker and unhooker together with a symbol resolver of
+diff --git a/lsplant/src/main/jni/include/utils/hook_helper.hpp b/lsplant/src/main/jni/include/utils/hook_helper.hpp
+index 50d9cb4..d8d222c 100644
+--- a/lsplant/src/main/jni/include/utils/hook_helper.hpp
++++ b/lsplant/src/main/jni/include/utils/hook_helper.hpp
+@@ -129,7 +129,7 @@ private:
+     static_assert(std::atomic<std::thread::id>::is_always_lock_free);
+ 
+     [[gnu::cold, gnu::noinline]] static void WaitForInitializationSlow(std::thread::id thread_id) {
+-        // JNI work in Init can reenter an installed hook on this thread.
++        // Installing hooks can reenter an already installed callback on this thread.
+         if (thread_id == std::this_thread::get_id()) return;
+         do {
+             initializing_thread_id_.wait(thread_id, std::memory_order_acquire);
+diff --git a/lsplant/src/main/jni/lsplant.cc b/lsplant/src/main/jni/lsplant.cc
+index b37d67c..a5dadf8 100644
+--- a/lsplant/src/main/jni/lsplant.cc
++++ b/lsplant/src/main/jni/lsplant.cc
+@@ -253,6 +253,7 @@ inline void UpdateTrampoline(uint8_t offset) {
+ }
+ 
+ bool InitNative(JNIEnv *env, const HookHandler &handler) {
++    // Complete JNI work, including local-reference cleanup, before installing any hooks.
+     if (!ArtMethod::Init(env, handler)) {
+         LOGE("Failed to init art method");
+         return false;
+@@ -262,10 +263,6 @@ bool InitNative(JNIEnv *env, const HookHandler &handler) {
+         LOGE("Failed to init thread");
+         return false;
+     }
+-    if (!Class::Init(handler)) {
+-        LOGE("Failed to init mirror class");
+-        return false;
+-    }
+     if (!Runtime::Init(handler)) {
+         LOGE("Failed to init runtime");
+         return false;
+@@ -282,6 +279,28 @@ bool InitNative(JNIEnv *env, const HookHandler &handler) {
+         LOGE("Failed to init scoped gc critical section");
+         return false;
+     }
++    if (!DexFile::Init(env, handler)) {
++        LOGE("Failed to init dex file");
++        return false;
++    }
++    const bool java_debuggable = IsJavaDebuggable(env);
++
++    // Acquire ART's GC/suspension guards before a hook can block a runnable thread.
++    // No JNI calls are allowed while these guards are held.
++    ScopedGCCriticalSection section(Thread::Current(), art::gc::kGcCauseDebugger,
++                                    art::gc::kCollectorTypeDebugger);
++    ScopedSuspendAll suspend("LSPlant Init", false);
++    // Release waiting callbacks before resuming threads or allowing GC, on every exit path.
++    HookHandler::InitScope scope;
++
++    if (!Class::Init(handler)) {
++        LOGE("Failed to init mirror class");
++        return false;
++    }
++    if (!ClassLinker::InitHooks(handler)) {
++        LOGE("Failed to hook class linker");
++        return false;
++    }
+     if (!JitCodeCache::Init(handler)) {
+         LOGE("Failed to init jit code cache");
+         return false;
+@@ -290,21 +309,17 @@ bool InitNative(JNIEnv *env, const HookHandler &handler) {
+         LOGE("Failed to init jit");
+         return false;
+     }
+-    if (!DexFile::Init(env, handler)) {
+-        LOGE("Failed to init dex file");
+-        return false;
+-    }
+-    if (!Instrumentation::Init(env, handler)) {
++    if (!Instrumentation::Init(java_debuggable, handler)) {
+         LOGE("Failed to init instrumentation");
+         return false;
+     }
+-    if (!JniIdManager::Init(env, handler)) {
++    if (!JniIdManager::Init(java_debuggable, handler)) {
+         LOGE("Failed to init jni id manager");
+         return false;
+     }
+ 
+     // This should always be the last one
+-    if (IsJavaDebuggable(env)) {
++    if (java_debuggable) {
+         // Make the runtime non-debuggable as a workaround
+         // when ShouldUseInterpreterEntrypoint inlined
+         Runtime::Current()->SetJavaDebuggable(Runtime::RuntimeDebugState::kNonJavaDebuggable);
+@@ -635,10 +650,7 @@ using ::lsplant::IsHooked;
+         !info.art_symbol_prefix_resolver) {
+         return false;
+     }
+-    bool static kInit = [&] {
+-        HookHandler::InitScope scope;
+-        return InitConfig(info) && InitJNI(env) && InitNative(env, info);
+-    }();
++    bool static kInit = InitConfig(info) && InitJNI(env) && InitNative(env, info);
+     return kInit;
+ }
+ 
+-- 
+2.56.1.windows.2
+

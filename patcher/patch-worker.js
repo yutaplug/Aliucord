@@ -7,7 +7,7 @@
 
 importScripts(
   "sha256.js", "storage.js", "download.js", "zip.js", "signing.js",
-  "axml.js", "manifest.js", "des.js", "keystore.js", "parts.js",
+  "axml.js", "manifest.js", "des.js", "keystore.js", "parts.js", "startup-fix.js",
   "dex.js", "disassemble.js", "assemble.js", "dex-writer.js", "code-patches.js",
   "arsc.js", "resources.js", "icons.js", "certificates.js", "old-apk.js",
 );
@@ -161,7 +161,7 @@ async function newKey() {
 }
 
 // options: abi, sdk (the phone's Android as an API level), packageName, appName,
-// debuggable, icon (see icons.js) and newKey
+// debuggable, icon (see icons.js), startupFix and newKey
 async function run(options) {
   checkNames(options);
   checkIcon(options.icon);
@@ -173,6 +173,7 @@ async function run(options) {
   try {
     await clearDisk();
     const parts = await fetchParts(options.abi);
+    if (options.startupFix) await addStartupFix(parts, options.abi);
     parts.certificates = await fetchCertificates(options.sdk);
     const original = await Storage.create("original.apk");
     open.push(original);

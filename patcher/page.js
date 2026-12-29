@@ -209,6 +209,7 @@ form.addEventListener("submit", (event) => {
       appName: byId("app-name").value.trim(),
       debuggable: false,
       icon: pickedIcon(),
+      startupFix: byId("startup-fix").checked,
       newKey: !isUpdate(),
     },
   });

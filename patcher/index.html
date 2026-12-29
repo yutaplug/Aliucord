@@ -100,6 +100,14 @@
       </details>
     </fieldset>
 
+    <fieldset>
+      <legend>Experimental</legend>
+      <div class="choices">
+        <label><input id="startup-fix" type="checkbox">
+          <span><strong>Startup crash fix</strong>For when Aliucord often crashes while it opens. It hasn't been tested on Android yet, so Aliucord may also not open at all with it. If so, make an update with this off.</span></label>
+      </div>
+    </fieldset>
+
     <div class="row">
       <button id="make" class="button main" type="submit">Make the APK</button>
       <p class="muted">Downloads about 118 MB and needs about 400 MB of free space.</p>
@@ -151,7 +159,7 @@
     <details>
       <summary>It installed, but crashes when I open it</summary>
       <p>Check the processor first. If it was wrong, pick "Update" with the APK you just made and the right processor, then install the new one over it.</p>
-      <p>If the processor was right, open it a few more times. Aliucord sometimes crashes while opening, also when the Manager made it.</p>
+      <p>If the processor was right, open it a few more times. Aliucord sometimes crashes while opening, also when the Manager made it. If it happens a lot, make an update with "Startup crash fix" on, or off if you had it on.</p>
     </details>
     <details>
       <summary>Can I do this on a computer?</summary>
@@ -160,6 +168,7 @@
     <details>
       <summary>What's in the APK?</summary>
       <p>Discord 126.21 with the same changes the Manager makes, using Aliucord's own code. Your browser downloads the parts from Aliucord's servers, puts them together and signs the result with a key that's made on your device.</p>
+      <p>The startup crash fix is a changed <a href="https://github.com/Aliucord/LSPlant">LSPlant</a>, which is under the LGPL 3.0. Its <a href="https://github.com/yutaplug/Aliucord/tree/main/patcher/startup-fix">changes, build script and license</a> are on GitHub.</p>
     </details>
   </section>
 </main>
