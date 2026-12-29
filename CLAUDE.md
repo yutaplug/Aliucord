@@ -13,6 +13,7 @@ The plugins are in their own repo, [`yutaplugins`](https://github.com/yutaplug/y
 - `assets/js/fixes-beta.js`: the Fixes beta card and the form's beta checkbox. It reads the `fixes-beta` pre-release from GitHub's API and hides both while its notes list no unreleased changes, so a new beta needs no change here.
 - `_share/`: one small page per section, so a shared link gets its own preview (see `_config.yml`).
 - `_worker/`: the suggestions API.
+- `patcher/`: the Aliucord patcher (beta), a page of its own at `/Aliucord/patcher/` that makes an Aliucord APK in the visitor's browser. Plain JavaScript without build tools: `index.html`, `page.js` and `patcher.css` are the page, `patch-worker.js` builds the APK with the other files. It downloads Discord and Aliucord's parts from Aliucord's servers, so never put Discord's files, an APK or a signing key in this repo. The code is written from scratch: never copy the Manager's, which is under the OSL 3.0. After changing it, build an APK through the page before pushing.
 
 ## Rules
 

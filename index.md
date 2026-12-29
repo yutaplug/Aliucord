@@ -34,6 +34,8 @@
 ### How to install Aliucord
 Download the latest [Manager APK](https://github.com/Aliucord/Manager/releases/download/v1.3.0/aliucord-manager-v1.3.0.apk) and install it. Once installed, open it and grant all perms, then press "New install" and proceed with the installation.
 
+**Without the Manager (beta):** the [Aliucord patcher](patcher/) makes the Aliucord APK in your browser, on your phone or a computer. It's new and hasn't been tested on many phones yet, so use the Manager if it doesn't work for you.
+
 ### How to install plugins
 1. Join the [Aliucord Discord server](https://discord.gg/EsNDvBaHVU)
 2. Make sure you are using the Aliucord app

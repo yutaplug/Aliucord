@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aliucord patcher</title>
+  <meta name="description" content="Make an Aliucord APK in your browser, without the Manager app.">
+  <meta property="og:title" content="Aliucord patcher">
+  <meta property="og:description" content="Make an Aliucord APK in your browser, without the Manager app.">
+  <meta property="og:image" content="https://yutaplug.github.io/Aliucord/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#7C4DFF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+  <link rel="stylesheet" href="patcher.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+<main>
+  <a href="../">Aliucord documentation</a>
+  <h1><img src="../assets/favicon.svg" alt="">Aliucord patcher</h1>
+  <p>Makes an Aliucord APK right here in your browser, so you don't need the Manager app. Nothing you pick or make is uploaded.</p>
+  <p><strong>This is a beta.</strong> It hasn't been tested on many phones yet. If it doesn't work on yours, use the <a href="https://github.com/Aliucord/Manager/releases">Manager</a>.</p>
+  <p class="muted">Made by yutaplug, not by the Aliucord team. It downloads Discord and Aliucord's own parts from Aliucord's servers.</p>
+
+  <noscript><p class="error">This page needs JavaScript.</p></noscript>
+  <p id="unsupported" class="error" role="alert" hidden></p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>What do you want to do?</legend>
+      <div class="choices">
+        <label><input type="radio" name="kind" value="new" checked>
+          <span><strong>New install</strong>You don't have Aliucord yet, or you've uninstalled it.</span></label>
+        <label><input type="radio" name="kind" value="update">
+          <span><strong>Update</strong>You have Aliucord and want to stay logged in.</span></label>
+      </div>
+      <div id="old-part" hidden>
+        <label class="field"><span>The APK of the Aliucord you have, or its saved key</span>
+          <input id="old" type="file"></label>
+        <p id="old-status" class="muted" role="status"></p>
+        <details>
+          <summary>Where do I get that?</summary>
+          <p>If you made your Aliucord here, it's the APK you saved then, or the key. If the Manager made it, use an app that saves installed apps as APK files, or update with the Manager as before.</p>
+          <p>It has to be from the Aliucord that's installed now. Android only accepts an update that's signed with the same key, and that key is inside the APK.</p>
+          <p>Without it, uninstall Aliucord and pick "New install". You'll have to log in again, but your plugins and settings in the <code>Aliucord</code> folder stay.</p>
+        </details>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your phone</legend>
+      <div class="fields">
+        <label class="field"><span>Android version</span>
+          <select id="sdk">
+            <option value="">Choose…</option>
+            <option value="31">12 or newer</option>
+            <option value="30">11</option>
+            <option value="29">10</option>
+            <option value="28">9</option>
+            <option value="26">8</option>
+            <option value="24">7</option>
+          </select></label>
+        <label class="field"><span>Processor</span>
+          <select id="abi">
+            <option value="">Choose…</option>
+            <option value="arm64-v8a">64-bit ARM (most phones)</option>
+            <option value="armeabi-v7a">32-bit ARM (old or cheap phones)</option>
+            <option value="x86_64">64-bit x86 (WSA, emulators)</option>
+            <option value="x86">32-bit x86 (old emulators)</option>
+          </select></label>
+      </div>
+      <p id="phone-note" class="muted"></p>
+      <p id="abi-warning" class="error" role="status" hidden>This device has an x86 processor. An ARM Aliucord may install on it, but crashes when you open it.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Name and icon</legend>
+      <div class="look">
+        <div class="launcher" aria-hidden="true">
+          <svg id="icon" viewBox="0 0 108 108"><path fill="#fff" transform="translate(21 29) scale(.52)" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+          <span id="icon-name">Aliucord</span>
+        </div>
+        <div>
+          <label class="field"><span>App name</span>
+            <input id="app-name" value="Aliucord" maxlength="100" autocomplete="off"></label>
+          <p class="label" id="color-label" style="margin: 1rem 0 0">Icon color</p>
+          <div class="colors" role="radiogroup" aria-labelledby="color-label">
+            <label><input type="radio" name="icon" value="green" checked><i style="--dot: #00c853"></i>Aliucord</label>
+            <label><input type="radio" name="icon" value="original"><i style="--dot: #5865f2"></i>Discord</label>
+            <label><input type="radio" name="icon" value="own">My own <input id="color" type="color" value="#7c4dff" aria-label="My own icon color"></label>
+          </div>
+        </div>
+      </div>
+      <details id="package-part">
+        <summary>Package name</summary>
+        <label class="field"><span>Package name</span>
+          <input id="package" value="com.aliucord" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200"></label>
+        <p id="package-note" class="muted" style="margin-top: .6rem">Leave this as it is, unless you want a second Aliucord next to the one you have. That one needs another package name, like <code>com.aliucord.second</code>. Both use the same plugins and settings, so don't run them at the same time.</p>
+      </details>
+    </fieldset>
+
+    <div class="row">
+      <button id="make" class="button main" type="submit">Make the APK</button>
+      <p class="muted">Downloads about 118 MB and needs about 400 MB of free space.</p>
+    </div>
+  </form>
+
+  <p id="error" class="error" role="alert" style="margin-top: 1rem" hidden></p>
+
+  <section id="working" class="box" hidden>
+    <h2 id="step" tabindex="-1">Getting ready</h2>
+    <div class="bar" role="progressbar" aria-labelledby="step" aria-valuemin="0" aria-valuemax="100"><div id="filled"></div></div>
+    <div class="row">
+      <button id="cancel" class="button" type="button">Cancel</button>
+      <p class="muted">Keep this page open and in front until it's done.</p>
+    </div>
+  </section>
+
+  <section id="result" class="box" hidden>
+    <h2 id="result-title" tabindex="-1">Your Aliucord is ready</h2>
+    <div class="row" style="margin-bottom: 1.25rem">
+      <a id="save" class="button main">Save the APK</a>
+      <button id="again" class="button" type="button">Make another</button>
+    </div>
+    <ol>
+      <li id="save-step">Save the APK and open it on your phone. If Android asks, let your browser or file manager install apps.</li>
+      <li id="install-step"></li>
+      <li id="first-step">Open Aliucord and allow access to all files when it asks. It downloads the rest and restarts by itself.</li>
+    </ol>
+    <div class="key">
+      <h3>Keep this APK for the next update</h3>
+      <p>You'll need it, or just its key, to update without logging in again. Don't share either of them: the key inside lets anyone make a fake update for your Aliucord.</p>
+      <a id="save-key" class="button">Save only the key</a>
+    </div>
+  </section>
+
+  <section class="help" aria-label="Help">
+    <details>
+      <summary>Android says the app isn't installed</summary>
+      <ul>
+        <li><strong>You already have Aliucord:</strong> pick "Update" above, or uninstall it first. That also goes for one another Android user or work profile on the phone has.</li>
+        <li><strong>It isn't compatible with your phone:</strong> pick the other ARM processor above and make it again.</li>
+        <li><strong>There isn't enough space:</strong> free up about 500 MB.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Which processor does my phone have?</summary>
+      <p>Browsers on Android often don't say, so this page may only guess. Nearly every phone has 64-bit ARM, while WSA and emulators on a computer have x86. With a wrong pick, Android refuses to install it or it crashes when you open it.</p>
+    </details>
+    <details>
+      <summary>It installed, but crashes when I open it</summary>
+      <p>Check the processor first. If it was wrong, pick "Update" with the APK you just made and the right processor, then install the new one over it.</p>
+      <p>If the processor was right, open it a few more times. Aliucord sometimes crashes while opening, also when the Manager made it.</p>
+    </details>
+    <details>
+      <summary>Can I do this on a computer?</summary>
+      <p>Yes. Pick your phone's Android version and processor (64-bit x86 for WSA), then copy the APK to your phone and open it there.</p>
+    </details>
+    <details>
+      <summary>What's in the APK?</summary>
+      <p>Discord 126.21 with the same changes the Manager makes, using Aliucord's own code. Your browser downloads the parts from Aliucord's servers, puts them together and signs the result with a key that's made on your device.</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>
