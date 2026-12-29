@@ -173,7 +173,7 @@ async function run(options) {
   try {
     await clearDisk();
     const parts = await fetchParts(options.abi);
-    if (options.startupFix) await addStartupFix(parts, options.abi);
+    const leftOutFix = options.startupFix && !(await addStartupFix(parts, options.abi));
     parts.certificates = await fetchCertificates(options.sdk);
     const original = await Storage.create("original.apk");
     open.push(original);
@@ -189,7 +189,7 @@ async function run(options) {
     // Room for saving the new one
     await original.remove();
     const keyFile = new Blob([key.keystore], { type: "application/octet-stream" });
-    postMessage({ type: "done", file, keyFile, seconds: (performance.now() - startedAt) / 1000 });
+    postMessage({ type: "done", file, keyFile, leftOutFix, seconds: (performance.now() - startedAt) / 1000 });
   } catch (error) {
     for (const file of open) await file.remove().catch(() => {});
     giveFolderBack();

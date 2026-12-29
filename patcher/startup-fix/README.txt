@@ -1,7 +1,7 @@
 LSPlant with its startup crash fixed, for the Aliucord patcher
 
 The .so files are liblsplant.so for each processor, made for Aliuhook 1.1.4.
-They replace the ones in it when "Startup crash fix" is on.
+They replace the ones in it unless "Startup crash fix" is turned off.
 
 Source:  https://github.com/Aliucord/LSPlant (with its submodules), commit
          5a5d9302652f24fd1b4f00550fe85df1fe791d73 (6.4-aliucord.4), with the two

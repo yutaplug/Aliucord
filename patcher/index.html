@@ -12,8 +12,8 @@
   <meta name="theme-color" content="#7C4DFF">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/css/custom.css">
-  <link rel="stylesheet" href="patcher.css?v=2">
-  <script src="page.js?v=2" defer></script>
+  <link rel="stylesheet" href="patcher.css?v=3">
+  <script src="page.js?v=3" defer></script>
 </head>
 <body>
 <main>
@@ -103,8 +103,8 @@
     <fieldset>
       <legend>Experimental</legend>
       <div class="choices">
-        <label><input id="startup-fix" type="checkbox">
-          <span><strong>Startup crash fix</strong>For when Aliucord often crashes while it opens. It hasn't been tested on Android yet, so Aliucord may also not open at all with it. If so, make an update with this off.</span></label>
+        <label><input id="startup-fix" type="checkbox" checked>
+          <span><strong>Startup crash fix</strong>For a crash that can happen while Aliucord opens. It works in WSA, but hasn't been tested on phones yet. If Aliucord doesn't open with it, make an update with this off.</span></label>
       </div>
     </fieldset>
 
@@ -131,6 +131,7 @@
       <a id="save" class="button main">Save the APK</a>
       <button id="again" class="button" type="button">Make another</button>
     </div>
+    <p id="no-fix" class="muted" hidden>It's made without the startup crash fix, which doesn't fit the Aliuhook that Aliucord uses now.</p>
     <ol>
       <li id="save-step">Save the APK and open it on your phone. If Android asks, let your browser or file manager install apps.</li>
       <li id="install-step"></li>
@@ -159,7 +160,7 @@
     <details>
       <summary>It installed, but crashes when I open it</summary>
       <p>Check the processor first. If it was wrong, pick "Update" with the APK you just made and the right processor, then install the new one over it.</p>
-      <p>If the processor was right, open it a few more times. Aliucord sometimes crashes while opening, also when the Manager made it. If it happens a lot, make an update with "Startup crash fix" on, or off if you had it on.</p>
+      <p>If the processor was right, open it a few more times. Aliucord sometimes crashes while opening, also when the Manager made it. If it never opens, make an update with "Startup crash fix" off.</p>
     </details>
     <details>
       <summary>Can I do this on a computer?</summary>

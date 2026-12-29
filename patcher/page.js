@@ -126,8 +126,9 @@ const handlers = {
     showLook();
   },
 
-  done({ file, keyFile }) {
+  done({ file, keyFile, leftOutFix }) {
     setBusy("");
+    byId("no-fix").hidden = !leftOutFix;
     form.hidden = true;
     const name = byId("app-name").value.replace(/[^\w -]/g, "").trim() || "Aliucord";
     offer("save", file, `${name}.apk`);

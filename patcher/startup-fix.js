@@ -11,14 +11,14 @@ const FIXED_LIBRARIES = {
   "x86_64": "048df41ea47c2c196e709eba194bc8e9e81b7aeb7ff2affdcc3aa043cc3d71f8",
 };
 
+// False when Aliucord uses another Aliuhook by now: then the APK is made without
+// the fix, since it's on by default and nobody could make one otherwise.
 async function addStartupFix(parts, abi) {
-  if (parts.versions.aliuhook !== FIXED_ALIUHOOK) {
-    throw new Error(`The startup crash fix is only for Aliuhook ${FIXED_ALIUHOOK}, and Aliucord now uses ` +
-      `${parts.versions.aliuhook}. Turn the fix off and try again.`);
-  }
+  if (parts.versions.aliuhook !== FIXED_ALIUHOOK) return false;
   const library = await fetchBytes(`startup-fix/${abi}.so`);
   if (new Sha256().update(library).hex() !== FIXED_LIBRARIES[abi]) {
     throw new Error("The downloaded startup crash fix is damaged.");
   }
   parts.libraries.set(`lib/${abi}/liblsplant.so`, library);
+  return true;
 }
