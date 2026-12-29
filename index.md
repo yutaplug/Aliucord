@@ -310,7 +310,14 @@ If a feature isn't here, see the [Backports](/Aliucord/#backports) page in case 
 
 **How to get modern Discord interface (UI) in Aliucord**
 
-This is not really possible due to Aliucord using an old Discord version. However, there are two themes ([DiscordRN Dark](https://discord.com/channels/811255666990907402/824357609778708580/1396601756187885659) or [Discord Midnight theme](https://discord.com/channels/811255666990907402/824357609778708580/1400698799600570398)) that replicate the color & font of it (the UI itself is not possible to replicate). You can also turn on Newer icons in [Fixes](#fixes) and use BetterFontScale with 16.5 size.
+Aliucord uses an old Discord version, so it can't look exactly the same, but you can get close with [Fixes](#fixes). Turn these on in its settings:
+
+- **Modern layout** (Layout tab): newer Discord's look for the channel list, chat box, menus, profiles, activities and the bar at the bottom. Each one has its own switch. It's experimental, so some things may look wrong.
+- **Newer icons** (Layout tab): newer Discord's icons in the whole app. Needs a restart.
+- **New themes** (Backports tab): newer Discord's Light, Ash, Dark and Onyx themes, and the Nitro gradient ones. Pick one in Appearance.
+- **Square server icons**, **Newer forwarded messages** and **No gap above attachments** (Layout tab): smaller changes that also make it look newer.
+
+For newer Discord's font too, use the [DiscordRN Dark](https://discord.com/channels/811255666990907402/824357609778708580/1396601756187885659) or [Discord Midnight](https://discord.com/channels/811255666990907402/824357609778708580/1400698799600570398) theme, which also have their own colors, and BetterFontScale with 16.5 size.
 
 Alternatively, you can search for another modified Discord client that uses the new version instead of the old one [here](https://github.com/Discord-Client-Encyclopedia-Management/Discord3rdparties).
 
@@ -1136,7 +1143,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
 ### Can Aliucord be used with the new Discord UI?
 No. Aliucord can only be used with 126.21 Discord version and the devs won't update the base version to a newer one due to several reasons (a list can be found [here](/Aliucord/#old-ui)). This doesn't mean Aliucord is abandoned, it is still actively maintained and plugins are still being created and worked on, along with backports of features from new Discord. You can use [another client](https://github.com/Discord-Client-Encyclopedia-Management/Discord3rdparties) that uses the new version if you prefer it.
 
-Note: To make Aliucord the closest possible to new Discord, you can use [DiscordRN Dark](https://discord.com/channels/811255666990907402/824357609778708580/1396601756187885659) or [Discord Midnight theme](https://discord.com/channels/811255666990907402/824357609778708580/1400698799600570398) themes that replicate the color & font (the UI itself is not possible to replicate). You can also turn on Newer icons in [Fixes](#fixes) and use BetterFontScale with 16.5 size.
+Note: You can still make Aliucord look a lot like new Discord with [Fixes](#fixes): turn on **Modern layout**, **Newer icons** and **New themes** in its settings. See [New UI](#new-ui) for what each one does, and how to get the font too.
 
 ### What features from new Discord have been backported? and which ones are missing?
 See [this list](/Aliucord/#backports) for backported features and [this one](/Aliucord/#missing-features) for missing features.
