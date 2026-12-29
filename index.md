@@ -595,6 +595,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 
 - **GitHub updater:** updates Aliucord and your plugins straight from GitHub, so new versions show up right away, and fixes plugins asking to restart over and over. Replaces RawGitHubUpdater.
   - A popup at the top of the app lists updates: tap it to update, or swipe it away. After the restart it shows what changed.
+  - It checks on startup and every 12 hours after that. "Check again" in the Updater changes how often.
   - You can get a phone notification, turn the popups off, pause updates on mobile data, or ignore plugins you don't want updates for.
   - Tap an up-to-date plugin, or "What's new" on the Aliucord card, to see the changelog with release dates.
 - **Voice and video calls:** makes calls, voice channels, camera video and screen sharing work again, with the end-to-end encryption (DAVE) Discord now requires. Replaces DaveVoice. Don't use it together with Awoocord's VoiceE2EE.
@@ -602,6 +603,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Voice Changer:** higher, deeper, robot, radio and echo voices in the call controls, with a switch to hear yourself.
   - **Screen sharing:** pick Default, Performance or High Quality, and whether to share the app's audio (Android 10 and newer). "Advanced screen share quality" lists every resolution (480p to 1440p, or your screen's own) and frame rate (15, 30 or 60 FPS) instead.
   - **Pinch to zoom:** into a camera or screen share that fills the call screen (Android 7 and newer).
+  - **Swipe down to close the call screen:** you stay in the call. You can turn it off in the options.
   - **While you share your screen:** tap Show All Participants to see the others and watch their streams, without ending yours.
   - **Voice overlay:** its menu shows everyone in the call, with buttons to deafen and to share your screen. "Voice overlay buttons" in the options picks which buttons it has.
   - **Voice channel statuses:** show in the channel list and in calls. Tap the channel name at the top of a call to set one.
@@ -636,7 +638,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Emoji menu:** tapping an emoji in a message opens its menu right away, not up to half a second later or after other popups.
 - **Navigation bar color:** gives the bar with Android's back, home and recent apps buttons the color of the screen above it in dark themes, instead of a grey or bluish one. For Android 12 and later.
 - **Reaction width:** makes reactions only as wide as their number needs. Some had an empty space after it, left from a longer number on another message.
-- **Tablet layout:** on tablets and in big windows, the channel list stays open next to the chat, with your profile, friends, search, mentions and settings below it. Settings and the other pages open where the chat is, and the members button shows or hides the member list on the other side.
+- **Tablet layout:** on tablets held sideways and in big, wide windows, the channel list stays open next to the chat, with your profile, friends, search, mentions and settings below it. Settings and the other pages open where the chat is, and the members button shows or hides the member list on the other side.
 - **Side panels on wide screens:** on tablets, unfolded phones and in landscape, the chat no longer turns grey and its images dark while the channel list or member list is open next to it, and the bar with the tabs swipes in from the side with the channel list instead of moving up over the chat box.
 - **Age-restricted warning flash:** switching between servers no longer shows the age-restricted channel warning for a moment when you already agreed to it.
 - **Plugin menus:** fixes menus and popups from plugins doing nothing after you open and close another screen, like settings, search or an image.
@@ -676,7 +678,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Server security alerts:** AutoMod's raid alerts and security messages show what happened, instead of "null" or "Message could not be loaded." Moderators can pause invites and DMs and mark a raid as resolved from the alert.
 - **Display names in calls:** people in voice channels, calls and stages are shown by their display name when they have no server nickname, instead of their username, like everywhere else.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
-- **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it.
+- **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it. In servers you're in, the chat box no longer turns into "You must complete a few more steps" while the app starts.
 - **Emoji and sticker server icons:** scrolling the row of server icons at the bottom of the emoji and sticker pickers no longer closes the picker when your swipe is a bit slanted.
 - **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server. Tapping a server tag in the line above a reply jumps to the message, like the rest of the line.
 - **Policy updates screen:** the screen about Discord's updated terms and policies closes with one tap on Got it, instead of coming back until you tap the button many times.
@@ -917,6 +919,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Device status:** status dots show the device someone is on (a phone, a computer, a browser, a console or a VR headset) in their status's color. Replaces BetterStatusIndicators.
   - Options add a ring in the status's color around avatars, separately for the member list, DMs, friends list, chat, profiles, User Settings and the bottom bar. "Ring thickness" makes them thinner or thicker.
   - Options add icons for each of their devices next to names in the member list, DMs, friends list and profiles, with or without the status dot's.
+  - "Your theme's colors" (off) gives the icons and rings your theme's green, yellow and red. Works with Themes and Themer.
 - **View profile pictures:** tap the avatar (decorations included) or banner in someone's profile, or a server's icon or banner in its profile, to see it in full screen. Replaces ViewProfileImages.
 - **Favorite any emoji:** tap an emoji in a message to add it to your favorites, also when you're not in its server, and pick it in the chat box. It's sent as a link to the emoji's picture, which looks like a normal emoji to you with Fake emojis on. Doesn't work for reactions.
 - **Hide server banners:** profiles show the person's own banner instead of the banner they set for that server.
@@ -932,6 +935,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Unread while the chat is covered** (off): new messages in the open channel stay unread while you're in the channel list, the member list or another tab, until you go back to the chat.
   - **Clear the New messages line when sending** (off): sending a message takes away the red "New messages" line and that bar.
 - **Bluetooth call quality:** calls on Bluetooth headphones sound as good as music, instead of like a phone call. Your phone's own microphone is used then, not the one in the headphones. Wired earphones and the speaker keep working as they always did. Replaces FixBluetoothAudioQuality.
+- **Stay connected in the background:** Discord stays connected for 30 minutes, 2 hours or always after you leave it, so chats and unread messages are up to date when you come back. A silent notification shows while it does, with a button to disconnect. Experimental: it uses more battery and data, you look online while it's connected, and some phones' battery savers can still disconnect it.
 
 </details>
 
@@ -957,7 +961,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Modern profiles:** profiles look more like in newer Discord. Each part can be turned off:
   - **Under the name:** the badges in a row, and your mutual friends and servers, which you can tap to see who and which. An option shows the servers below the friends, each with their pictures.
   - **Status bubble:** the custom status is in a bubble next to the avatar. Tap your own to set or change it.
-  - **Buttons:** they're rounded, and one Call button asks if you want a voice or a video call.
+  - **Buttons:** they're rounded, and one Call button asks if you want a voice or a video call. The edit buttons on your own profile follow its colors, or your custom theme's accent color.
   - **Notes:** the note is one row that opens its own screen, where you save it with Save.
 
 Newer server settings (Backports) is listed there too.
@@ -977,6 +981,8 @@ Newer server settings (Backports) is listed there too.
 - **Hide call buttons:** hides the voice and video call buttons, with a switch for each place: the DM top bar, the DM member list, profiles and the friends list. Replaces HideCallButtons and LayoutController.
 - **Hide call logs:** hides the messages about ended and missed calls in DMs and group DMs. A call that's still going keeps its message, so you can join it.
 - **Hide moderation buttons:** hides Manage User, Timeout, Kick and Ban from profiles, and Remove From Group in group DMs, each with its own switch (all on). When nothing is left, the empty card goes too. Replaces HideModActions.
+- **Hide edit profile buttons:** hides the buttons to edit your main and per-server profile on your own profile. You can still edit them in User Settings.
+- **Emoji panel size:** changes the height of the chat box's emoji, GIF and sticker panel (by default to newer Discord's), and how many emojis are in a row, from 5 to 12.
 - **Bigger media picker:** makes the media picker (the + button by the chat box) cover half, two thirds or almost all of the screen, so you see more photos and files at once.
 - **Fixes in settings:** adds Fixes to the Aliucord section of User Settings, under Plugins, to open its settings in one tap. On by default.
 - **Changelog colors:** Fixes' changelog shows its groups, and the plugins a new option replaces, in color.
