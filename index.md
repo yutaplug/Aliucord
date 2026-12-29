@@ -653,7 +653,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - Search, sort, or filter by status or developer.
   - Plugins you don't need because a Fixes option that's on does the same are hidden (a switch shows them).
 - **Scroll position when loading older messages:** scrolling up in a long chat no longer jumps you down to messages you've already read when older messages load.
-- **Creating threads:** create threads whenever you have the permission, also in read-only channels, where the Create button was missing. Messages in threads follow the Send Messages in Threads permission, like Discord today.
+- **Creating threads:** create threads whenever you have the permission, also in read-only channels, where the Create button was missing, and posts in forums where answering in posts isn't allowed. Messages in threads follow the Send Messages in Threads permission, like Discord today.
 - **Plugin install buttons:** adds an Install button under plugin zips and GitHub links to them in chat. Only works in the Aliucord server's plugin channels, unless "Install plugins from anywhere" is on.
 - **Screen sharing prompt:** on Android 14 and newer, sharing your screen no longer asks "Share your screen with Aliucord?" again whenever you move around the app or turn your phone during the stream.
 - **View raw messages:** adds Copy Raw and View Raw to the message menu, to copy or see a message as it was typed. View Raw also shows its data as JSON. Either can be hidden. Replaces ViewRaw.
@@ -678,7 +678,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Keep the screen on during videos:** the screen no longer turns off while a video is playing, in the chat or in fullscreen. It turns off as usual once the video is paused or over, and GIFs don't keep it on. Replaces Caffeinate.
 - **Reply to welcome messages:** the menu of the messages shown when someone joins a server has Reply, and Swipe to reply works on them too.
 - **Names in system messages:** tap a name in the messages about people joining a server, being added to or leaving a group, boosts, pins, threads and channel changes to open their profile.
-- **Highlighting:** highlights all of a message at once, with its images and embeds, instead of only a part of it: when you press it, when you jump to it (like by tapping a reply), and while you're replying to it. Each has its own option.
+- **Highlighting:** highlights all of a message at once, with its images and embeds, instead of only a part of it: when you press it, when you jump to it (like by tapping a reply), while you're replying to it, and when it mentions you (server invites, stickers and gifts had no highlight). Each has its own option.
 - **Username changes:** changing your username or email works again instead of failing with a message asking you to update the app. It shows the captcha Discord asks for, like newer Discord.
 - **Turning on 2FA:** turning on two-factor authentication works again instead of failing with "You are unauthorized to perform this request". Other errors show what Discord actually said.
 - **Hold images for the message menu:** holding an image, video, file or an embed's picture in chat opens the message's menu, like holding the rest of the message.
@@ -695,9 +695,10 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Missing messages:** messages sent while the app was in the background are no longer missing when you open their channel, like from a notification.
 - **Flickering mentions in embeds:** roles, people and channels mentioned in an embed no longer turn into "deleted-role", "invalid-user" or "deleted-channel" for a moment, like when you react to a message to get a role.
 - **Blurry server icons:** server icons no longer turn blurry when you move servers around in the server list.
-- **Original file names:** files show and download with the name they were sent with, including spaces and characters like Japanese ones, instead of a name with those left out or replaced with _.
+- **Original file names:** files show and download with the name they were sent with, including spaces and characters like Japanese ones, instead of a name with those left out or replaced with _. Files you send keep their name too, instead of having ? for such characters.
 - **Spoilers in search and pins:** tapping a spoiler in search, pins or your mentions reveals it instead of jumping to the message.
 - **Search button on small screens:** the search button is above a server's channels on narrow phones too, instead of in the side menu in place of Threads.
+- **Saving your profile:** saving your avatar, banner or bio works when Discord asks for a captcha, by showing it, instead of failing.
 
 
 </details>
@@ -872,7 +873,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Paste GIFs into the chat box:** picking a GIF puts its link in the chat box instead of sending it right away, so you can add a message. The GIF picker stays open, or closes after picking (always, or only after a search) with the "After picking a GIF" option. Replaces AppendGifAsUrl.
 - **Silent typing:** others don't see "is typing..." while you type. Replaces BetterSilentTyping and BestSilentTyping.
   - "Keyboard button in the chat box" adds a button to turn it on and off, which can be see-through or hidden while you type.
-- **Show your own typing:** "is typing..." above the chat box shows you too, as others see it: not while Silent typing is on, and also when you type on another device. Works with CustomTypingIndicator.
+- **Show your own typing:** "is typing..." above the chat box shows you too, as others see it: not while Silent typing is on, and in servers also when you type on another device. Works with CustomTypingIndicator.
 - **No delete confirmation:** Delete Message in a message's menu deletes it right away, without asking if you're sure. Replaces 1ClickDelete.
 - **Hide blocked messages:** messages from people you blocked are hidden completely, instead of showing as "blocked messages" you can tap to see. Replaces HideBlockedMessages.
   - "Hide ignored messages too" (off) does the same for people you ignored in newer Discord.
