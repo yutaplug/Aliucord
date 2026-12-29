@@ -113,7 +113,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |-|-|
 |Quests|[ViewQuests](https://github.com/nyxiereal/AliucordPlugins/raw/builds/ViewQuests.zip) 🚧|
 |Summaries|[Summaries](https://github.com/MCausc78/RNSucks/raw/builds/Summaries.zip) 🚧|
-|Embed playing|[PlayEmbeds](https://github.com/yutaplug/yutaplugins/raw/builds/PlayEmbeds.zip)|
 |Nick command|[SlashNick](https://github.com/rushiiMachine/aliucord-plugins/raw/builds/SlashNick.zip)|
 |Webhooks|[EditWebhooks](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/EditWebhooks.zip)|
 |Delete embed|[DeleteEmbeds](https://github.com/c10udburst-discord/aliucord-plugins/raw/builds/DeleteEmbeds.zip)|
@@ -604,7 +603,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Screen sharing:** pick Default, Performance or High Quality, and whether to share the app's audio (Android 10 and newer). "Advanced screen share quality" lists every resolution (480p to 1440p, or your screen's own) and frame rate (15, 30 or 60 FPS) instead.
   - **Pinch to zoom:** into a camera or screen share that fills the call screen (Android 7 and newer).
   - **While you share your screen:** tap Show All Participants to see the others and watch their streams, without ending yours.
-  - **Voice overlay:** its menu shows everyone in the call, with buttons to deafen and to share your screen.
+  - **Voice overlay:** its menu shows everyone in the call, with buttons to deafen and to share your screen. "Voice overlay buttons" in the options picks which buttons it has.
   - **Voice channel statuses:** show in the channel list and in calls. Tap the channel name at the top of a call to set one.
   - **Microphone in calls:** choose what others hear you through: your phone's own microphone, a wired headset's or a USB one (Android 6 and newer). You can change it during a call.
   - **Off by default:** "Ask before turning on the camera", "Swipe up for voice settings", "Fill the screen when sideways", "Floating camera window" (a small window with someone's camera after you leave the call screen) and "Sync who you mute" (across your devices).
@@ -706,6 +705,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Spoilers in search and pins:** tapping a spoiler in search, pins or your mentions reveals it instead of jumping to the message.
 - **Search button on small screens:** the search button is above a server's channels on narrow phones too, instead of in the side menu in place of Threads.
 - **Saving your profile:** saving your avatar, banner or bio works when Discord asks for a captcha, by showing it, instead of failing.
+- **Play embeds:** YouTube, Twitch, TikTok, SoundCloud and Spotify embeds play in the chat instead of opening the browser, and so do videos from sites like fxtwitter. Spotify only has 30-second previews. Replaces PlayEmbeds, PlayableEmbeds and Fluff.
+  - "Replace the whole embed card" (off) plays videos in place of the whole embed, and "Rotate fullscreen to landscape" (off) turns the screen for landscape videos. "Don't pause other apps" (off) lets their music and videos go on.
 
 
 </details>
@@ -747,7 +748,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Floating player:** a small player for when the message isn't on screen. Tap it to go to the message, or drag it off the side to close it.
   - **Hold the time** to see the file's whole name, download it or copy its link.
   - **Long names:** options make them a bit smaller to fit ("Smaller text for long names"), or scroll them in the floating player.
-  - **Other options:** "Keep playing in the background", "Show position and length", "Circle on the seek bar", "Hide the download button" and "Old layout".
+  - **Other options:** "Keep playing in the background", controls in a notification while audio plays (off, with a seek bar on Android 10 and later), "Show position and length", "Circle on the seek bar", "Hide the download button" and "Old layout".
 - **Newer emojis:** adds the emojis from Emoji 13.1 to 17.0 (like 🫠 🫶 🥹 🩷) to the emoji picker and messages, with skin tones. Options choose the newer or older look of 🥺 and 🥹. Replaces NewEmojis.
 - **Forward messages:** adds Forward to the message menu, to send a message to one or more DMs, channels and threads, with an optional message. Star the ones you use most to keep them at the top. Replaces ForwardMessages.
   - "Go to the channel after forwarding" (off) opens where the message went.
@@ -846,6 +847,11 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Reaction popups:** a popup at the top of the screen shows when someone reacts to one of your messages while you use the app. Tap it to open the message. "Show for" can limit it to direct messages. Muted servers and channels don't show any. Replaces ReactionNotifier.
 - **Post and thread options:** the menu from holding a forum post gets more of newer Discord's options: react to the post without opening it, and follow, close, pin or delete it. Threads get Join, Close and Delete. You only see the ones you're allowed to use, and an option hides the emojis to react with.
 - **Follow announcement channels:** adds Follow to the menu from holding an announcement channel you can post in, to get its posts in a server of yours. In the ones you can't post in, Discord already has a Follow button at the bottom.
+- **Newer server settings:** a server's settings are sorted into the groups newer Discord has, and get an AutoMod page. You only see what you have permission for. It's in Modern layout too, with the same switch. More backported settings pages are coming soon.
+  - **AutoMod:** rules that block messages, send an alert to a channel or time members out by themselves, for words you choose, commonly flagged words, spam and mass mentions. Create, change, turn off and delete them, and pick roles and channels they skip.
+  - Community servers also get the rules for names in profiles and for raids.
+- **Profile privacy:** adds newer Discord's profile options to Privacy & Safety: who can see your full profile, and whether friends are told when you update it.
+- **™, © and ® as text:** they stay small text in messages instead of turning into emojis, like in newer Discord.
 - More backports coming soon...
 
 
@@ -906,8 +912,10 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers (with their threads and forum posts), as read. Replaces ReadAll and ReadAllButton.
 - **Install plugins from anywhere:** install plugin zips and links from any server, channel or DM, not only the Aliucord server's plugin channels: from the message and link menus, and with Plugin install buttons, which ask first for plugins nobody there has checked. Replaces PluginDownloaderEverywhere.
 - **Device status:** status dots show the device someone is on (a phone, a computer, a browser, a console or a VR headset) in their status's color. Replaces BetterStatusIndicators.
+  - Options add a ring in the status's color around avatars, separately for the member list, DMs, friends list, chat, profiles, User Settings and the bottom bar.
   - Options add icons for each of their devices next to names in the member list, DMs, friends list and profiles, with or without the status dot's.
 - **View profile pictures:** tap the avatar (decorations included) or banner in someone's profile, or a server's icon or banner in its profile, to see it in full screen. Replaces ViewProfileImages.
+- **Favorite any emoji:** tap an emoji in a message to add it to your favorites, also when you're not in its server, and pick it in the chat box. It's sent as a link to the emoji's picture, which looks like a normal emoji to you with Fake emojis on. Doesn't work for reactions.
 - **Hide server banners:** profiles show the person's own banner instead of the banner they set for that server.
 - **Always animate:** animated profile pictures play in chats, the member list, DMs and other lists, and animated server icons in the server list. Pick either or both. Uses more data and battery. Replaces AlwaysAnimate.
 - **Open the keyboard when replying:** replying to a message opens the keyboard, so you can start typing right away. Works with Swipe to reply too.
@@ -949,6 +957,13 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - **Buttons:** they're rounded, and one Call button asks if you want a voice or a video call.
   - **Notes:** the note is one row that opens its own screen, where you save it with Save.
 
+Newer server settings (Backports) is listed there too.
+
+**Cards** is one row too, and puts parts of the app on rounded cards. Some of the options in Modern layout are listed there as well.
+
+- **Fixes settings on cards:** each option in Fixes' settings is on a card of its own. Replaces Cards.
+- **Discord settings on cards:** each section of User Settings is on a card, also Aliucord's and plugins'. With Newer server settings on, a server's settings are on cards too. Replaces Cards.
+
 **The other options:**
 
 - **Hide gift button:** hides the Nitro gift button next to the chat box. Replaces LayoutController.
@@ -961,6 +976,7 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 - **Hide moderation buttons:** hides Manage User, Timeout, Kick and Ban from profiles, and Remove From Group in group DMs, each with its own switch (all on). When nothing is left, the empty card goes too. Replaces HideModActions.
 - **Bigger media picker:** makes the media picker (the + button by the chat box) cover half, two thirds or almost all of the screen, so you see more photos and files at once.
 - **Fixes in settings:** adds Fixes to the Aliucord section of User Settings, under Plugins, to open its settings in one tap. On by default.
+- **Changelog colors:** Fixes' changelog shows its groups, and the plugins a new option replaces, in color.
 - **Hide invite in member list:** hides the Invite members button at the top of a server's member list. Replaces LayoutController.
 - **Reactions sheet:** shows who reacted to a message in a sheet instead of a full screen, with a tab for each reaction. On by default. Replaces OpenProfileInReactions.
   - Tap someone to open their profile, or hold an emoji to see its details.
@@ -999,10 +1015,6 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
 
 ### CustomRPC
 Allows you to set a custom rich presence through plugin settings. Thanks to &lt;@477497542205243392&gt; for helping!
-
-### PlayEmbeds
-Plays video and audio embeds from anywhere (youtube, soundcloud, spotify, fxtwitter, etc.)
-Replaces PlayableEmbeds/Fluff.
 
 ### Shop
 Backports browsing Discord Shop collections and collectibles from User Settings.
@@ -1156,6 +1168,9 @@ Every Android app is signed with a signature by its developer. This way Android 
 
 ### Duckduckgo anti tracker / Other anti tracker says Aliucord contains trackers even though its supposed to block them
 Most of these apps simply check for the existence of tracking libraries inside the app. Aliucord still contains discords tracking libraries, removing them entirely would be virtually impossible. Instead, we simply disable them or patch them to do nothing. So while anti tracking apps still flag Aliucord, tracking is disabled as much as possible. The only tracking that is still enabled is essential for basic functionality, for instance Google firebase is required for notifications to work as that is how discord sends them to your phone.
+
+### Why does Aliucord crash several times when i open it?
+It's a bug in the part of Aliucord that lets plugins change the app, and it happens before plugins load, so no plugin can fix it. The [Aliucord patcher](patcher/) (beta) makes an Aliucord with an experimental fix for it. Pick "Update" there to stay logged in.
 
 ### Why is Aliucord starting so slowly?
 First reason is most likely MessageLogger plugin, this plugin has a database which can make your app slower if it gets big. To clear it go to the plugin settings and click both clear edited messages and deleted messages. If this didn't solve it or you don't even have the plugin installed, try clearing cache, app data or reinstalling Aliucord through the manager.
