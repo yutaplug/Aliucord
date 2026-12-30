@@ -643,6 +643,12 @@ pre code, .markdown-body pre code, .main-content pre code {
   color: inherit;
   overflow-wrap: normal;
 }
+/* Code blocks with a language: GitHub's theme gives them a white box and colors made for it. */
+.markdown-body .highlight pre { padding: 0; border: 0; background: transparent; }
+.highlight .p, .highlight .w { color: var(--text); }
+.highlight .nl { color: #d8c5ff; font-weight: normal; }
+.highlight .s2 { color: #a5d6a7; }
+.highlight .mi, .highlight .kc { color: #ffcb8b; }
 blockquote, .markdown-body blockquote {
   margin: 1.5rem 0;
   padding: 1rem 1.25rem;
@@ -673,6 +679,7 @@ img, .markdown-body img { max-width: 100%; height: auto; background: transparent
     font-size: 0.875rem;
   }
   table th, table td, .markdown-body table th, .markdown-body table td { padding: 0.75rem; }
+  table td code, .markdown-body table td code { overflow-wrap: anywhere; }
   details { padding: 0.9rem 1rem; }
   .doc-card { padding: 1rem 1.05rem; }
   .suggestion-images img { width: 96px; height: 96px; }
