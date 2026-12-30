@@ -6,7 +6,7 @@
 <script src="/Aliucord/assets/js/sections.js?v=4" defer></script>
 <script src="/Aliucord/assets/js/theme-search.js?v=2" defer></script>
 <script src="/Aliucord/assets/js/search.js?v=2" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=18" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=19" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
@@ -1443,7 +1443,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
     <input class="suggestion-file" id="suggestion-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
     <span class="suggestion-count" id="suggestion-count">0 / 2000</span>
   </div>
-  <p class="suggestion-hint">Add as many screenshots and log files (.txt or .log) as you need. Only the developer can open logs.</p>
+  <p class="suggestion-hint">Add as many screenshots and log files (.txt or .log) as you need, and one video of up to 25 MB. Only the developer can open logs.</p>
   <ul class="suggestion-previews" id="suggestion-previews"></ul>
   <div class="suggestion-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="suggestion-actions">

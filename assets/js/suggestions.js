@@ -9,7 +9,6 @@
   const MAX_TEXT = 2000;
   const MIN_TEXT = 5;
   const MAX_LOG_BYTES = 1_500_000; // after gzip, as the server stores it
-  const MAX_VIDEO_BYTES = 50_000_000;
   // Files go to the server a few at a time (it can't take many in one request).
   const BATCH_FILES = 5;
   const BATCH_BYTES = 3_000_000;
@@ -45,7 +44,7 @@
   // The sorting picked last, also on an earlier visit. It's the one used wherever the tab has it.
   let pickedSort = localStorage.getItem(SORT_KEY);
   let searchText = '';
-  let videosOn = false; // the server says whether it can store videos
+  let maxVideoBytes = 0; // from the server; 0 when it can't store videos
   let loadId = 0;
 
   function setStatus(element, message, tone) {
@@ -93,33 +92,40 @@
 
   /**
    * Sends a message or an edit ([data], with its text) to [path] with the first of its files ([parts]), then adds
-   * the others with PATCH editPath(response). onProgress(text) says how far it is. If some files couldn't be added
-   * after the message itself was saved, returns a text saying so (null when all went well).
+   * the others with PATCH editPath(response), and its video on its own after them. onProgress(text) says how far it
+   * is. If some files couldn't be added after the message itself was saved, returns a text saying so (null when all
+   * went well).
    */
   async function sendMessage(path, method, data, parts, editPath, onProgress) {
     const add = (form, batch) => batch.forEach(part => form.append(part.field, part.file, part.name));
-    const progress = done => onProgress(parts.some(part => part.field === 'videos')
-      ? 'Uploading the video…'
-      : parts.length > BATCH_FILES ? `Uploading files… ${done} of ${parts.length}` : 'Sending…');
+    const videos = parts.filter(part => part.field === 'videos');
+    const small = parts.filter(part => part.field !== 'videos');
+    const progress = done => onProgress(small.length > BATCH_FILES ? `Uploading files… ${done} of ${small.length}` : 'Sending…');
     const admin = Boolean(password);
-    const [first, ...others] = fileBatches(parts);
+    const [first, ...others] = fileBatches(small);
     progress(0);
     add(data, first);
     const response = await request(path, { method, admin, body: data });
     let done = first.length;
-    for (const batch of others) {
-      progress(done);
-      const more = new FormData();
-      more.append('text', data.get('text'));
-      more.append('continue', '1');
-      add(more, batch);
-      try {
+    try {
+      for (const batch of others) {
+        progress(done);
+        const more = new FormData();
+        more.append('text', data.get('text'));
+        more.append('continue', '1');
+        add(more, batch);
         await request(editPath(response), { method: 'PATCH', admin, body: more });
-      } catch (error) {
-        const missing = parts.length - done;
-        return `Saved, but ${missing} file${missing === 1 ? '' : 's'} couldn't be added: ${error.message} You can add them with Edit.`;
+        done += batch.length;
       }
-      done += batch.length;
+      for (const video of videos) {
+        onProgress('Uploading the video…');
+        // continue=1: part of a new message, so it isn't marked edited.
+        await request(`${editPath(response)}/videos${method === 'POST' ? '?continue=1' : ''}`, { method: 'POST', admin, body: video.file });
+        done++;
+      }
+    } catch (error) {
+      const missing = parts.length - done;
+      return `Saved, but ${missing} file${missing === 1 ? '' : 's'} couldn't be added: ${error.message} You can add ${missing === 1 ? 'it' : 'them'} with Edit.`;
     }
     return null;
   }
@@ -232,8 +238,8 @@
         report(`${file.name} isn't an MP4, WebM or MOV video.`);
         return;
       }
-      if (file.size > MAX_VIDEO_BYTES) {
-        report(`Videos can be up to ${MAX_VIDEO_BYTES / 1_000_000} MB. Try a shorter recording.`);
+      if (file.size > maxVideoBytes) {
+        report(`Videos can be up to ${maxVideoBytes / 1_000_000} MB. Try a shorter recording.`);
         return;
       }
       file.shownName = file.name;
@@ -272,7 +278,7 @@
       }));
       logButton.button.disabled = false;
       logButton.label.textContent = 'Attach logs';
-      videoButton.button.hidden = !videosOn && !videos.length;
+      videoButton.button.hidden = !maxVideoBytes;
       videoButton.button.disabled = false;
       videoButton.label.textContent = videos.length ? 'Replace video' : 'Add a video';
     }
@@ -396,6 +402,8 @@
       get parts() { return [...shots.parts, ...files.parts]; },
       addRemoved(data) {
         for (const [kind, ids] of Object.entries({ images: shots.removed, ...files.removed })) {
+          // A new video replaces the old one on the server, once it's there.
+          if (kind === 'videos' && files.parts.some(part => part.field === 'videos')) continue;
           ids.forEach(id => data.append(`remove_${kind}`, id));
         }
       },
@@ -878,6 +886,12 @@
         field.focus();
         return;
       }
+      // The video is sent after the reply, which can't be empty until then.
+      if (!text && files.parts.every(part => part.field === 'videos')) {
+        setStatus(status, 'Write something to go with the video.', 'error');
+        field.focus();
+        return;
+      }
       const data = new FormData();
       data.append('text', text);
       const name = nameInput ? nameInput.value.trim() : '';
@@ -1209,8 +1223,8 @@
         const items = page.items.filter(item => !seen.has(item.id) && seen.add(item.id)).map(renderSuggestion);
         if (first) list.replaceChildren(...items);
         else list.append(...items);
-        if (first && videosOn !== Boolean(page.videos)) {
-          videosOn = Boolean(page.videos);
+        if (first && maxVideoBytes !== (page.max_video_bytes ?? 0)) {
+          maxVideoBytes = page.max_video_bytes ?? 0;
           formFiles.refresh();
         }
         if (first) renderCounts(page.counts);

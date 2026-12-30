@@ -5,20 +5,22 @@
 //                              announcement: {"text", "updated_at"}, or null when there's none
 //   PATCH  /announcement       admin: JSON {"text": "..."} sets the announcement above the suggestions; an empty text removes it
 //   POST   /suggestions        multipart form: text, name (optional), beta ("1" if sent from the Fixes beta), images, logs,
-//                              videos (1), website (honeypot)
+//                              website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
-//   POST   /suggestions/<id>/replies  multipart form: text, name (optional), images, logs, videos (1), website (honeypot).
+//   POST   /suggestions/<id>/replies  multipart form: text, name (optional), images, logs, website (honeypot).
 //                              Anyone; with the Authorization password it's the site owner's reply
+//   POST   /suggestions/<id>/videos, /replies/<id>/videos  the video file itself as the body (admin or the message's sender):
+//                              becomes the message's video, instead of the one it had. ?continue=1 as below
 //   GET    /images/<id>        a screenshot
 //   GET    /logs/<id>          admin or log reader: a log file (text/plain, or application/gzip as the browser packed it)
-//   GET    /videos/<id>        a video (from R2; supports Range)
+//   GET    /videos/<id>        a video (from KV; supports Range)
 //   GET    /admin              204 if the Authorization password is right
 //   PATCH  /suggestions/<id>   JSON {"status": "open" | "tbd" | "done"} (admin; its sender can only send "done"), {"priority": "low" | "medium" | "high" | "urgent" | null}
 //                              (admin; null removes it), {"text": "..."} or {"beta": true | false} (admin or its sender),
 //                              or several of them;
 //                              or a multipart form (admin or its sender): text, beta ("1" or "0", unchanged without it),
-//                              images, logs and videos to add, and the
-//                              ids of those to remove (remove_images, remove_logs, remove_videos). A message has no limit
+//                              images and logs to add, and the
+//                              ids of files to remove (remove_images, remove_logs, remove_videos). A message has no limit
 //                              on files but one request does (MAX_REQUEST_FILES/BYTES), so the page adds the rest of a
 //                              new message's files this way, with continue=1, which doesn't mark it edited
 //   PATCH  /replies/<id>       JSON {"text": "..."} or the same form: its writer, or the site owner (who alone edits their own replies)
@@ -40,7 +42,7 @@ const PAGE_SIZE = 30;
 const HOUR = 60 * 60 * 1000;
 const MAX_NAME = 32;
 const VOTES_PER_HOUR = 100;
-const FILE_KINDS = ['images', 'logs', 'videos']; // each is a table and a form field
+const FILE_KINDS = ['images', 'logs', 'videos']; // each is a table, and what remove_ takes
 // For screenshots and logs in one request: D1 gets them as JSON, which takes many times their size of a Worker's 128 MB.
 const MAX_REQUEST_FILES = 10;
 const MAX_REQUEST_BYTES = 8_000_000;
@@ -49,8 +51,9 @@ const MAX_LOG_BYTES = 1_500_000; // as stored: the browser gzips logs first, so 
 const MAX_LOG_NAME = 100;
 const REPLIES_PER_HOUR = 10;
 const REPLIES_PER_DAY = 40;
-const MAX_VIDEOS = 1;
-const MAX_VIDEO_BYTES = 50_000_000; // stored in R2 (the MEDIA binding), not D1
+// Videos are in KV (the MEDIA binding), not D1: its free plan takes 25 MiB in one value and 1 GB in all.
+const MAX_VIDEO_BYTES = 25_000_000;
+const MAX_VIDEOS_TOTAL = 950_000_000;
 
 export default {
   async fetch(request, env) {
@@ -82,6 +85,10 @@ async function route(request, env) {
   if (resource === 'suggestions' && id && action === 'replies' && method === 'POST') {
     const suggestionId = parseId(id);
     return suggestionId ? addReply(request, env, suggestionId) : notFound();
+  }
+  if ((resource === 'suggestions' || resource === 'replies') && id && action === 'videos' && method === 'POST') {
+    const messageId = parseId(id);
+    return messageId ? addVideo(request, url, env, resource, messageId) : notFound();
   }
   if (action) return notFound();
 
@@ -245,7 +252,7 @@ async function listSuggestions(request, url, env) {
     next: rows.length <= PAGE_SIZE ? null : byOffset ? offset + PAGE_SIZE : items[items.length - 1].id,
     counts,
     ...(announcement && { announcement: announcement.results[0] ?? null }),
-    videos: Boolean(env.MEDIA), // whether videos can be sent (they need the R2 bucket)
+    max_video_bytes: env.MEDIA ? MAX_VIDEO_BYTES : 0, // 0 when videos can't be sent
   }, 200, { 'Cache-Control': 'no-store' });
 }
 
@@ -270,26 +277,18 @@ async function createSuggestion(request, env) {
   if (text.length < MIN_TEXT) return json({ error: `Write at least ${MIN_TEXT} characters.` }, 400);
   if (text.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters.` }, 400);
 
-  const attachments = await readAttachments(form, env);
+  const attachments = await readAttachments(form);
   if (attachments.error) return attachments.error;
 
   const now = Date.now();
-
-  const videos = await storeVideos(env, attachments.videos);
-  if (videos.error) return videos.error;
-  // One transaction, so a suggestion is never saved without its screenshots, logs and videos.
+  // One transaction, so a suggestion is never saved without its screenshots and logs.
   const newest = '(SELECT MAX(id) FROM suggestions)';
-  try {
-    const [inserted] = await env.DB.batch([
-      env.DB.prepare("INSERT INTO suggestions (text, name, beta, status, created_at, sender) VALUES (?, ?, ?, 'open', ?, ?) RETURNING id")
-        .bind(text, name || null, form.get('beta') === '1' ? 1 : 0, now, sender),
-      ...attachmentRows(env, newest, null, attachments, videos.stored, now),
-    ]);
-    return json({ id: inserted.results[0].id }, 201);
-  } catch (error) {
-    await removeVideos(env, videos.stored.map(video => video.key));
-    throw error;
-  }
+  const [inserted] = await env.DB.batch([
+    env.DB.prepare("INSERT INTO suggestions (text, name, beta, status, created_at, sender) VALUES (?, ?, ?, 'open', ?, ?) RETURNING id")
+      .bind(text, name || null, form.get('beta') === '1' ? 1 : 0, now, sender),
+    ...attachmentRows(env, newest, null, attachments, now),
+  ]);
+  return json({ id: inserted.results[0].id }, 201);
 }
 
 async function addReply(request, env, id) {
@@ -323,26 +322,19 @@ async function addReply(request, env, id) {
   const name = admin ? '' : cleanName(form.get('name'));
   if ([...name].length > MAX_NAME) return json({ error: `Keep your name under ${MAX_NAME} characters.` }, 400);
   if (text.length > MAX_TEXT) return json({ error: `Keep the reply under ${MAX_TEXT} characters.` }, 400);
-  const attachments = await readAttachments(form, env);
+  const attachments = await readAttachments(form);
   if (attachments.error) return attachments.error;
-  if (!text && !attachments.images.length && !attachments.logs.length && !attachments.videos.length) {
+  if (!text && !attachments.images.length && !attachments.logs.length) {
     return json({ error: 'Write a reply or attach a file.' }, 400);
   }
 
-  const videos = await storeVideos(env, attachments.videos);
-  if (videos.error) return videos.error;
   const newest = '(SELECT MAX(id) FROM replies)';
-  try {
-    const [inserted] = await env.DB.batch([
-      env.DB.prepare('INSERT INTO replies (suggestion_id, from_owner, sender, name, text, created_at) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
-        .bind(id, admin ? 1 : 0, sender, name || null, text, now),
-      ...attachmentRows(env, String(id), newest, attachments, videos.stored, now),
-    ]);
-    return json({ id: inserted.results[0].id }, 201);
-  } catch (error) {
-    await removeVideos(env, videos.stored.map(video => video.key));
-    throw error;
-  }
+  const [inserted] = await env.DB.batch([
+    env.DB.prepare('INSERT INTO replies (suggestion_id, from_owner, sender, name, text, created_at) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
+      .bind(id, admin ? 1 : 0, sender, name || null, text, now),
+    ...attachmentRows(env, String(id), newest, attachments, now),
+  ]);
+  return json({ id: inserted.results[0].id }, 201);
 }
 
 /** A name as shown: one line, without control or invisible formatting characters, spaces collapsed. */
@@ -350,8 +342,8 @@ function cleanName(raw) {
   return String(raw ?? '').replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ').replace(/\p{Cf}/gu, '').replace(/\s+/g, ' ').trim();
 }
 
-/** The screenshots, logs and videos in a form, checked, or { error } with the response to send. */
-async function readAttachments(form, env) {
+/** The screenshots and logs in a form, checked, or { error } with the response to send. */
+async function readAttachments(form) {
   const imageFiles = form.getAll('images').filter(file => typeof file === 'object' && file.size > 0);
   const logFiles = form.getAll('logs').filter(file => typeof file === 'object' && file.size > 0);
   const bytes = [...imageFiles, ...logFiles].reduce((sum, file) => sum + file.size, 0);
@@ -378,52 +370,75 @@ async function readAttachments(form, env) {
     logs.push({ name: logName(file.name), type: gzip ? 'application/gzip' : 'text/plain', data });
   }
 
-  const videoFiles = form.getAll('videos').filter(file => typeof file === 'object' && file.size > 0);
-  if (videoFiles.length && !env.MEDIA) return { error: json({ error: "Videos can't be sent yet." }, 400) };
-  if (videoFiles.length > MAX_VIDEOS) return { error: json({ error: `Attach at most ${MAX_VIDEOS} video.` }, 400) };
-  const videos = [];
-  for (const file of videoFiles) {
-    if (file.size > MAX_VIDEO_BYTES) {
-      return { error: json({ error: `Videos can be up to ${MAX_VIDEO_BYTES / 1_000_000} MB.` }, 400) };
-    }
-    const type = videoType(new Uint8Array(await file.slice(0, 16).arrayBuffer()));
-    if (!type) return { error: json({ error: 'Videos must be MP4, WebM or MOV files.' }, 400) };
-    videos.push({ file, type });
-  }
-  return { images, logs, videos };
+  return { images, logs };
 }
 
-/** Puts [videos] in R2 under new keys. { stored: [{ key, type, size }] }, or { error } if one couldn't be saved. */
-async function storeVideos(env, videos) {
-  const stored = [];
-  for (const video of videos) {
-    const key = `videos/${crypto.randomUUID()}`;
-    try {
-      await env.MEDIA.put(key, video.file.stream(), { httpMetadata: { contentType: video.type } });
-    } catch (error) {
-      console.error(error);
-      await removeVideos(env, stored.map(entry => entry.key));
-      return { error: json({ error: "The video couldn't be saved. Try again." }, 500) };
-    }
-    stored.push({ key, type: video.type, size: video.file.size });
+/**
+ * Saves the request's body as the video of the message with [id] ([kind]: suggestions or replies), replacing the one it
+ * had. It comes on its own instead of in the message's form, because reading a form this large takes a Worker too long.
+ */
+async function addVideo(request, url, env, kind, id) {
+  if (!env.MEDIA) return json({ error: "Videos can't be sent yet." }, 400);
+  const row = await env.DB.prepare(kind === 'replies'
+    ? 'SELECT suggestion_id, from_owner, sender, created_at FROM replies WHERE id = ?'
+    : 'SELECT id AS suggestion_id, 0 AS from_owner, sender, created_at FROM suggestions WHERE id = ?').bind(id).first();
+  if (!row) return notFound();
+  if (!(await isAdmin(request, env)) && (row.from_owner || !(await mayEdit(request, env, row.sender)))) {
+    return json({ error: 'You can only add a video to your own messages.' }, 403);
   }
-  return { stored };
+  const tooLarge = () => json({ error: `Videos can be up to ${MAX_VIDEO_BYTES / 1_000_000} MB.` }, 400);
+  if (Number(request.headers.get('Content-Length')) > MAX_VIDEO_BYTES) return tooLarge();
+  const data = await request.arrayBuffer();
+  if (data.byteLength > MAX_VIDEO_BYTES) return tooLarge();
+  const type = videoType(new Uint8Array(data, 0, Math.min(16, data.byteLength)));
+  if (!type) return json({ error: 'Videos must be MP4, WebM or MOV files.' }, 400);
+
+  const owner = kind === 'replies' ? 'reply_id = ?1' : 'suggestion_id = ?1 AND reply_id IS NULL';
+  const [{ results: old }, { results: [{ total }] }] = await env.DB.batch([
+    env.DB.prepare(`SELECT id, key, size FROM videos WHERE ${owner}`).bind(id),
+    env.DB.prepare('SELECT COALESCE(SUM(size), 0) AS total FROM videos'),
+  ]);
+  if (total - old.reduce((sum, video) => sum + video.size, 0) + data.byteLength > MAX_VIDEOS_TOTAL) {
+    return json({ error: "There's no space left for videos right now." }, 507);
+  }
+  const now = Date.now();
+  const key = `videos/${crypto.randomUUID()}`;
+  try {
+    await env.MEDIA.put(key, data);
+  } catch (error) {
+    console.error(error);
+    return json({ error: "The video couldn't be saved. Try again later." }, 500);
+  }
+  const isNew = url.searchParams.get('continue') === '1' && now - row.created_at < CONTINUE_TIME;
+  try {
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM videos WHERE id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(old.map(video => video.id))),
+      env.DB.prepare('INSERT INTO videos (suggestion_id, reply_id, key, type, size, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+        .bind(row.suggestion_id, kind === 'replies' ? id : null, key, type, data.byteLength, now),
+      ...(isNew ? [] : [env.DB.prepare(`UPDATE ${kind} SET edited_at = ? WHERE id = ?`).bind(now, id)]),
+    ]);
+  } catch (error) {
+    await removeVideos(env, [key]);
+    throw error;
+  }
+  await removeVideos(env, old.map(video => video.key));
+  return new Response(null, { status: 204 });
 }
 
 async function removeVideos(env, keys) {
   if (!keys.length || !env.MEDIA) return;
   try {
-    await env.MEDIA.delete(keys);
+    await Promise.all(keys.map(key => env.MEDIA.delete(key)));
   } catch (error) {
     console.error(error);
   }
 }
 
 /**
- * The rows for a message's screenshots and logs (from readAttachments) and [videos] (as stored in R2).
+ * The rows for a message's screenshots and logs (from readAttachments).
  * [suggestion] and [reply] are SQL values (a number or a subquery).
  */
-function attachmentRows(env, suggestion, reply, { images, logs }, videos, now) {
+function attachmentRows(env, suggestion, reply, { images, logs }, now) {
   const replyValue = reply ?? 'NULL';
   return [
     ...images.map(image => env.DB
@@ -432,9 +447,6 @@ function attachmentRows(env, suggestion, reply, { images, logs }, videos, now) {
     ...logs.map(log => env.DB
       .prepare(`INSERT INTO logs (suggestion_id, reply_id, name, type, data, created_at) VALUES (${suggestion}, ${replyValue}, ?, ?, ?, ?)`)
       .bind(log.name, log.type, log.data, now)),
-    ...videos.map(video => env.DB
-      .prepare(`INSERT INTO videos (suggestion_id, reply_id, key, type, size, created_at) VALUES (${suggestion}, ${replyValue}, ?, ?, ?, ?)`)
-      .bind(video.key, video.type, video.size, now)),
   ];
 }
 
@@ -465,7 +477,7 @@ async function readEdit(request) {
  * is the SQL condition for the files of the message with [id], so only its own can be removed.
  */
 async function readFileChanges(form, env, owner, id) {
-  const added = form ? await readAttachments(form, env) : { images: [], logs: [], videos: [] };
+  const added = form ? await readAttachments(form) : { images: [], logs: [] };
   if (added.error) return added;
   const removed = {};
   for (const kind of FILE_KINDS) {
@@ -475,12 +487,9 @@ async function readFileChanges(form, env, owner, id) {
     `(SELECT COUNT(*) FROM ${kind} WHERE ${owner}) AS ${kind},` +
     ` (SELECT COUNT(*) FROM ${kind} WHERE ${owner} AND id IN (SELECT value FROM json_each(?${index + 2}))) AS removed_${kind}`)
     .join(', ')).bind(id, ...FILE_KINDS.map(kind => removed[kind])).first();
-  if (added.videos.length && counts.videos - counts.removed_videos + added.videos.length > MAX_VIDEOS) {
-    return { error: json({ error: `A message can have at most ${MAX_VIDEOS} video.` }, 400) };
-  }
   const total = of => FILE_KINDS.reduce((sum, kind) => sum + of(kind), 0);
   const removedCount = total(kind => counts['removed_' + kind]);
-  const addedCount = total(kind => added[kind].length);
+  const addedCount = added.images.length + added.logs.length;
   return { added, removed, addedCount, removedCount, left: total(kind => counts[kind]) - removedCount + addedCount, owner, id };
 }
 
@@ -492,11 +501,10 @@ function isEdit(form, row, text, files, now) {
 
 /**
  * Runs [update] (statements) and the changes to the message's [files] (from readFileChanges, or null) in one
- * transaction. Returns a response if a video couldn't be saved, otherwise null.
+ * transaction.
  */
 async function saveEdit(env, update, suggestion, reply, files, now) {
   const statements = [...update];
-  let videos = { stored: [] };
   let oldVideos = [];
   if (files?.removedCount) {
     const which = kind => `${kind} WHERE ${files.owner} AND id IN (SELECT value FROM json_each(?2))`;
@@ -504,19 +512,11 @@ async function saveEdit(env, update, suggestion, reply, files, now) {
     statements.push(...FILE_KINDS.map(kind => env.DB.prepare('DELETE FROM ' + which(kind)).bind(files.id, files.removed[kind])));
   }
   if (files?.addedCount) {
-    videos = await storeVideos(env, files.added.videos);
-    if (videos.error) return videos.error;
-    statements.push(...attachmentRows(env, String(suggestion), reply && String(reply), files.added, videos.stored, now));
+    statements.push(...attachmentRows(env, String(suggestion), reply && String(reply), files.added, now));
   }
-  if (!statements.length) return null;
-  try {
-    await env.DB.batch(statements);
-  } catch (error) {
-    await removeVideos(env, videos.stored.map(video => video.key));
-    throw error;
-  }
+  if (!statements.length) return;
+  await env.DB.batch(statements);
   await removeVideos(env, oldVideos.map(video => video.key));
-  return null;
 }
 
 async function updateSuggestion(request, env, id) {
@@ -572,7 +572,8 @@ async function updateSuggestion(request, env, id) {
   const update = sets.length
     ? [env.DB.prepare(`UPDATE suggestions SET ${sets.join(', ')} WHERE id = ?`).bind(...args, id)]
     : [];
-  return (await saveEdit(env, update, id, null, files, now)) ?? new Response(null, { status: 204 });
+  await saveEdit(env, update, id, null, files, now);
+  return new Response(null, { status: 204 });
 }
 
 async function editReply(request, env, id) {
@@ -596,7 +597,8 @@ async function editReply(request, env, id) {
   const update = isEdit(form, row, text, files, now)
     ? [env.DB.prepare('UPDATE replies SET text = ?, edited_at = ? WHERE id = ?').bind(text, now, id)]
     : [];
-  return (await saveEdit(env, update, row.suggestion_id, id, files, now)) ?? new Response(null, { status: 204 });
+  await saveEdit(env, update, row.suggestion_id, id, files, now);
+  return new Response(null, { status: 204 });
 }
 
 /**
@@ -665,7 +667,7 @@ async function deleteSuggestion(request, url, env, id) {
   const refused = admin ? null : await refuseOthers(request, env, row.sender, 'delete it');
   if (refused) return refused;
   if (ban) return json({ deleted: await banSender(env, row.sender) });
-  // R2 holds the videos, so they're removed there too.
+  // KV holds the videos, so they're removed there too.
   const { results: videoRows } = await env.DB.prepare('SELECT key FROM videos WHERE suggestion_id = ?').bind(id).all();
   await env.DB.batch([
     ...['images', 'logs', 'videos', 'replies', 'votes'].map(table =>
@@ -743,7 +745,7 @@ async function getLog(env, id) {
   });
 }
 
-/** A video from R2, with Range support so players can seek. */
+/** A video from KV, with Range support so players can seek. */
 async function getVideo(request, env, id) {
   const row = await env.DB.prepare('SELECT key, type, size FROM videos WHERE id = ?').bind(id).first();
   if (!row || !env.MEDIA) return notFound();
@@ -751,8 +753,11 @@ async function getVideo(request, env, id) {
   if (range === false) {
     return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${row.size}` } });
   }
-  const object = await env.MEDIA.get(row.key, range ? { range: { offset: range.start, length: range.end - range.start + 1 } } : {});
-  if (!object) return notFound();
+  // KV only gives whole values: a part is cut from it here.
+  const whole = !range || (range.start === 0 && range.end === row.size - 1);
+  const data = await env.MEDIA.get(row.key, { type: whole ? 'stream' : 'arrayBuffer', cacheTtl: 24 * 60 * 60 });
+  if (!data) return notFound();
+  const body = whole ? data.pipeThrough(new FixedLengthStream(row.size)) : new Uint8Array(data, range.start, range.end - range.start + 1);
   const headers = {
     'Content-Type': row.type,
     'Accept-Ranges': 'bytes',
@@ -760,8 +765,8 @@ async function getVideo(request, env, id) {
     'X-Content-Type-Options': 'nosniff',
     'Content-Security-Policy': "default-src 'none'",
   };
-  if (!range) return new Response(object.body, { headers: { ...headers, 'Content-Length': String(row.size) } });
-  return new Response(object.body, {
+  if (!range) return new Response(body, { headers: { ...headers, 'Content-Length': String(row.size) } });
+  return new Response(body, {
     status: 206,
     headers: {
       ...headers,

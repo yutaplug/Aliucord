@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS logs (
 );
 CREATE INDEX IF NOT EXISTS logs_suggestion ON logs (suggestion_id);
 
--- Videos sent with a suggestion or a reply. The file itself is in R2 (the MEDIA bucket) under key.
+-- Videos sent with a suggestion or a reply. The file itself is in KV (the MEDIA namespace) under key.
 CREATE TABLE IF NOT EXISTS videos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   suggestion_id INTEGER NOT NULL REFERENCES suggestions (id) ON DELETE CASCADE,
