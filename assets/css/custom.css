@@ -229,6 +229,23 @@ a:focus-visible, summary:focus-visible {
   border-left: 3px solid var(--accent);
   background: linear-gradient(135deg, #231c3a, #161a25 70%);
 }
+/* A one-line tip that links to another topic */
+.tip-card {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid #b5a0ff40;
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #231c3a, #161a25 70%);
+}
+.tip-card > strong:first-child {
+  margin-right: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #4b3a78;
+  color: #fff;
+  font-size: 0.75rem;
+}
 .doc-callout > h3:first-child,
 .markdown-body .doc-callout > h3:first-child {
   margin: 0;

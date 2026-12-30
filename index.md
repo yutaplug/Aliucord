@@ -1,6 +1,6 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-33">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-34">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=4" defer></script>
 <script src="/Aliucord/assets/js/theme-search.js?v=2" defer></script>
@@ -83,6 +83,8 @@ If you already have the plugin `.zip`, just follow two last steps.
 6. Go to Themes plugin settings and enable the theme along with the required transparency
 
 If parts of the app aren't themed or still look like the old theme (often after switching from the Themer plugin), force stop the app and clear its cache: hold the Aliucord app icon, tap App info, then Force stop, and Storage > Clear cache. Your themes and settings are kept.
+
+<p class="tip-card"><strong>Tip</strong> Want your own background, font or colors? See <a href="#making-themes">Making themes</a>.</p>
 
 # Backports
 
@@ -358,6 +360,8 @@ Alternatively, you can search for another modified Discord client that uses the 
 # <span id="theming"></span>Making themes {#making-themes}
 
 How to set your own background and font, and everything a theme can change. This is written for the [Themes](#themes) plugin. Themes made for the old Themer plugin work in it too, and most of this page also goes for Themer. Where Themes can do more, it says **Themes only**.
+
+<p class="tip-card"><strong>Tip</strong> Only want to use a theme someone else made? See <a href="#how-to-install-themes">how to install themes</a>.</p>
 
 **If the theme you are using doesn't work for you, you are likely not using the right transparency mode**
 
