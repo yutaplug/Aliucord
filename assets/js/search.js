@@ -43,8 +43,8 @@
       let topic = '';
       let anchor = title.id;
       panel.querySelectorAll('h1, h2, h3, h4, summary, p, li, tbody tr, pre').forEach(element => {
-        // Suggestions load later and have a search of their own.
-        if (element.closest('form, .suggestion-browser, [hidden]:not(.documentation-section)')) return;
+        // Suggestions load later and have a search of their own. The topic buttons only repeat the headings.
+        if (element.closest('form, .suggestion-browser, .theme-topics, [hidden]:not(.documentation-section)')) return;
         if (/^H[1-4]$/.test(element.tagName)) {
           if (element !== title) topic = tidy(element.textContent);
           if (element.id) anchor = element.id;

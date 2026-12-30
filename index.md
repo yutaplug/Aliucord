@@ -1,11 +1,11 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-36">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-37">
 <script src="/Aliucord/assets/js/accent.js?v=1"></script>
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=4" defer></script>
 <script src="/Aliucord/assets/js/theme-search.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/search.js?v=2" defer></script>
+<script src="/Aliucord/assets/js/search.js?v=3" defer></script>
 <script src="/Aliucord/assets/js/suggestions.js?v=19" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
@@ -360,31 +360,31 @@ Alternatively, you can search for another modified Discord client that uses the 
 
 # <span id="theming"></span>Making themes {#making-themes}
 
-<nav class="section-selector theme-topics" aria-label="Making themes topics">
-  <span class="section-selector-label">Background and font</span>
-  <div class="section-links">
+<nav class="theme-topics" aria-label="Making themes topics">
+  <details name="theme-topics">
+    <summary>Background and font</summary>
     <a href="#how-to-set-a-custom-background">Custom background</a>
     <a href="#how-to-set-a-custom-font">Custom font</a>
     <a href="#why-does-my-background-image-not-work">Background not working</a>
     <a href="#how-to-make-the-background-work-with-full-transparency">Full transparency</a>
-  </div>
-  <span class="section-selector-label">Start a theme</span>
-  <div class="section-links">
+  </details>
+  <details name="theme-topics">
+    <summary>Start a theme</summary>
     <a href="#first-theme">Your first theme</a>
     <a href="#theme-file">The theme file</a>
     <a href="#color-formats">How to write a color</a>
-  </div>
-  <span class="section-selector-label">Parts of a theme</span>
-  <div class="section-links">
+  </details>
+  <details name="theme-topics">
+    <summary>Parts of a theme</summary>
     <a href="#theme-manifest">Manifest</a>
     <a href="#theme-background">Background picture</a>
     <a href="#theme-links">Links and files</a>
     <a href="#theme-fonts">Fonts</a>
     <a href="#theme-sounds">Sounds</a>
     <a href="#theme-icons">Icons</a>
-  </div>
-  <span class="section-selector-label">Colors</span>
-  <div class="section-links">
+  </details>
+  <details name="theme-topics">
+    <summary>Colors</summary>
     <a href="#simple-colors">Simple colors</a>
     <a href="#theme-colors-backgrounds">Backgrounds</a>
     <a href="#theme-colors-text">Text and icons</a>
@@ -392,13 +392,13 @@ Alternatively, you can search for another modified Discord client that uses the 
     <a href="#theme-colors-other">Spoilers and status</a>
     <a href="#theme-colors-light">Light theme</a>
     <a href="#drawable-tints">Drawable tints</a>
-  </div>
-  <span class="section-selector-label">Use and share</span>
-  <div class="section-links">
+  </details>
+  <details name="theme-topics">
+    <summary>Use and share</summary>
     <a href="#theme-layers">More than one theme</a>
     <a href="#sharing-themes">Sharing your theme</a>
     <a href="#theme-problems">Something doesn't change</a>
-  </div>
+  </details>
 </nav>
 
 How to set your own background and font, and everything a theme can change. This is written for the [Themes](#themes) plugin. Themes made for the old Themer plugin work in it too, and most of this page also goes for Themer. Where Themes can do more, it says **Themes only**.

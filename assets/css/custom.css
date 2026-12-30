@@ -206,13 +206,6 @@ a:focus-visible, summary:focus-visible {
   background: var(--tint-active);
   border-color: var(--accent);
 }
-/* The topics of Making themes, a row for each group */
-.theme-topics { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.75rem 1.25rem; margin-top: 0; }
-.theme-topics .section-selector-label { margin: 0.4rem 0 0; }
-@media (max-width: 640px) {
-  .theme-topics { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 0.9rem 1rem; }
-  .theme-topics .section-selector-label:first-child { margin-top: 0; }
-}
 /* Something new that people should notice; it opens a page of its own */
 .section-links a.featured { color: #fff; background: var(--accent-strong); border-color: var(--accent-strong-border); font-weight: 600; }
 .section-links a.featured:hover { background: var(--accent-strong-hover); border-color: var(--accent); }
@@ -305,6 +298,28 @@ a:focus-visible, summary:focus-visible {
   border-left: 3px solid var(--accent);
   background: linear-gradient(135deg, var(--tint-card), #161a25 70%);
 }
+/* The topics of Making themes: a row for each group, which opens to its topics */
+.theme-topics { margin: 0 0 1.75rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.theme-topics details { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.theme-topics details + details { border-top: 1px solid var(--border); }
+.theme-topics summary, .theme-topics a { display: block; padding: 0.6rem 1.25rem; }
+.theme-topics details[open] > summary { margin: 0; padding-bottom: 0.6rem; border: 0; }
+.theme-topics summary { display: flex; align-items: center; justify-content: space-between; list-style: none; }
+.theme-topics summary::-webkit-details-marker { display: none; }
+.theme-topics summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.2rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.12rem) rotate(45deg);
+}
+.theme-topics details[open] > summary::after { transform: translateY(0.12rem) rotate(225deg); }
+.theme-topics a { padding-left: 2.25rem; color: var(--text); font-size: 0.95rem; }
+.theme-topics a:last-child { margin-bottom: 0.5rem; }
+.theme-topics summary:hover, .theme-topics a:hover { background: var(--surface-hover); text-decoration: none; }
+.theme-topics summary:focus-visible, .theme-topics a:focus-visible { outline-offset: -2px; }
 /* A one-line tip that links to another topic */
 .tip-card {
   margin: 1.25rem 0;
