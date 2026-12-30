@@ -149,6 +149,50 @@ a:focus-visible, summary:focus-visible {
   font-size: 0.7rem;
   font-weight: 700;
 }
+/* The search bar above the section buttons (search.js) */
+.site-search { position: relative; margin-bottom: 1rem; }
+.site-search input {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #10131b;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.site-search input::placeholder { color: #8a93a8; }
+.site-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.site-search-results {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  max-height: min(60vh, 30rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #655486;
+  border-radius: 10px;
+  background: #10131b;
+  box-shadow: 0 12px 32px #000000a0;
+}
+.site-search-results[hidden] { display: none; }
+.site-search-status { margin: 0; padding: 0.6rem 0.9rem; color: var(--muted); font-size: 0.8rem; }
+.site-search-results ul { margin: 0; padding: 0; list-style: none; }
+.site-search-results li { margin: 0; border-top: 1px solid var(--border); }
+.site-search-results a { display: block; padding: 0.6rem 0.9rem; color: var(--text); font-size: 0.9rem; line-height: 1.5; }
+.site-search-results a:hover, .site-search-results a:focus { background: var(--surface-hover); text-decoration: none; }
+.site-search-results a:focus-visible { outline-offset: -2px; }
+.site-search-place { display: block; color: var(--accent); font-size: 0.75rem; }
+.site-search-text { overflow-wrap: anywhere; }
+.site-search-results mark { border-radius: 3px; background: #4b3a78; color: #fff; }
+.site-search-found { animation: site-search-found 2.5s ease-out; }
+@keyframes site-search-found {
+  0%, 50% { background-color: #4b3a78; }
+}
 .documentation-section[hidden] { display: none !important; }
 .documentation-section > h1:first-child { margin-top: 0; }
 
