@@ -147,6 +147,7 @@
   function open(entry) {
     results.hidden = true;
     input.blur();
+    document.dispatchEvent(new Event('site-search-open')); // theme-search.js shows what it hid.
     const reveal = () => {
       const { element } = entry;
       for (let parent = element.parentElement; parent; parent = parent.parentElement) {

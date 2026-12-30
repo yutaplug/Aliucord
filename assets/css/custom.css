@@ -151,7 +151,7 @@ a:focus-visible, summary:focus-visible {
 }
 /* The search bar above the section buttons (search.js) */
 .site-search { position: relative; margin-bottom: 1rem; }
-.site-search input {
+.site-search input, .theme-search input {
   display: block;
   width: 100%;
   padding: 0.6rem 0.85rem;
@@ -163,8 +163,14 @@ a:focus-visible, summary:focus-visible {
   font-size: 1rem;
   line-height: 1.5;
 }
-.site-search input::placeholder { color: #8a93a8; }
-.site-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.site-search input::placeholder, .theme-search input::placeholder { color: #8a93a8; }
+/* The one in Making themes (theme-search.js) */
+.theme-search { margin: 0 0 1.25rem; }
+.theme-search-status { min-height: 1.4rem; margin-top: 0.4rem; color: var(--muted); font-size: 0.8rem; }
+.theme-search-status:empty { display: none; }
+.documentation-section .theme-search-hidden { display: none !important; }
+::highlight(theme-search) { background-color: #4b3a78; color: #fff; }
+.site-search input:focus, .theme-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .site-search-results {
   position: absolute;
   z-index: 10;
