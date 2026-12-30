@@ -134,7 +134,6 @@ These plugins are recommended to get and fix features from new Discord. To insta
 |Message requests|[MessageRequests](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/MessageRequests.zip)|
 |Jump to top in forums|[JumpToTop](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/JumpToTop.zip)|
 |Auto idle status|[AutoIdle](https://github.com/autodistries/aliucord-plugins/raw/builds/AutoIdle.zip)|
-|Managing stickers in server settings|[ManageStickers](https://github.com/pilotbellyt-spec/AliucordPlugins/raw/builds/ManageStickers.zip)|
 |Keep video playing when scrolling|[KeepVideoPlaying](https://github.com/secp192k1/Aliucord-Plugins/raw/builds/KeepVideoPlaying.zip)|
 |Shop|[Shop](https://github.com/yutaplug/yutaplugins/raw/builds/Shop.zip)|
 |DM activities|[DMActivities](https://github.com/yutaplug/yutaplugins/raw/builds/DMActivities.zip)|
@@ -977,6 +976,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Message links:** opens message, channel, forum post and server links in Aliucord instead of the browser, opens messages in threads and forum posts that aren't loaded yet, and fixes jumping to a message sometimes scrolling to the end of the chat instead. Replaces MessageLinkFix.
 - **Mentioned users:** fixes mentions of users Discord hasn't loaded yet showing as @invalid-user. They show the user's server nickname or display name, and users that don't exist anymore show as @unknown-user. Replaces ValidUser.
 - **Search history:** fixes cleared search history coming back after an app restart. Replaces SearchHistoryFix.
+- **Gap above search results:** no more empty space between the search box and the results or suggestions when you search messages.
 - **Server sheet:** fixes the server sheet sometimes opening scrolled down, with its buttons over the banner, or see-through. Replaces ServerSheetFix.
 - **Server nickname:** fixes not being able to change your server nickname without Nitro. Replaces ServerNicknameFix.
 - **Server settings:** fixes the bans list and audit log not loading in server settings, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Integrations lists the server's bots and apps: tap one to see its description and who added it, or to remove it. Its Command permissions choose which roles, members and channels can use a bot's commands, all together or one by one (needs Manage Roles). Replaces ServerSettingsFix.
@@ -1009,7 +1009,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Full bios:** shows the whole About Me in profiles and the profile editor, instead of cutting it off after six lines. Replaces FullBio.
 - **Swiping out of forum posts:** forum posts opened from their forum swipe to the channel list, like posts opened from the channel list.
 - **Archived threads:** fixes archived threads showing as #deleted-channel after restarting the app, and not opening when tapped, also from search results. Inactive threads leave the channel list after the time in their archive settings, like newer Discord, unless they're unread, mention you or are open.
-- **In-app notifications:** tapping a notification at the top of the screen (a message from a server or DM while you use the app) opens it, and they no longer close as soon as they show up with Battery saver or animations turned off. They show people's server nicknames, and the server's icon.
+- **In-app notifications:** tapping a notification at the top of the screen (a message from a server or DM while you use the app) opens it, and they no longer close as soon as they show up with Battery saver or animations turned off. They show people's server nicknames, and the server's icon. AutoMod alerts say what was blocked and by which rule.
 - **Plugins page filter:** adds All, Enabled and Disabled tabs under the search bar of Aliucord's Plugins page, to see only the plugins you have on or off.
 - **Debug log:** Aliucord's Open Debug Log opens a debug log you can search, narrow down to warnings or errors, and share, save or copy with private data hidden. Tap an entry to see all of it. Replaces Logcat.
 - **Tapping emojis and links:** fixes tapping an emoji, link or mention in a message opening the one next to it.
@@ -1036,10 +1036,12 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Enable or disable all plugins:** adds Enable all plugins and Disable all plugins to the ⋮ menu of Aliucord's Plugins page, each after a confirmation listing the plugins it changes. Fixes and Aliucord's built-in plugins are left as they are, and plugins Fixes replaces stay off.
 - **Server security alerts:** AutoMod's raid alerts and security messages show what happened, instead of "null" or "Message could not be loaded." Moderators can pause invites and DMs and mark a raid as resolved from the alert.
 - **Display names in calls:** people in voice channels, calls and stages are shown by their display name when they have no server nickname, instead of their username, like everywhere else.
+- **Deleted status still showing:** your custom status goes away on your profile and in the settings when you delete it, instead of staying until you restart.
+- **Delete status button:** adds newer Discord's Delete status button to the custom status screen.
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it. In servers you're in, the chat box no longer turns into "You must complete a few more steps" while the app starts.
 - **Emoji and sticker server icons:** scrolling the row of server icons at the bottom of the emoji and sticker pickers no longer closes the picker when your swipe is a bit slanted.
-- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server. Tapping a server tag in the line above a reply jumps to the message, like the rest of the line.
+- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server. Tapping a server tag in the line above a reply jumps to the message, like the rest of the line. Replies no longer change to "Message could not be loaded" when the app has been open for long.
 - **Policy updates screen:** the screen about Discord's updated terms and policies closes with one tap on Got it, instead of coming back until you tap the button many times.
 - **Copy token:** a Copy Token button in My Account, under Delete Account. It warns you before copying: anyone with your token has full access to your account, so never share it.
 - **Lock threads:** adds Lock Thread and Unlock Thread (Lock Post in forums) to the menu that opens when you hold a thread, if you can manage threads. In a locked thread, only people who can manage threads can send messages or open it again once it's archived.
@@ -1051,9 +1053,10 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Turning on 2FA:** turning on two-factor authentication works again instead of failing with "You are unauthorized to perform this request". Other errors show what Discord actually said.
 - **Hold images for the message menu:** holding an image, video, file or an embed's picture in chat opens the message's menu, like holding the rest of the message.
 - **Sending spoilers:** fixes images you mark as a spoiler being sent without it when Auto-compress Images is on in Discord's Text & Images settings.
-- **Message notifications:** notifications from Android for messages with only an embed, a bot's layout, a poll, a sticker, a file, a voice message or a forward show what's in them instead of no text, and a long name in a reply no longer pushes the message out of view. When a poll ends, its notification shows the winner, with the server nickname and avatar of who made it. After Android closes Discord in the background, they can still be empty until you open it.
+- **Message notifications:** notifications from Android for messages with only an embed, a bot's layout, a poll, a sticker, a file, a voice message or a forward show what's in them instead of no text, and a long name in a reply no longer pushes the message out of view. AutoMod alerts say what was blocked and by which rule. When a poll ends, its notification shows the winner, with the server nickname and avatar of who made it. After Android closes Discord in the background, they can still be empty until you open it.
 - **Notification light, vibration and sounds:** the switches that turn these off in Discord's Notifications settings work on Android 8 and newer, where they did nothing before. They count for calls too. After Android closes Discord in the background, they work again once you open it.
 - **Group icons in forwards:** the line under a message forwarded from a group DM shows the group's icon instead of an empty space.
+- **Corners on ping badges:** no more dark corners around the number of pings on the highlighted channel in the channel list.
 - **Flash when opening channels:** opening a channel or DM no longer sometimes shows the DM list, or the channel that was open before, for a moment first.
 - **DM list scroll:** the DM list stays at the top when a new message moves a DM up, and opens at the top when you come from a server, instead of ending up scrolled down.
 - **Editing replies:** editing a reply that doesn't ping no longer turns its ping on when the message it replies to was deleted or isn't loaded.
@@ -1068,7 +1071,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Search button on small screens:** the search button is above a server's channels on narrow phones too, instead of in the side menu in place of Threads.
 - **Saving your profile:** saving your avatar, banner or bio works when Discord asks for a captcha, by showing it, instead of failing.
 - **Play embeds:** YouTube, Twitch, TikTok, SoundCloud and Spotify embeds play in the chat instead of opening the browser, and so do videos from sites like fxtwitter. Spotify only has 30-second previews. Replaces PlayEmbeds, PlayableEmbeds and Fluff.
-  - "Replace the whole embed card" (off) plays videos in place of the whole embed, and "Rotate fullscreen to landscape" (off) turns the screen for landscape videos. "Don't pause other apps" (off) lets their music and videos go on.
+  - "Replace the whole embed card" (off) plays videos in place of the whole embed, and "Rotate fullscreen to landscape" (off) turns the screen for landscape videos. "Don't pause other apps" (off) lets their music and videos go on. "Play several at once" (off) plays up to 4 embeds at the same time, which uses more memory, battery and data.
 
 
 </details>
@@ -1079,7 +1082,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Slash commands:** brings back bot slash commands: type / to see and use the commands of the server's bots, of a bot in its DM, and of apps added to your account or to a group DM, like newer Discord. Aliucord's own commands keep their section. An image you paste goes into the command's image option. With Discord's Developer Mode on, hold a command in the list to copy its ID. Replaces SlashCommandsFixBeta.
 - **Newer built-in commands:** adds newer Discord's own commands: /ban, /gif, /kick, /leave (in groups), /msg, /nick, /schedule, /sticker, /thread, /timeout and /tts. You only see the ones you're allowed to use in the open channel.
   - **/schedule:** sends a message by itself at a time you pick, from 10 minutes to 8 days ahead. You can have one waiting at a time, or 25 with full Nitro (not Basic). The option's settings list them, to send one now, change its time or cancel it.
-- **Bot message layouts:** shows the newer layouts bots use (Components v2), with their text, media, files, colored boxes and buttons, also in link previews and forwarded messages. Replaces ComponentsV2Beta.
+- **Bot message layouts:** shows the newer layouts bots use (Components v2), with their text, media, files, colored boxes and buttons, also in link previews, forwarded messages, Recent Mentions, bookmarks and pins. Replaces ComponentsV2Beta.
   - Videos in galleries play in the chat with the play button. Tap anywhere else to open them fullscreen.
   - Shared Checkpoint cards (Discord's yearly recap) show too.
   - Collapsibles open and close when you tap them, and the ... button next to a bot's buttons opens a menu with more actions.
@@ -1143,6 +1146,9 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Emoji skin tones:** pick a skin tone from the hand next to the emoji picker's search bar, like newer Discord. Emojis with skin tones are shown, sent and suggested while typing in it, recently used emojis included, and it's saved to your account.
 - **Media groups:** shows a message's images and videos together in a grid. When you open one, swipe between them, or swipe up or down to close it. Replaces GroupMedia, MosaicFork and SwipeMediaViewer.
   - "Show them in a grid" (on): turn it off to keep them under each other without cropping, and still swipe between them.
+- **Media, files and links:** adds a Media button above the member list, which shows the images and videos, files and links sent in the channel or DM. Swipe between images, or hold one to jump to its message. Replaces ChannelTabs.
+  - The button at the top of the page switches between a grid and a list.
+  - "Tabs on the left" (off) puts the tabs at the left side with larger text, like newer Discord, instead of in the middle.
 - **Call time:** shows how long the call in a server voice channel has been going, in green at the right of its row in the channel list, counting up every second, in Discord's monospace font. Replaces TotalCallTime.
 - **Message apps:** adds Apps to the message menu and the ⋮ menu of profiles, to find and use the app commands available there. Replaces MessageApps.
 - **Server discovery:** adds a Discover button (a compass) under Add a Server, to browse, search, preview and join public servers, or find apps and add them to your account or server. Replaces ServerDiscovery.
@@ -1179,7 +1185,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - "Local style" shows every colored role in the servers you pick that way, only on your phone. It needs Profile effects on too.
 - **New themes:** adds newer Discord's themes to the Appearance page: Light, Ash, Dark and Onyx, and the Nitro gradient themes. Replaces NewThemes.
   - Your theme syncs with your account. Without Nitro, the Nitro themes stay on this device.
-  - "Custom gradient" makes your own gradient theme: pick up to 5 colors, their direction and intensity, and a light or dark theme, with a preview. With Nitro it syncs with newer Discord's custom theme.
+  - "Custom gradient" makes your own gradient theme: pick up to 5 colors (drag them to change their order), their direction and intensity, and a light or dark theme, with a preview. With Nitro it syncs with newer Discord's custom theme.
   - "Old dark theme" goes back to Discord 126.21's own dark colors, on this device only.
   - On Android 10 and older, restart the app to see a new theme's colors.
   - Works with the Themes plugin 1.0.11 or later: your custom theme wins, and New themes colors the rest. It can't be used with Themer or an older Themes.
@@ -1212,9 +1218,12 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Reaction popups:** a popup at the top of the screen shows when someone reacts to one of your messages while you use the app. Tap it to open the message. "Show for" can limit it to direct messages. Muted servers and channels don't show any. Replaces ReactionNotifier.
 - **Post and thread options:** the menu from holding a forum post gets more of newer Discord's options: react to the post without opening it, and follow, close, pin or delete it. Threads get Join, Close and Delete. You only see the ones you're allowed to use, and an option hides the emojis to react with.
 - **Follow announcement channels:** adds Follow to the menu from holding an announcement channel you can post in, to get its posts in a server of yours. In the ones you can't post in, Discord already has a Follow button at the bottom.
-- **Newer server settings:** a server's settings are sorted into the groups newer Discord has, and get an AutoMod page. You only see what you have permission for. It's in Modern layout too, with the same switch. More backported settings pages are coming soon.
+- **Newer server settings:** a server's settings are sorted into the groups newer Discord has, and get AutoMod and Stickers pages and newer role pages. You only see what you have permission for. It's in Modern layout too, with the same switch. More backported settings pages are coming soon. Replaces ManageStickers.
   - **AutoMod:** rules that block messages, send an alert to a channel or time members out by themselves, for words you choose, commonly flagged words, spam and mass mentions. Create, change, turn off and delete them, and pick roles and channels they skip.
   - Community servers also get the rules for names in profiles and for raids.
+  - **Stickers:** add, change and delete the server's stickers. With the Create Expressions permission you can add emojis and stickers, and change your own.
+  - **Roles:** look like in newer Discord, with how many members each has, their icon, and pages for their permissions and members, where you can add up to 30 members at once.
+  - **Permissions:** roles and channels have switches for the newer ones, like Use Soundboard and Create Polls.
 - **Profile privacy:** adds newer Discord's profile options to Privacy & Safety: who can see your full profile, and whether friends are told when you update it.
 - **™, © and ® as text:** they stay small text in messages instead of turning into emojis, like in newer Discord.
 - More backports coming soon...
@@ -1243,10 +1252,11 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Paste stickers:** picking a sticker puts it in the chat box instead of sending it right away, so you can add a message. Works with Fake stickers too: the sticker's link goes with your message. Replaces StickerPaste.
 - **Message menu in search:** holding a message in search opens its menu, like in chat, instead of jumping to it. Tapping still jumps to the message.
 - **Darker images in search:** fixes images and videos in search results looking darker when searching in DMs.
+- **Keep your place in search:** after you jump to a message from search, opening the search of that server or channel again shows the same results, where you left off. Going back from the search starts a new one next time. Replaces SearchScrollSaver.
 - **Keep channel list scroll:** remembers how far each server's channel list was scrolled, even after restarting, and opens it there again. Replaces KeepChannelScroll.
 - **Open menus fully:** menus that slide up from the bottom, like a message's long-press actions, open all the way instead of half-way, so you don't have to swipe them up. Handy with a mouse or keyboard.
 - **Easier to swipe menus away:** menus that slide up from the bottom close with a short or quick swipe down. Pick how far you have to swipe in its options.
-- **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, double-tap to zoom in or out, or use the zoom buttons in the video's controls.
+- **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, double-tap to zoom in or out, or use the zoom buttons in the video's controls ("Hide the zoom buttons" in its options takes those away).
 - **GIF and sticker cache:** keeps GIFs from the picker and stickers on your phone, so they show right away next time. You can set how much space it uses and how long it keeps them, or clear it.
 - **Emoji cache:** keeps the custom emojis you see on your phone, so they show right away instead of downloading again. Its options set how much space it uses (50MB to 1GB) and have a Clear cache button.
 - **Paste GIFs into the chat box:** picking a GIF puts its link in the chat box instead of sending it right away, so you can add a message. The GIF picker stays open, or closes after picking (always, or only after a search) with the "After picking a GIF" option. Replaces AppendGifAsUrl.
@@ -1295,7 +1305,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Unread while the chat is covered** (off): new messages in the open channel stay unread while you're in the channel list, the member list or another tab, until you go back to the chat.
   - **Clear the New messages line when sending** (off): sending a message takes away the red "New messages" line and that bar.
 - **Bluetooth call quality:** calls on Bluetooth headphones sound as good as music, instead of like a phone call. Your phone's own microphone is used then, not the one in the headphones. Wired earphones and the speaker keep working as they always did. Replaces FixBluetoothAudioQuality.
-- **Stay connected in the background:** Discord stays connected for 30 minutes, 2 hours or always after you leave it, so chats and unread messages are up to date when you come back. A silent notification shows while it does, with a button to disconnect. "Hide the notification" in its options opens Android's settings for it, where you can turn it off (Android 8 and newer). Experimental: it uses more battery and data, you look online while it's connected, and some phones' battery savers can still disconnect it.
+- **Stay connected in the background:** Discord stays connected for 30 minutes, 2 hours or always after you leave it, so chats and unread messages are up to date when you come back. A silent notification shows while it does, with a button to disconnect. "Hide the notification" in its options opens Android's settings for it, where you can turn it off (Android 8 and newer). Experimental: it uses more battery and data, you look online while it's connected (unless you turn on "Look offline while away", which shows you as offline until you open Discord again or are on it on a computer), and some phones' battery savers can still disconnect it.
 
 </details>
 
