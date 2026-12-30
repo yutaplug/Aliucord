@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-33">
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=4" defer></script>
-<script src="/Aliucord/assets/js/theme-search.js?v=1" defer></script>
+<script src="/Aliucord/assets/js/theme-search.js?v=2" defer></script>
 <script src="/Aliucord/assets/js/search.js?v=2" defer></script>
 <script src="/Aliucord/assets/js/suggestions.js?v=18" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
@@ -18,7 +18,6 @@
     <a href="#missing-features">Missing features</a>
     <a class="featured" href="/Aliucord/patcher/">Patcher (beta) <span>New</span></a>
     <a href="#sounds">Sounds</a>
-    <a href="#theming">Theming</a>
     <a href="#making-themes">Making themes</a>
     <a href="#ui">UI</a>
     <a href="#userpfp-and-bg">UserPFP and BG</a>
@@ -356,9 +355,9 @@ Alternatively, you can search for another modified Discord client that uses the 
   - Add `file://` at the start
   - Final result should be `file:///storage/emulated/0/Example/Example.mp3`
 
-# Theming
+# <span id="theming"></span>Making themes {#making-themes}
 
-**Note:** Want to make your own theme? Read [Making themes](#making-themes). The [Theme maker site](https://aliucord.com/theme-maker) can help too.
+How to set your own background and font, and everything a theme can change. This is written for the [Themes](#themes) plugin. Themes made for the old Themer plugin work in it too, and most of this page also goes for Themer. Where Themes can do more, it says **Themes only**.
 
 **If the theme you are using doesn't work for you, you are likely not using the right transparency mode**
 
@@ -426,10 +425,6 @@ First of all, you need to enable the `Custom fonts` option in Themes plugin sett
 - Go inside the theme settings → `Background` & pick the image/gif with the folder icon (or paste its url)
 - Press back, press the save button & restart Aliucord
 
-# Making themes
-
-Everything a theme can change, and what it's called. This is written for the [Themes](#themes) plugin. Themes made for the old Themer plugin work in it too, and most of this page also goes for Themer. Where Themes can do more, it says **Themes only**.
-
 ### Your first theme {#first-theme}
 
 1. Set Discord's own theme to Dark (User Settings → Appearance). Nearly all themes are made for it.
@@ -439,7 +434,7 @@ Everything a theme can change, and what it's called. This is written for the [Th
 5. Add `background_secondary` and `accent` the same way.
 6. Go back and tap `Save`. The changes show right away.
 
-Those three colors already change most of the app. Use the lists below for the rest.
+Those three colors already change most of the app. Use the lists below for the rest. The [Theme maker site](https://aliucord.com/theme-maker) can help too.
 
 ### The theme file {#theme-file}
 

@@ -8,17 +8,14 @@
   const plain = text => text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
   const blocks = [...panel.children].filter(element => element !== title);
-  const intro = [];
-  const topics = [];
+  const topics = [{ heading: null, name: '', blocks: [] }]; // The first is the text above the topics.
   blocks.forEach(element => {
     if (element.matches('.doc-card')) {
       topics.push({ heading: null, name: plain(element.querySelector('h3')?.textContent || ''), blocks: [element] });
     } else if (element.tagName === 'H3') {
       topics.push({ heading: element, name: plain(element.textContent), blocks: [] });
-    } else if (topics.length) {
-      topics[topics.length - 1].blocks.push(element);
     } else {
-      intro.push(element);
+      topics[topics.length - 1].blocks.push(element);
     }
   });
 
@@ -68,7 +65,6 @@
     }
     const matched = [];
     let count = 0;
-    intro.forEach(element => show(element, false));
     topics.forEach(topic => {
       const whole = words.every(word => topic.name.includes(word));
       // The topic's name counts too, so "light muted" finds the muted channels of the Light theme.
