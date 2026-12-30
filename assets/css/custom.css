@@ -206,6 +206,13 @@ a:focus-visible, summary:focus-visible {
   background: var(--tint-active);
   border-color: var(--accent);
 }
+/* The topics of Making themes, a row for each group */
+.theme-topics { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.75rem 1.25rem; margin-top: 0; }
+.theme-topics .section-selector-label { margin: 0.4rem 0 0; }
+@media (max-width: 640px) {
+  .theme-topics { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 0.9rem 1rem; }
+  .theme-topics .section-selector-label:first-child { margin-top: 0; }
+}
 /* Something new that people should notice; it opens a page of its own */
 .section-links a.featured { color: #fff; background: var(--accent-strong); border-color: var(--accent-strong-border); font-weight: 600; }
 .section-links a.featured:hover { background: var(--accent-strong-hover); border-color: var(--accent); }

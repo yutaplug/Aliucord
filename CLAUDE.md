@@ -12,7 +12,7 @@ The plugins are in their own repo, [`yutaplugins`](https://github.com/yutaplug/y
 - `assets/js/sections.js`, `assets/js/suggestions.js`, `assets/css/custom.css`: the section selector, the Suggestions section and the styles.
 - `assets/js/accent.js`: the accent color picker at the top right, also on the patcher page. The color is saved in the visitor's browser, and every purple in the CSS is a variable it sets (listed at the top of `custom.css`): use those for anything new, never a purple written as a plain color. It has a copy of `favicon.svg`'s shape to recolor. After changing `custom.css` or this file, raise their `?v=` in both `index.md` and `patcher/index.html`.
 - `assets/js/search.js`: the search bar above the section buttons. It reads the page itself at the first search, so new text needs no change here. It leaves out the suggestions, which have their own search.
-- `assets/js/theme-search.js`: the search bar inside Making themes, which hides the topics and table rows that don't match. It reads that section by itself too.
+- `assets/js/theme-search.js`: the search bar inside Making themes, which hides the topics and table rows that don't match. It reads that section by itself too. The topic buttons under it are written by hand in `index.md` (`.theme-topics`): when a topic there is added, removed or gets another anchor, change its button too.
 - `assets/js/fixes-beta.js`: the Fixes beta card and the form's beta checkbox. It reads the `fixes-beta` pre-release from GitHub's API and hides both while its notes list no unreleased changes, so a new beta needs no change here.
 - `_share/`: one small page per section, so a shared link gets its own preview (see `_config.yml`).
 - `_worker/`: the suggestions API.

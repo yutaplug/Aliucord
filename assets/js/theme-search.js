@@ -7,7 +7,8 @@
   const HIDDEN = 'theme-search-hidden';
   const plain = text => text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
-  const blocks = [...panel.children].filter(element => element !== title);
+  const picker = panel.querySelector('.theme-topics'); // Hidden while searching, its links can lead to hidden topics.
+  const blocks = [...panel.children].filter(element => element !== title && element !== picker);
   const topics = [{ heading: null, name: '', blocks: [] }]; // The first is the text above the topics.
   blocks.forEach(element => {
     if (element.matches('.doc-card')) {
@@ -63,6 +64,7 @@
       if (canMark) CSS.highlights.delete('theme-search');
       return;
     }
+    if (picker) show(picker, false);
     const matched = [];
     let count = 0;
     topics.forEach(topic => {
