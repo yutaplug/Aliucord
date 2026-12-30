@@ -17,7 +17,8 @@ document.querySelectorAll('body link[rel~="icon"]').forEach(icon => document.hea
     panel.setAttribute('aria-labelledby', heading.id);
     heading.before(panel);
     let element = heading;
-    while (element && !element.matches('footer, .site-footer, script') &&
+    // Stop at finished sections too: the buttons can be in another order than the page.
+    while (element && !element.matches('footer, .site-footer, script, .documentation-section') &&
       (element === heading || !headings.includes(element))) {
       const next = element.nextElementSibling;
       panel.append(element);
