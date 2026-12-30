@@ -17,6 +17,7 @@
     <a class="featured" href="/Aliucord/patcher/">Patcher (beta) <span>New</span></a>
     <a href="#sounds">Sounds</a>
     <a href="#theming">Theming</a>
+    <a href="#making-themes">Making themes</a>
     <a href="#ui">UI</a>
     <a href="#userpfp-and-bg">UserPFP and BG</a>
     <a href="#how-to-logcat">How to logcat</a>
@@ -355,7 +356,7 @@ Alternatively, you can search for another modified Discord client that uses the 
 
 # Theming
 
-**Note:** Reading the [Documentation](https://github.com/Aliucord/documentation/blob/main/theme-dev) and using the [Theme maker site](https://aliucord.com/theme-maker) can help you make your own theme.
+**Note:** Want to make your own theme? Read [Making themes](#making-themes). The [Theme maker site](https://aliucord.com/theme-maker) can help too.
 
 **If the theme you are using doesn't work for you, you are likely not using the right transparency mode**
 
@@ -422,6 +423,322 @@ First of all, you need to enable the `Custom fonts` option in Themes plugin sett
 - Go to Themes plugin settings, enable full transparency & enable the theme
 - Go inside the theme settings → `Background` & pick the image/gif with the folder icon (or paste its url)
 - Press back, press the save button & restart Aliucord
+
+# Making themes
+
+Everything a theme can change, and what it's called. This is written for the [Themes](#themes) plugin. Themes made for the old Themer plugin work in it too, and most of this page also goes for Themer. Where Themes can do more, it says **Themes only**.
+
+### Your first theme {#first-theme}
+
+1. Set Discord's own theme to Dark (User Settings → Appearance). Nearly all themes are made for it.
+2. Go to Themes plugin settings, tap `New theme` and give it a name.
+3. Turn the theme on, then tap the pencil next to it.
+4. Open `Simple colors`, add `background` and pick a color.
+5. Add `background_secondary` and `accent` the same way.
+6. Go back and tap `Save`. The changes show right away.
+
+Those three colors already change most of the app. Use the lists below for the rest.
+
+### The theme file {#theme-file}
+
+A theme is one `.json` file in the `Aliucord/themes` folder. The editor writes it for you, but you can also change it in a text editor and then tap `Reload themes`. This is a small theme with every part in it. All parts are optional.
+
+```json
+{
+    "manifest": {
+        "name": "Night Sea",
+        "author": "you",
+        "version": "1.0.0"
+    },
+    "background": {
+        "url": "https://i.imgur.com/example.png",
+        "overlay_alpha": 120,
+        "blur_radius": 4
+    },
+    "fonts": {
+        "*": "https://github.com/you/fonts/raw/main/font.ttf"
+    },
+    "raws": {
+        "mute": "file:///storage/emulated/0/Sounds/mute.mp3"
+    },
+    "simple_colors": {
+        "accent": "#4FC3F7",
+        "background": "#0F1A24",
+        "background_secondary": "#0A121A"
+    },
+    "colors": {
+        "primary_dark_200": "#E3F2FD"
+    },
+    "drawable_tints": {
+        "ic_status_online_16dp": "#4FC3F7"
+    },
+    "icons": {
+        "ic_gift_24dp": "ic_compass"
+    }
+}
+```
+
+| Part | In the editor | What it does |
+| --- | --- | --- |
+| `manifest` | Manifest | The theme's name, author and updates |
+| `background` | Background | A picture or GIF behind the app |
+| `fonts` | Fonts | Replaces Discord's fonts |
+| `raws` | Sounds | Replaces Discord's sounds |
+| `simple_colors` | Simple colors | Eight colors that each change many things at once |
+| `colors` | Colors | Discord's colors one by one |
+| `drawable_tints` | Drawable tints | Gives an icon or shape one color |
+| `icons` | Icons | Swaps an icon for another picture (**Themes only**) |
+
+### How to write a color {#color-formats}
+
+| Format | Example | Notes |
+| --- | --- | --- |
+| Number | `-15787484` | What the editor and Themer save |
+| `#RRGGBB` | `"#0F1A24"` | **Themes only**. `#RGB` works too |
+| `#AARRGGBB` | `"#800F1A24"` | **Themes only**. The first two characters are how solid it is: `00` is invisible, `80` is half see-through, `FF` is solid. `#ARGB` works too |
+| Material You | `"system_accent1_300"` | Follows the phone's wallpaper, on Android 12 and newer |
+
+A Material You name is `system_`, then `accent1`, `accent2`, `accent3`, `neutral1` or `neutral2`, then a shade: `0`, `10`, `50`, `100`, `200` and so on up to `1000`. `0` is the lightest and `1000` the darkest. The editor can't pick these, so add them in the file.
+
+If your theme should work in Themer too, only use numbers and Material You names.
+
+### Manifest {#theme-manifest}
+
+| Name | What to put in |
+| --- | --- |
+| `name` | The name people see in the list |
+| `author` | You |
+| `version` | Numbers with dots, like `1.0.0` |
+| `license` | Optional, shown next to the author |
+| `updater` | Optional, a direct link to the newest version of the file |
+
+**How updates work:** put your theme on GitHub and use its `raw.githubusercontent.com` link as the `updater`. When you change the theme there, raise its `version` too. Everyone who has the theme on gets the new one the next time Aliucord starts, or with `Check for updates`.
+
+### Background picture {#theme-background}
+
+| Name | What it does | Values |
+| --- | --- | --- |
+| `url` | The picture or GIF | A link or a file on your phone |
+| `overlay_alpha` | How much the picture is darkened, so text stays readable | `0` (not at all) to `254`, and `150` if you leave it out. `255` turns the picture off |
+| `blur_radius` | How blurry it is | `0` (sharp) to `25`. Doesn't work on GIFs |
+
+Where it shows is up to each user, with `Background transparency` in Themes plugin settings:
+
+| Mode | Where the picture is |
+| --- | --- |
+| None | Nowhere |
+| Chat | Behind the messages |
+| Chat & Settings | Also behind the settings pages. GIFs only show in the chat |
+| Full | Behind the whole app |
+
+**For Full, your colors have to be see-through**, or they cover the picture. The easiest way is `background` set to `#00000000` and `background_secondary` to something like `#25000000`. Say in your post which mode your theme is made for.
+
+For the steps to add a picture, see [how to set a custom background](#how-to-set-a-custom-background).
+
+### Links and files {#theme-links}
+
+Pictures, fonts, sounds and icons can be a file from your phone (`file:///storage/emulated/0/...`) or an `https` link on one of these sites:
+
+- `github.com`, `raw.githubusercontent.com`
+- `gitlab.com`
+- `i.imgur.com`
+- `i.ibb.co`
+- `cdn.discordapp.com`, `media.discordapp.net` (Themes renews them when they expire, so keep the message)
+
+Files from your phone only work for you, so use links in a theme you share.
+
+### Fonts {#theme-fonts}
+
+`*` replaces every font, and is all most themes need. To change only some of the text, use Discord's own font names:
+
+| Name | Used for |
+| --- | --- |
+| `whitney_medium` | Normal text |
+| `whitney_semibold` | Names, titles and buttons |
+| `whitney_bold` | The boldest text |
+| `ginto_regular`, `ginto_medium`, `ginto_bold` | Discord's headline font |
+| `sourcecodepro_semibold` | Code |
+| `roboto_medium_numbers` | A few numbers |
+
+A font set by name wins over `*`. Fonts have to be `.ttf` or `.otf`, and only show with `Custom fonts` on in Themes plugin settings.
+
+### Sounds {#theme-sounds}
+
+They only play with `Custom sounds` on in Themes plugin settings.
+
+| Name | When it plays |
+| --- | --- |
+| `call_ringing` | Someone calls you |
+| `call_calling` | You call someone |
+| `user_join`, `user_leave`, `user_moved` | Someone joins, leaves or is moved in a voice channel |
+| `mute`, `unmute` | You mute or unmute yourself |
+| `deafen`, `undeafen` | You deafen or undeafen yourself |
+| `stream_started`, `stream_ended` | A stream starts or ends |
+| `stream_user_joined`, `stream_user_left` | Someone starts or stops watching |
+| `reconnect` | The call reconnects |
+
+### Simple colors {#simple-colors}
+
+Start with these. You can change single things afterwards in `colors`, which wins over them.
+
+| Name | What it changes |
+| --- | --- |
+| `accent` | Discord's purple-blue: buttons, links, mentions, switches and the text cursor |
+| `background` | The chat, the member list, the bottom bar and most pages |
+| `background_secondary` | The server list, the channel list, the chat box, text fields, the open channel, the status bar and hidden spoilers |
+| `mention_highlight` | Messages that mention you. Use a see-through color, or it's hard to read them |
+| `active_channel` | The open channel in the channel list |
+| `statusbar` | The status bar at the top of the screen |
+| `input_background` | Text fields |
+| `blocked_bg` | Messages from people you blocked |
+
+### Colors: backgrounds {#theme-colors-backgrounds}
+
+These are for Discord's Dark theme.
+
+| Name | What it changes |
+| --- | --- |
+| `primary_dark_600` | The chat, the member list and most pages |
+| `primary_dark_630` | The channel list, embeds and cards |
+| `primary_dark_660` | The chat box |
+| `primary_dark_700` | The server list and other dark areas |
+| `primary_700` | The channel list, embeds and the server list, all at once |
+| `primary_dark_800` | The bottom bar and floating menus |
+| `primary_630` | Code and code blocks |
+| `primary_660` | The border of code blocks |
+
+`primary_700` and `background_secondary` win over `primary_dark_630` and `primary_dark_700`. To give the channel list and the server list different colors, use only the two with `dark`.
+
+### Colors: text and icons {#theme-colors-text}
+
+| Name | What it changes |
+| --- | --- |
+| `white_500` | Titles, names without a role color, unread channels and the open tab's icon |
+| `primary_dark_200` | Messages and other normal text |
+| `primary_dark_300` | Most icons (chat box, bottom bar, menus), and the smaller text under titles |
+| `primary_dark_330` | Faint text: times, "(edited)" and hints in search boxes |
+| `primary_dark_360` | Channels and categories |
+| `primary_dark_400` | What people are doing, in the member list |
+| `uikit_settings_item_text_color_dark` | The rows in the settings |
+| `uikit_settings_item_text_color_light` | Muted channels, gray buttons, and thin lines like the ones next to replies |
+
+### Colors: accent {#theme-colors-accent}
+
+| Name | What it changes |
+| --- | --- |
+| `uikit_btn_compound_color_selector_light` | Buttons |
+| `brand_new` | Switches, the BOT tag and other small parts |
+| `brand_new_500` | The send button, tips and the bar that counts new messages |
+| `brand_new_360` | The text cursor and picked options |
+| `brand_new_260` | The text of mentions |
+| `brand_500_alpha_20` | Behind mentions, and behind reactions you added |
+| `brand_new_560` | The border of reactions you added |
+| `link` | Links |
+
+### Colors: spoilers and status {#theme-colors-other}
+
+| Name | What it changes |
+| --- | --- |
+| `primary_300` | **Hidden spoilers** |
+| `black_alpha_10` | Spoilers you tapped |
+| `primary_600` | Hidden spoilers in the popup for new messages, and server folders |
+| `uikit_btn_bg_color_selector_red` | Ping badges, errors, red buttons and the "new messages" line |
+| `uikit_btn_bg_color_selector_green` | Green buttons, and things that are live |
+| `status_yellow_500` | Warnings, and the line next to messages that mention you |
+
+**Good to know:**
+- `primary_300` also colors role names that have no color of their own.
+- Many of Discord's colors have several names, like `primary_dark_600` and `primary_600`, and usually only one of them reaches most of the app. If a name seems to do nothing, try one from these lists instead.
+- The full list has hundreds of names. The editor shows them all, with Discord's color next to each, and has a search box.
+
+### Colors in the Light theme {#theme-colors-light}
+
+Discord's Light theme uses other names, so a theme made for Dark changes little there. The most important ones:
+
+| What it changes | Dark | Light |
+| --- | --- | --- |
+| Chat, member list and bottom bar | `primary_dark_600`, `primary_dark_800` | `white` |
+| Channel list | `primary_dark_630` | `status_grey_130` |
+| Chat box | `primary_dark_660` | `status_grey_160` |
+| Server list | `primary_dark_700` | `status_grey_200` |
+| Titles and unread channels | `white_500` | `status_grey_900` |
+| Messages | `primary_dark_200` | `status_grey_700` |
+| Icons | `primary_dark_300` | `status_grey_600` |
+| Faint text | `primary_dark_330` | `status_grey_560` |
+| Channels | `primary_dark_360` | `status_grey_530` |
+| Muted channels | `uikit_settings_item_text_color_light` | `status_grey_300` |
+| Links | `link` | `link_light` |
+| Hidden spoilers | `primary_300` | `primary_700` |
+| Spoilers you tapped | `black_alpha_10` | `white_alpha_10` |
+
+### Drawable tints {#drawable-tints}
+
+This paints an icon or shape in one color.
+
+| Name | What it is |
+| --- | --- |
+| `ic_status_online_16dp` | Online |
+| `ic_status_idle_16dp` | Idle |
+| `ic_status_dnd_16dp` | Do Not Disturb |
+| `ic_status_invisible_16dp` | Offline |
+| `ic_status_streaming_16dp` | Streaming |
+| `drawable_voice_user_background_speaking` | The ring around someone who's talking |
+| `drawable_overlay_channels_selected_dark` | The open channel |
+| `drawable_open_folder_dark` | Behind an open server folder |
+| `drawable_button_grey` | The button for unread channels in the channel list |
+| `drawable_flex_input_bg` | The chat box |
+| `ic_nitro_rep` | The Nitro icon in the settings |
+
+**A tint does nothing on some icons.** Discord colors those itself, like the ones in the bottom bar and the chat box. Change `primary_dark_300` in `colors` for them.
+
+### Icons (Themes only) {#theme-icons}
+
+Swaps an icon for a picture (PNG, JPEG or WebP, or the first frame of a GIF) or for another of Discord's icons. They only show with `Custom icons` on in Themes plugin settings.
+
+```json
+"icons": {
+    "ic_tab_friends": "https://i.imgur.com/example.png",
+    "ic_gift_24dp": "ic_compass",
+    "ic_emoji_24dp": {
+        "url": "https://i.imgur.com/example.png",
+        "keep_colors": true
+    }
+}
+```
+
+Discord paints most icons in one color, also yours. With `keep_colors` your picture keeps its own colors. For one of Discord's icons, write `drawable` instead of `url`.
+
+| Name | Where it is |
+| --- | --- |
+| `ic_tab_home`, `ic_tab_friends`, `ic_tab_search`, `ic_tab_mentions` | Bottom bar |
+| `ic_guild_list_dms_24dp` | The DMs button above the servers |
+| `ic_add_24dp`, `ic_gift_24dp`, `ic_emoji_24dp`, `ic_send_24dp` | Chat box |
+| `ic_channel_text`, `ic_channel_text_locked`, `ic_channel_text_nsfw` | Text channels |
+| `ic_channel_voice`, `ic_channel_voice_locked` | Voice channels |
+| `ic_channel_announcements`, `ic_channel_forum` | Announcement and forum channels |
+| `ic_thread`, `ic_thread_locked`, `ic_thread_nsfw` | Threads |
+| `ic_rules_channel` | The rules channel, with [Fixes](#fixes)' new icon for it |
+| `ic_reply_24dp`, `ic_edit_24dp`, `ic_copy_24dp`, `ic_pin_24dp`, `ic_delete_24dp` | The menu when you hold a message |
+
+### Using more than one theme {#theme-layers}
+
+You can turn on several themes at once. Where two change the same thing, the later one in the list wins. Hold a theme to move it. So you can keep colors, fonts and icons in separate small themes and mix them.
+
+### Sharing your theme {#sharing-themes}
+
+1. Hold your theme in the list and tap `Copy file path` to find the file.
+2. Check that it has no files from your phone in it, only links.
+3. Send the `.json` in `#themes` on the [Aliucord server](https://discord.gg/EsNDvBaHVU), with a screenshot and the transparency mode it needs.
+
+Anyone can then hold your message and tap `Install`.
+
+### Something doesn't change {#theme-problems}
+
+- **Look at `Status`** at the bottom of Themes plugin settings. It lists misspelled names, wrong values and files that couldn't be loaded.
+- **Discord isn't on Dark:** the Light theme needs [other names](#theme-colors-light).
+- **The Themer plugin is still on:** turn it off, or both change the colors.
+- **Another theme is on** and wins.
+- **It still has the old look:** force stop Aliucord and clear its cache. Your themes stay.
 
 # UserPFP and BG
 
