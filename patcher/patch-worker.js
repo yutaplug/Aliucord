@@ -37,7 +37,7 @@ function metadata(options, versions) {
     customManager: true,
     // Only for this page: the Manager ignores them
     separateFolder: options.separateFolder,
-    roundIcon: options.roundIcon,
+    iconShape: options.iconShape,
     managerVersion: MANAGER_VERSION,
     aliuhookVersion: versions.aliuhook,
     injectorVersion: versions.injector,
@@ -165,10 +165,11 @@ async function newKey() {
 }
 
 // options: abi, sdk (the phone's Android as an API level), packageName, appName,
-// debuggable, icon and roundIcon (see icons.js), startupFix, separateFolder and newKey
+// debuggable, icon and iconShape (see icons.js), startupFix, separateFolder and newKey
 async function run(options) {
   checkNames(options);
   checkIcon(options.icon);
+  checkIconShape(options.iconShape);
   if (!options.newKey && !oldKey) throw new Error("An update needs the old APK or its key.");
   await cleaned;
   if (!(await takeFolder())) throw new Error("Another tab with this page is making an APK, or has one ready. Close that tab and try again.");

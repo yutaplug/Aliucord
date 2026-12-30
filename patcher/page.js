@@ -78,6 +78,7 @@ function setText(id, text) {
 function showLook() {
   const colors = { green: ALIUCORD_COLOR, original: DISCORD_ICON_COLOR, own: byId("color").value };
   byId("icon").style.setProperty("--icon", colors[form.elements.icon.value]);
+  byId("icon").classList.toggle("rounded", form.elements.shape.value === "rounded");
   byId("icon-name").textContent = byId("app-name").value;
 }
 
@@ -126,7 +127,7 @@ async function remember(keyFile) {
     packageName: byId("package").value.trim(),
     appName: byId("app-name").value.trim(),
     icon: pickedIcon(),
-    roundIcon: byId("round-icon").checked,
+    iconShape: form.elements.shape.value,
     separateFolder: byId("separate-folder").checked,
     sdk: byId("sdk").value,
     abi: byId("abi").value,
@@ -158,7 +159,7 @@ const handlers = {
   },
 
   old(found) {
-    const { packageName, appName, icon, roundIcon, separateFolder } = savedItem || found;
+    const { packageName, appName, icon, iconShape, separateFolder } = savedItem || found;
     hasOldKey = true;
     if (savedItem && fillsIn) {
       byId("abi").value = savedItem.abi;
@@ -170,7 +171,7 @@ const handlers = {
       byId("package").dataset.fromApk = "yes";
       if (fillsIn) byId("app-name").value = appName || "Aliucord";
       if (fillsIn && icon) pickIcon(icon);
-      if (fillsIn) byId("round-icon").checked = Boolean(roundIcon);
+      if (fillsIn) form.elements.shape.value = iconShape || "launcher";
       if (fillsIn) byId("separate-folder").checked = Boolean(separateFolder);
     }
     let text = "This is a key. Check that the package name below is the one of the Aliucord you have.";
@@ -274,7 +275,7 @@ form.addEventListener("submit", (event) => {
       appName: byId("app-name").value.trim(),
       debuggable: false,
       icon: pickedIcon(),
-      roundIcon: byId("round-icon").checked,
+      iconShape: form.elements.shape.value,
       startupFix: byId("startup-fix").checked,
       separateFolder: byId("separate-folder").checked,
       newKey: !isUpdate(),

@@ -106,6 +106,13 @@
             <label><input type="radio" name="icon" value="original"><i style="--dot: #5865f2"></i>Discord</label>
             <label><input type="radio" name="icon" value="own">My own <input id="color" type="color" value="#7c4dff" aria-label="My own icon color"></label>
           </div>
+          <p class="label" id="shape-label" style="margin: 1rem 0 0">Icon shape</p>
+          <div class="colors" role="radiogroup" aria-labelledby="shape-label" aria-describedby="shape-note">
+            <label><input type="radio" name="shape" value="launcher" checked>Your launcher's</label>
+            <label><input type="radio" name="shape" value="rounded">Rounded corners</label>
+            <label><input type="radio" name="shape" value="circle">Circle</label>
+          </div>
+          <p id="shape-note" class="muted" style="margin: .6rem 0 0">Only change the shape if your launcher shows the icon with sharp corners, like Honor's can. On other launchers it may look smaller, and it won't follow your wallpaper's colors.</p>
         </div>
       </div>
       <details id="package-part">
@@ -125,8 +132,6 @@
       <div class="choices">
         <label><input id="startup-fix" type="checkbox" checked>
           <span><strong>Startup crash fix</strong>For crashes that can happen while Aliucord opens, also ones that only WSA and emulators have. If Aliucord doesn't open with it, make an update with this off.</span></label>
-        <label><input id="round-icon" type="checkbox">
-          <span><strong>Round icon</strong>For launchers that show Aliucord's icon with sharp corners, like Honor's. The icon is always a circle then, can look smaller on other launchers, and doesn't change with your wallpaper's colors.</span></label>
       </div>
     </fieldset>
 

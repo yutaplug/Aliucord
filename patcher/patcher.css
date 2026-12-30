@@ -52,6 +52,7 @@ fieldset:disabled { opacity: 0.6; }
 .look { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem 1.5rem; align-items: center; margin-bottom: 1rem; }
 .launcher { width: 112px; text-align: center; }
 .launcher svg { display: block; width: 76px; height: 76px; margin: 0 auto 0.5rem; border-radius: 50%; background: var(--icon, #00c853); }
+.launcher svg.rounded { border-radius: 24%; }
 .launcher span { display: block; overflow: hidden; color: var(--text); font-size: 0.85rem; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
 .colors { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
 .colors label { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; background: #1b1f2c; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
