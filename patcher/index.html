@@ -12,9 +12,9 @@
   <meta name="theme-color" content="#7C4DFF">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/css/custom.css">
-  <link rel="stylesheet" href="patcher.css?v=5">
-  <script src="saved-keys.js?v=5" defer></script>
-  <script src="page.js?v=5" defer></script>
+  <link rel="stylesheet" href="patcher.css?v=6">
+  <script src="saved-keys.js?v=6" defer></script>
+  <script src="page.js?v=6" defer></script>
 </head>
 <body>
 <main>
@@ -123,7 +123,7 @@
       <legend>Experimental</legend>
       <div class="choices">
         <label><input id="startup-fix" type="checkbox" checked>
-          <span><strong>Startup crash fix</strong>For a crash that can happen while Aliucord opens. If Aliucord doesn't open with it, make an update with this off.</span></label>
+          <span><strong>Startup crash fix</strong>For crashes that can happen while Aliucord opens, also ones that only WSA and emulators have. If Aliucord doesn't open with it, make an update with this off.</span></label>
       </div>
     </fieldset>
 
@@ -189,7 +189,7 @@
     <details>
       <summary>What's in the APK?</summary>
       <p>Discord 126.21 with the same changes the Manager makes, using Aliucord's own code. Your browser downloads the parts from Aliucord's servers, puts them together and signs the result with a key that's made on your device.</p>
-      <p>The startup crash fix is a changed <a href="https://github.com/Aliucord/LSPlant">LSPlant</a>, which is under the LGPL 3.0. Its <a href="https://github.com/yutaplug/Aliucord/tree/main/patcher/startup-fix">changes, build script and license</a> are on GitHub.</p>
+      <p>The startup crash fix is a changed <a href="https://github.com/Aliucord/LSPlant">LSPlant</a>, which is under the LGPL 3.0. For 64-bit x86, it's also a changed <a href="https://github.com/LSPosed/Dobby">Dobby</a> (Apache License 2.0) in <a href="https://github.com/Aliucord/hook">Aliuhook</a> (OSL 3.0). Their <a href="https://github.com/yutaplug/Aliucord/tree/main/patcher/startup-fix">changes, build scripts and licenses</a> are on GitHub.</p>
     </details>
   </section>
 </main>
