@@ -1,8 +1,8 @@
 /* The patcher page. The colors, headings, links and boxes are the website's own
    (assets/css/custom.css). */
 main { max-width: 760px; margin-inline: auto; padding: 2rem 1.25rem 3rem; }
-main > h1 { display: flex; align-items: center; gap: 0.45em; margin: 0.75rem 0 0.5rem; }
-main > h1 img { width: 0.95em; height: 0.95em; filter: drop-shadow(0 0 0.35em #7c4dff59); }
+main h1 { display: flex; align-items: center; gap: 0.45em; margin: 0.75rem 0 0.5rem; }
+main h1 img { width: 0.95em; height: 0.95em; filter: drop-shadow(0 0 0.35em rgba(var(--accent-rgb), 0.3)); }
 p { margin-top: 0; }
 [hidden] { display: none !important; }
 .muted { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
@@ -24,8 +24,8 @@ fieldset:disabled { opacity: 0.6; }
 .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
 .choices:has(+ [hidden]) { margin-bottom: 0; }
 .choices label { display: flex; gap: 0.75rem; padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: #10131b; cursor: pointer; line-height: 1.5; }
-.choices label:hover { border-color: #655486; }
-.choices label:has(:checked) { border-color: var(--accent); background: #231c3a; }
+.choices label:hover { border-color: var(--tint-border); }
+.choices label:has(:checked) { border-color: var(--accent); background: var(--tint-card); }
 .choices label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .choices input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0.2rem 0 0; accent-color: var(--accent); }
 .choices span { min-width: 0; color: var(--muted); font-size: 0.92rem; }
@@ -55,8 +55,8 @@ fieldset:disabled { opacity: 0.6; }
 .launcher span { display: block; overflow: hidden; color: var(--text); font-size: 0.85rem; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
 .colors { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
 .colors label { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; background: #1b1f2c; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-.colors label:hover { background: #29223e; border-color: #655486; }
-.colors label:has(:checked) { color: #f3edff; background: #35294f; border-color: var(--accent); }
+.colors label:hover { background: var(--tint-hover); border-color: var(--tint-border); }
+.colors label:has(:checked) { color: var(--accent-bright); background: var(--tint-active); border-color: var(--accent); }
 .colors label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .colors input[type="radio"] { position: absolute; opacity: 0; }
 .colors i { width: 1rem; height: 1rem; border-radius: 50%; background: var(--dot); }
@@ -82,11 +82,11 @@ main details[open] > summary { margin-bottom: 0.8rem; padding-bottom: 0.7rem; }
   line-height: 1.4;
   cursor: pointer;
 }
-.button:hover { background: #29223e; border-color: #655486; color: var(--text); text-decoration: none; }
+.button:hover { background: var(--tint-hover); border-color: var(--tint-border); color: var(--text); text-decoration: none; }
 .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.button.main { background: #7c4dff; border-color: #9471ff; color: #fff; }
-.button.main:hover { background: #8c62ff; border-color: var(--accent); }
-.link { min-height: 44px; padding: 0; border: 0; background: none; color: #b5a0ff; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.button.main { background: var(--accent-strong); border-color: var(--accent-strong-border); color: #fff; }
+.button.main:hover { background: var(--accent-strong-hover); border-color: var(--accent); }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .link:hover { text-decoration: underline; }
 .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 #old-status { margin: 0.6rem 0 0.85rem; }
