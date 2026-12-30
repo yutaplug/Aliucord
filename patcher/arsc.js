@@ -20,6 +20,7 @@ class ResourceTable {
     this.bytes = bytes;
     this.view = viewOf(bytes);
     this.added = [];
+    this.isChanged = false;
     if (this.view.getUint16(0, true) !== ARSC_FILE) throw new Error("This isn't Android's resource table.");
     this.chunks = [];
     for (const chunk of this.children({ at: 0, ...this.chunkAt(0) })) {
@@ -93,6 +94,16 @@ class ResourceTable {
       files.push({ density, name: this.valueText(this.int(value + 4)) });
     }
     return files;
+  }
+
+  // Takes away the files a resource has for one density, so Android uses its others
+  removeFiles(id, wanted) {
+    const number = id & 0xffff;
+    for (const { at, header, count, density } of this.variants((id >> 16) & 0xff)) {
+      if (density !== wanted || number >= count) continue;
+      this.view.setUint32(at + header + 4 * number, ARSC_NO_ENTRY, true);
+      this.isChanged = true;
+    }
   }
 
   // One text of the big pool, without reading the others
@@ -179,6 +190,7 @@ class ResourceTable {
 
   // chunks are all those that get longer by it
   insert(chunks, at, bytes) {
+    this.isChanged = true;
     this.added.push({ at, bytes: Uint8Array.from(bytes) });
     for (const { at: start } of chunks) this.grow(start + 4, bytes.length);
   }

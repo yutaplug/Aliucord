@@ -35,8 +35,9 @@ function orderDex(discord, first, last) {
 function metadata(options, versions) {
   return JSON.stringify({
     customManager: true,
-    // Only for this page: the Manager ignores it
+    // Only for this page: the Manager ignores them
     separateFolder: options.separateFolder,
+    roundIcon: options.roundIcon,
     managerVersion: MANAGER_VERSION,
     aliuhookVersion: versions.aliuhook,
     injectorVersion: versions.injector,
@@ -164,7 +165,7 @@ async function newKey() {
 }
 
 // options: abi, sdk (the phone's Android as an API level), packageName, appName,
-// debuggable, icon (see icons.js), startupFix, separateFolder and newKey
+// debuggable, icon and roundIcon (see icons.js), startupFix, separateFolder and newKey
 async function run(options) {
   checkNames(options);
   checkIcon(options.icon);

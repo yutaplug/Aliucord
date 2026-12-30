@@ -8,8 +8,8 @@ const KEYSTORE_NAME = "aliucord.keystore";
 const BIGGEST_KEYSTORE = 65536;
 
 // file is an old Aliucord APK, or a key that was saved. Gives { key }, and for
-// an APK packageName, appName, icon and separateFolder too. icon is null for one
-// this can't make.
+// an APK packageName, appName, icon, roundIcon and separateFolder too. icon is null
+// for one this can't make.
 async function readOld(file) {
   const start = new Uint8Array(await file.slice(0, 4).arrayBuffer());
   const isZip = start.length === 4 && viewOf(start).getUint32(0, true) === LOCAL_HEADER;
@@ -45,9 +45,13 @@ async function oldOptions(zip) {
   try {
     info = JSON.parse(new TextDecoder().decode(await zip.bytes(zip.find("aliucord.json"))));
   } catch {
-    return { icon: null, separateFolder: false };
+    return { icon: null, roundIcon: false, separateFolder: false };
   }
-  return { icon: oldIcon(info), separateFolder: info?.separateFolder === true };
+  return {
+    icon: oldIcon(info),
+    roundIcon: info?.roundIcon === true,
+    separateFolder: info?.separateFolder === true,
+  };
 }
 
 function oldIcon(info) {

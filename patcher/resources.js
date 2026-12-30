@@ -38,7 +38,7 @@ class AppResources {
 
   // The new and changed files by name, each as a list of pieces
   finish() {
-    if (this.arsc && this.arsc.added.length) this.changed.set(RESOURCE_TABLE, this.arsc.pieces());
+    if (this.arsc && this.arsc.isChanged) this.changed.set(RESOURCE_TABLE, this.arsc.pieces());
     return this.changed;
   }
 }

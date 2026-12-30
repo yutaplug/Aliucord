@@ -15,10 +15,13 @@ function checkIcon(icon) {
   if (icon.type !== "color" || !/^ff[0-9a-f]{6}$/.test(icon.color)) throw new Error("That isn't a color for the icon.");
 }
 
-async function changeIcons(resources, { icon, sdk }) {
+// roundIcon is for launchers that leave an adaptive icon square, like Honor's.
+// Without the adaptive ones, Android takes the round pictures for older versions.
+async function changeIcons(resources, { icon, roundIcon, sdk }) {
+  const usesPictures = roundIcon || sdk < ANDROID_8;
   // Android 12 and newer can color icons to fit the wallpaper, which needs a part Discord's icon lacks
-  const themed = sdk >= ANDROID_12;
-  if (icon.type === "original" && !themed) return;
+  const themed = sdk >= ANDROID_12 && !usesPictures;
+  if (icon.type === "original" && !themed && !roundIcon) return;
 
   const table = await resources.table();
   const files = [
@@ -28,9 +31,16 @@ async function changeIcons(resources, { icon, sdk }) {
   const namesOf = (isAdaptive) =>
     new Set(files.filter(({ density }) => (density === ANY_DENSITY) === isAdaptive).map(({ name }) => name));
 
-  if (sdk < ANDROID_8) {
-    for (const name of namesOf(false)) {
-      resources.change(name, await recolored(await resources.read(name), icon.color));
+  if (usesPictures) {
+    const pictures = namesOf(false);
+    if (!pictures.size) throw new Error("Discord's icon isn't what this expects.");
+    if (icon.type === "color") {
+      for (const name of pictures) {
+        resources.change(name, await recolored(await resources.read(name), icon.color));
+      }
+    }
+    if (roundIcon) {
+      for (const name of ["icon", "roundIcon"]) table.removeFiles(await resources.idOf(name), ANY_DENSITY);
     }
     return;
   }
@@ -59,7 +69,7 @@ function adaptiveIcon(bytes, color, themed) {
   return writeAxml(nodes);
 }
 
-// Older Android shows a finished picture: a white logo on Discord's color. Each
+// Older Android, and roundIcon, show a finished picture: a white logo on Discord's color. Each
 // pixel is somewhere between the two, and gets to the same place between white
 // and the new color.
 async function recolored(png, color) {
