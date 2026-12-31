@@ -47,6 +47,7 @@
   let searchText = '';
   let maxVideoBytes = 0; // from the server; 0 when it can't store videos
   let loadId = 0;
+  let linkedId = null; // the suggestion a link opened, until the list has it
 
   function setStatus(element, message, tone) {
     element.textContent = message;
@@ -453,6 +454,189 @@
     }
   });
 
+  /* ---------- Formatting ---------- */
+
+  // Messages are stored as they were typed. Formatting is made here from DOM nodes, never as HTML, so nothing in a
+  // message can add its own markup. It's Discord's Markdown, which is what people here know (__text__ is underlined).
+
+  const MAX_NESTING = 6;
+  const WORD = /[\p{L}\p{N}_]/u;
+  const URL_START = /^https?:\/\/[^\s<>"]*[^\s<>"'.,:;!?)\]*~]/i;
+  const MASKED_LINK = /^\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>"]+)\)/i;
+  const SUGGESTION_LINK = /^#([1-9]\d{0,4})(?![\p{L}\p{N}_])/u;
+  // [pattern, element, whether it only counts between words, so snake_case and 2*3*4 stay as they are]
+  const STYLES = [
+    [/^\*\*(?=\S)([\s\S]*?\S)\*\*(?!\*)/, 'strong', false],
+    [/^__(?=\S)([\s\S]*?\S)__(?!_)/, 'u', false],
+    [/^~~(?=\S)([\s\S]*?\S)~~/, 's', false],
+    [/^\*(?![\s*])([\s\S]*?[^\s*])\*(?![\p{L}\p{N}_*])/u, 'em', true],
+    [/^_(?![\s_])([\s\S]*?[^\s_])_(?![\p{L}\p{N}_])/u, 'em', true],
+  ];
+
+  function externalLink(url, text) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = text;
+    link.title = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer nofollow';
+    return link;
+  }
+
+  /** [text]'s bold, links and so on, as nodes. [trusted]: written by the site owner, see formatted(). */
+  function inlineNodes(text, trusted, depth = 0) {
+    const nodes = [];
+    let plain = '';
+    const add = (node, length) => {
+      if (plain) nodes.push(plain);
+      plain = '';
+      nodes.push(node);
+      return length;
+    };
+    /** Adds what starts at [index], if it's more than plain text, and returns its length. */
+    const take = index => {
+      const char = text[index];
+      if (!'\\`hH[#*_~'.includes(char)) return 0;
+      const rest = text.slice(index);
+      const afterWord = index > 0 && WORD.test(text[index - 1]);
+      let match;
+      if (char === '\\') {
+        if (!/^\\[\\`*_~#\[\]>-]/.test(rest)) return 0;
+        plain += rest[1];
+        return 2;
+      }
+      if (char === '`') {
+        match = /^`([^`\n]+)`/.exec(rest);
+        if (!match) return 0;
+        const code = document.createElement('code');
+        code.textContent = match[1];
+        return add(code, match[0].length);
+      }
+      if (char === 'h' || char === 'H') {
+        match = !afterWord && URL_START.exec(rest);
+        return match ? add(externalLink(match[0], match[0]), match[0].length) : 0;
+      }
+      if (char === '[') {
+        match = trusted && MASKED_LINK.exec(rest);
+        return match ? add(externalLink(match[2], match[1]), match[0].length) : 0;
+      }
+      if (char === '#') {
+        match = !afterWord && !/[#&/]/.test(text[index - 1] ?? '') && SUGGESTION_LINK.exec(rest);
+        if (!match) return 0;
+        const link = document.createElement('a');
+        link.href = '#suggestion-' + match[1];
+        link.textContent = match[0];
+        link.title = 'Open suggestion ' + match[0];
+        return add(link, match[0].length);
+      }
+      if (depth >= MAX_NESTING) return 0;
+      for (const [pattern, tag, betweenWords] of STYLES) {
+        if (betweenWords && afterWord) continue;
+        match = pattern.exec(rest);
+        if (!match) continue;
+        const element = document.createElement(tag);
+        element.append(...inlineNodes(match[1], trusted, depth + 1));
+        return add(element, match[0].length);
+      }
+      return 0;
+    };
+    for (let index = 0; index < text.length;) {
+      const length = take(index);
+      if (!length) plain += text[index];
+      index += length || 1;
+    }
+    if (plain) nodes.push(plain);
+    return nodes;
+  }
+
+  /** [text]'s lines as paragraphs, headings, lists and quotes. */
+  function blockNodes(text, trusted, inQuote = false) {
+    const blocks = [];
+    let lines = []; // plain ones, kept together with the empty lines between them
+    let quote = [];
+    let items = null; // the list being filled, { element, kind }
+    const endLines = () => {
+      const run = lines.join('\n').replace(/^(?:[^\S\n]*\n)+|\s+$/g, '');
+      lines = [];
+      if (!run) return;
+      const paragraph = document.createElement('p');
+      paragraph.append(...inlineNodes(run, trusted));
+      blocks.push(paragraph);
+    };
+    const endQuote = () => {
+      if (!quote.length) return;
+      const element = document.createElement('blockquote');
+      element.append(...blockNodes(quote.join('\n'), trusted, true));
+      quote = [];
+      blocks.push(element);
+    };
+    for (const line of text.split('\n')) {
+      const quoted = !inQuote && /^>(?: (.*)|$)/.exec(line);
+      if (quoted) {
+        endLines();
+        items = null;
+        quote.push(quoted[1] ?? '');
+        continue;
+      }
+      endQuote();
+      const heading = /^(#{1,3}) +(\S.*)$/.exec(line);
+      const item = /^(\s*)(?:[-*]|(\d{1,4})\.) +(\S.*)$/.exec(line);
+      if (heading) {
+        endLines();
+        items = null;
+        // Not a real heading: those are the page's own topics.
+        const element = document.createElement('p');
+        element.className = 'suggestion-heading is-level-' + heading[1].length;
+        element.append(...inlineNodes(heading[2], trusted));
+        blocks.push(element);
+      } else if (item) {
+        endLines();
+        const [, indent, number, content] = item;
+        const nested = indent.length >= 2;
+        const kind = (number ? 'ol' : 'ul') + nested;
+        if (items?.kind !== kind) {
+          const element = document.createElement(number ? 'ol' : 'ul');
+          if (number) element.start = Number(number);
+          element.classList.toggle('is-nested', nested);
+          items = { element, kind };
+          blocks.push(element);
+        }
+        const entry = document.createElement('li');
+        entry.append(...inlineNodes(content, trusted));
+        items.element.append(entry);
+      } else {
+        items = null;
+        lines.push(line);
+      }
+    }
+    endLines();
+    endQuote();
+    return blocks;
+  }
+
+  /**
+   * A message's [text] with its formatting, and #123 linked to that suggestion. Only [trusted] text (the site
+   * owner's) can have links that show other text than their address: anyone can write here, and could hide a harmful
+   * link behind a harmless name.
+   */
+  function formatted(text, trusted) {
+    const box = document.createElement('div');
+    box.className = 'suggestion-text';
+    // Every second part is what's inside a code block.
+    text.split(/```(?:[\w+-]*\n)?([\s\S]+?)```/).forEach((part, index) => {
+      if (index % 2 === 0) {
+        box.append(...blockNodes(part, trusted));
+        return;
+      }
+      const pre = document.createElement('pre');
+      const code = document.createElement('code');
+      code.textContent = part.replace(/\n$/, '');
+      pre.append(code);
+      box.append(pre);
+    });
+    return box;
+  }
+
   /* ---------- Listing ---------- */
 
   // TBD: the developer is waiting for a reply.
@@ -467,6 +651,7 @@
     const li = document.createElement('li');
     li.className = 'suggestion';
     li.dataset.id = item.id;
+    li.id = `suggestion-${item.id}`; // what #123 in a message links to
     // What the search box looks through: the suggestion, its beta tag, its replies, and who wrote them.
     li.dataset.search = [item.text, item.name, item.beta && 'beta', ...item.replies.flatMap(reply => [reply.text, reply.name])]
       .filter(Boolean).join('\n').toLowerCase();
@@ -508,9 +693,7 @@
       meta.append(done);
     }
 
-    const text = document.createElement('p');
-    text.className = 'suggestion-text';
-    text.textContent = item.text;
+    const text = formatted(item.text, false);
     const body = document.createElement('div');
     body.className = 'suggestion-body';
     body.append(meta, text);
@@ -796,8 +979,7 @@
       time.textContent = dateFormat.format(reply.created_at);
       heading.append(time);
       if (reply.edited_at) heading.append(editedMark(reply.edited_at));
-      const text = document.createElement('p');
-      text.textContent = reply.text;
+      const text = formatted(reply.text, reply.from_owner);
       text.hidden = !reply.text;
       const tools = document.createElement('span');
       tools.className = 'suggestion-reply-tools';
@@ -1057,19 +1239,6 @@
 
   let announcement; // { text, updated_at }, null when there's none, undefined until the server said
 
-  /** [text] with its links made clickable. Everything else stays plain text. */
-  function withLinks(text) {
-    return text.split(/(https?:\/\/[^\s<>"]*[^\s<>"'.,:;!?)\]])/).map((part, index) => {
-      if (index % 2 === 0) return part;
-      const link = document.createElement('a');
-      link.href = part;
-      link.textContent = part;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      return link;
-    });
-  }
-
   async function saveAnnouncement(text) {
     await request('/announcement', {
       method: 'PATCH',
@@ -1090,10 +1259,7 @@
     const time = document.createElement('time');
     time.dateTime = new Date(announcement.updated_at).toISOString();
     time.textContent = dateFormat.format(announcement.updated_at);
-    const text = document.createElement('p');
-    text.className = 'suggestion-text';
-    text.append(...withLinks(announcement.text));
-    announcementBox.append(announcementLabel(time), text);
+    announcementBox.append(announcementLabel(time), formatted(announcement.text, true));
     if (!password) return;
     const row = document.createElement('div');
     row.className = 'suggestion-admin-actions';
@@ -1239,13 +1405,50 @@
         first = false;
         cursor = page.next;
         applySearch(Boolean(cursor));
+        if (linkedId) showLinked();
       } while (cursor);
+      if (linkedId) {
+        setStatus(listStatus, `Suggestion #${linkedId} doesn't exist, or was deleted.`, 'error');
+        listStatus.scrollIntoView({ block: 'center' });
+        linkedId = null;
+      }
     } catch (error) {
       if (id !== loadId) return;
       if (first) list.replaceChildren();
       setStatus(listStatus, error.message, 'error');
     }
   }
+
+  /* ---------- Links to a suggestion ---------- */
+
+  /** Scrolls to the linked suggestion and marks it, if the list has it already. */
+  function showLinked() {
+    const target = $(`suggestion-${linkedId}`);
+    if (!target) return false;
+    linkedId = null;
+    if (target.hidden) searchField.value = searchText = '';
+    applySearch(); // also clears what an earlier link said
+    list.querySelector('.is-linked')?.classList.remove('is-linked');
+    target.classList.add('is-linked');
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+    return true;
+  }
+
+  /** Opens the suggestion the address links to (#suggestion-123), in the All tab when the open one doesn't have it. */
+  function openLinked() {
+    linkedId = /^#suggestion-(\d+)$/.exec(location.hash)?.[1] ?? null;
+    if (!linkedId || showLinked()) return;
+    searchField.value = searchText = '';
+    selectTab('all', true);
+  }
+  window.addEventListener('hashchange', openLinked);
+  // Pressing the same link again doesn't change the address.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#suggestion-"]');
+    if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) openLinked();
+  });
 
   searchField.addEventListener('input', () => {
     searchText = searchField.value;
@@ -1262,7 +1465,9 @@
     sortButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sort === sort)));
   }
 
-  function selectTab(value) {
+  /** [linked]: opened to find a linked suggestion. Picking a tab stops looking for one. */
+  function selectTab(value, linked = false) {
+    if (!linked) linkedId = null;
     status = value;
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.status === value)));
     applySort();
@@ -1316,6 +1521,10 @@
     return;
   }
   showAdmin();
-  applySort();
-  loadSuggestions();
+  if (/^#suggestion-\d+$/.test(location.hash)) {
+    openLinked();
+  } else {
+    applySort();
+    loadSuggestions();
+  }
 })();

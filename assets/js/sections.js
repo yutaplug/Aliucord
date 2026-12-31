@@ -58,7 +58,9 @@ document.querySelectorAll('body link[rel~="icon"]').forEach(icon => document.hea
   function selectSection(scroll) {
     let anchor;
     try { anchor = decodeURIComponent(location.hash.slice(1)); } catch { anchor = ''; }
-    const target = document.getElementById(anchor);
+    // A link to one suggestion: suggestions.js scrolls to it once it's loaded.
+    const target = document.getElementById(anchor) ||
+      (/^suggestion-\d+$/.test(anchor) ? document.getElementById('suggestions') : null);
     const selected = panels.find(panel => target && panel.contains(target)) || panels[0];
     panels.forEach((panel, index) => {
       panel.hidden = panel !== selected;

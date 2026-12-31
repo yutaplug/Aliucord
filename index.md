@@ -1,12 +1,12 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-38">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-39">
 <script src="/Aliucord/assets/js/accent.js?v=1"></script>
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
-<script src="/Aliucord/assets/js/sections.js?v=4" defer></script>
+<script src="/Aliucord/assets/js/sections.js?v=5" defer></script>
 <script src="/Aliucord/assets/js/theme-search.js?v=3" defer></script>
 <script src="/Aliucord/assets/js/search.js?v=4" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=20" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=21" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
@@ -1497,6 +1497,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
     <span class="suggestion-count" id="suggestion-count">0 / 2000</span>
   </div>
   <p class="suggestion-hint">Add as many screenshots and log files (.txt or .log) as you need, and one video of up to 25 MB. Only the developer can open logs.</p>
+  <p class="suggestion-hint">You can use formatting like on Discord: <code>**bold**</code>, <code>*italic*</code>, <code>`code`</code>, lists and quotes. Write <code>#</code> and a number, like <code>#123</code>, to link another suggestion.</p>
   <ul class="suggestion-previews" id="suggestion-previews"></ul>
   <div class="suggestion-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="suggestion-actions">
