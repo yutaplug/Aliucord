@@ -619,6 +619,15 @@ They only play with `Custom sounds` on in Themes plugin settings.
 | `stream_user_joined`, `stream_user_left` | Someone starts or stops watching |
 | `reconnect` | The call reconnects |
 
+These need Themes 1.0.15 or newer, and Newer call sounds turned on in Fixes:
+
+| Name | When it plays |
+| --- | --- |
+| `camera_on`, `camera_off` | You turn your camera on or off |
+| `disconnect` | You leave a call. Without it, your theme's `user_leave` plays |
+| `activity_launch`, `activity_end` | An activity starts in your call, or yours ends |
+| `activity_user_join`, `activity_user_left` | Someone joins or leaves your activity |
+
 ### Simple colors {#simple-colors}
 
 Start with these. You can change single things afterwards in `colors`, which wins over them.
@@ -979,7 +988,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Gap above search results:** no more empty space between the search box and the results or suggestions when you search messages.
 - **Server sheet:** fixes the server sheet sometimes opening scrolled down, with its buttons over the banner, or see-through. Replaces ServerSheetFix.
 - **Server nickname:** fixes not being able to change your server nickname without Nitro. Replaces ServerNicknameFix.
-- **Server settings:** fixes the bans list and audit log not loading in server settings, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Integrations lists the server's bots and apps: tap one to see its description and who added it, or to remove it. Its Command permissions choose which roles, members and channels can use a bot's commands, all together or one by one (needs Manage Roles). Replaces ServerSettingsFix.
+- **Server settings:** fixes the bans list and audit log not loading in server settings, long bans lists taking a while to show, and invites with newer durations (like 30 days) not showing or counting down (they showed 00:00:00:00). Integrations lists the server's bots and apps: tap one to see its description and who added it, or to remove it. Its Command permissions choose which roles, members and channels can use a bot's commands, all together or one by one (needs Manage Roles). Replaces ServerSettingsFix.
 - **Delete server:** fixes deleting a server failing with "You are unauthorized to perform this request" when you have 2FA.
 - **Server long press:** fixes holding a server or folder: its menu no longer closes by itself when you let go, and moving your finger after the menu opens drags it, instead of sliding the server list with the menu still open.
 - **QR code login:** fixes logging in on a computer by scanning its QR code when your account has 2FA or asks for your password. Replaces QRCodeLogin.
@@ -1014,6 +1023,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Debug log:** Aliucord's Open Debug Log opens a debug log you can search, narrow down to warnings or errors, and share, save or copy with private data hidden. Tap an entry to see all of it. Replaces Logcat.
 - **Tapping emojis and links:** fixes tapping an emoji, link or mention in a message opening the one next to it.
 - **Role names in the member list:** fixes a renamed role keeping its old name in the member list until the app is restarted.
+- **Slow member list:** members load sooner when you open or scroll a server's member list, mostly in large servers.
 - **Copy message link:** replaces Share in the message menu with Copy Message Link, which copies the message's link like newer Discord. Replaces CopyUrlInsteadOfShare and MessageLinkContext.
 - **Copy channel link:** adds Copy Link to the menu from holding a channel, a thread or a forum post, like newer Discord. Replaces CopyLinks.
 - **Copied message:** fixes "Copied to clipboard" showing twice when you copy something on Android 13 and newer, where Android shows it too.
@@ -1066,6 +1076,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Missing messages:** messages sent while the app was in the background are no longer missing when you open their channel, like from a notification. Opening a reaction's notification shows the reactions on the message too.
 - **Flickering mentions in embeds:** roles, people and channels mentioned in an embed no longer turn into "deleted-role", "invalid-user" or "deleted-channel" for a moment, like when you react to a message to get a role.
 - **Blurry server icons:** server icons no longer turn blurry when you move servers around in the server list.
+- **Profile picture quality:** profile pictures, banners and server icons no longer get blurry or jagged when you crop them.
 - **Original file names:** files show and download with the name they were sent with, including spaces and characters like Japanese ones, instead of a name with those left out or replaced with _. Files you send keep their name too, instead of having ? for such characters.
 - **Spoilers in search and pins:** tapping a spoiler in search, pins or your mentions reveals it instead of jumping to the message.
 - **Search button on small screens:** the search button is above a server's channels on narrow phones too, instead of in the side menu in place of Threads.
@@ -1149,6 +1160,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Media, files and links:** adds a Media button above the member list, which shows the images and videos, files and links sent in the channel or DM. Swipe between images, or hold one to jump to its message. Replaces ChannelTabs.
   - The button at the top of the page switches between a grid and a list.
   - "Tabs on the left" (off) puts the tabs at the left side with larger text, like newer Discord, instead of in the middle.
+  - "No swiping between tabs" (off) only changes tabs when you tap them, and "Hide the button in" hides the Media button in servers and DMs you pick.
+- **Newer call sounds:** plays newer Discord's sounds when you turn your camera on or off, when you leave a call, and when an activity starts or ends or people join and leave it. Each can be turned off, and themes can replace them (see [Sounds](#theme-sounds)).
 - **Call time:** shows how long the call in a server voice channel has been going, in green at the right of its row in the channel list, counting up every second, in Discord's monospace font. Replaces TotalCallTime.
 - **Message apps:** adds Apps to the message menu and the ⋮ menu of profiles, to find and use the app commands available there. Replaces MessageApps.
 - **Server discovery:** adds a Discover button (a compass) under Add a Server, to browse, search, preview and join public servers, or find apps and add them to your account or server. Replaces ServerDiscovery.
@@ -1157,6 +1170,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Where to open it:** the compass in the chat box, the Apps tab in the + menu, Activities in a call, or the button in a voice channel's sheet.
   - **While playing:** the activity's bar shows who's in it, and you can minimize it to a small window to keep using the app.
   - **Buttons:** hold one to hide it, move it or change its icon. With the chat box button hidden, /apps opens the launcher. With Modern chat box on, an option hides the button while you type.
+- **Cropping profile pictures:** shows the circle your profile picture will be in while you crop it. To crop the same picture again, tap your profile picture and then "Crop Again" before you leave the page.
 - **Recent avatars:** changing your avatar in User Profile shows your six most recent profile pictures, synced with Discord. Tap one to use it again (saved with Save, like a picked picture), or hold it to remove it from the list. Replaces RecentProfilePictures.
 - **Delete app replies:** delete an app's reply to a command or app you used, in servers and DMs, like in newer Discord.
 - **Profile effects:** shows people's name styles, role gradients, profile colors, frames and animated effects. Each can be turned off. Replaces ProfileEffects.
@@ -1240,7 +1254,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - **Size:** how big the picture is for people without it, from 32 to 128 pixels.
   - **Invisible link text** (off): others see a gap instead of the emoji's name when there's other text in the message.
   - **Send as plain links** (off): emojis between text are sent as their full link, instead of as a name with the link behind it.
-- **Fake stickers:** the same for stickers from other servers and Discord's own, in the size you pick. Most of Discord's own are sent as a GIF made on your phone, so you need to be allowed to send files in the channel. Replaces FakeStickers.
+- **Fake stickers:** the same for stickers from other servers, Discord's own, and ones that are locked because their server lost boosts, in the size you pick. Most of Discord's own are sent as a GIF made on your phone, so you need to be allowed to send files in the channel. Replaces FakeStickers.
 - **UserPFP avatars:** shows the profile pictures people set in the UserPFP database, in profiles, or everywhere with "Also outside of profiles". [How to get your own](#userpfp). Replaces UserPFP.
 - **UserBG banners:** shows the profile banners people set in the USRBG database when they have none from Nitro. [How to get your own](#userbg). Replaces UserBG.
 - **Decor avatar decorations:** shows the avatar decorations people picked in Decor, also with Vencord, when they have none from Discord. Tap "Choose your decoration" in its options to sign in to Decor and pick your own. Replaces FakeDecor.
@@ -1287,7 +1301,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Mark all as read:** hold the Direct Messages button at the top of the server list to mark all your DMs, or all your servers (with their threads and forum posts), as read. Replaces ReadAll and ReadAllButton.
 - **Install plugins from anywhere:** install plugin zips and links from any server, channel or DM, not only the Aliucord server's plugin channels: from the message and link menus, and with Plugin install buttons, which ask first for plugins nobody there has checked. Replaces PluginDownloaderEverywhere.
 - **Device status:** status dots show the device someone is on (a phone, a computer, a browser, a console or a VR headset) in their status's color. Replaces BetterStatusIndicators.
-  - Options add a ring in the status's color around avatars, separately for the member list, DMs, friends list, chat, profiles, User Settings and the bottom bar. "Ring thickness" makes them thinner or thicker.
+  - Options add a ring in the status's color around avatars, separately for the member list, DMs, friends list, chat, profiles, User Settings and the bottom bar. "Ring thickness" makes them thinner or thicker, and "Outside the picture" (off) puts them around avatars instead of over their edge.
   - Options add icons for each of their devices next to names in the member list, DMs, friends list and profiles, with or without the status dot's. The one for DMs also shows them at the top of the chat.
   - "Your theme's colors" (off) gives the icons and rings your theme's green, yellow and red. Works with Themes and Themer.
 - **View profile pictures:** tap the avatar (decorations included) or banner in someone's profile, or a server's icon or banner in its profile, to see it in full screen. Replaces ViewProfileImages.
@@ -1295,6 +1309,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Hide server banners:** profiles show the person's own banner instead of the banner they set for that server.
 - **Always animate:** animated profile pictures play in chats, the member list, DMs and other lists, and animated server icons in the server list. Pick either or both. Uses more data and battery. Replaces AlwaysAnimate.
 - **Open the keyboard when replying:** replying to a message opens the keyboard, so you can start typing right away. Works with Swipe to reply too.
+- **Expandable chat box:** once your message has five lines, a button under the + makes the chat box taller, and another one there makes it full screen. Sending or going back makes it small again. Its options change how tall it gets, and can show the button with fewer lines too.
 - **Look up members:** adds the /profile command, which opens the profile of anyone in the server. Type a name and pick them from the list, without having to find a message or mention from them.
 - **Edit messages locally:** adds Edit Locally to a message's menu, to change the text of any message. Only you see it, nothing is sent, and the original is back when you restart the app. Replaces EditMessagesLocally.
 - **Unread messages:** changes where chats open and when new messages count as read. Each part has its own switch in its options:
@@ -1334,7 +1349,9 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - **Buttons:** they're rounded, and one Call button asks if you want a voice or a video call. The edit buttons on your own profile follow its colors, or your custom theme's accent color.
   - **Notes:** the note is one row that opens its own screen, where you save it with Save.
 - **Modern emoji panel:** the chat box's panel with emojis, GIFs and stickers looks like newer Discord's, with a lower row of servers. Drag it up from anywhere to make it taller, up to the top of the chat, and down to make it smaller or close it.
-  - Its options also change its height (by default newer Discord's), and how many emojis are in a row, from 5 to 12. To only change those, turn off "Newer look".
+  - The newer look and each part of it, the lower row of servers and dragging can be turned off on their own. With "Drag from anywhere" off, only the bar at the top drags the panel.
+  - Its options also change its height (by default newer Discord's), and how many emojis are in a row, from 5 to 12.
+- **Newer font:** shows text in gg sans, newer Discord's font, with bolder names and brighter, bigger messages in chat. "Newer message text size" in its options turns off the bigger size. Fonts from Themes, FallbackFont and ForceSystemFont are used instead of it when you have those.
 
 Newer server settings (Backports) is listed there too.
 
@@ -1362,9 +1379,11 @@ Newer server settings (Backports) is listed there too.
 - **Bigger media picker:** makes the media picker (the + button by the chat box) cover half, two thirds or almost all of the screen, so you see more photos and files at once.
 - **Fixes in settings:** adds Fixes to the Aliucord section of User Settings, under Plugins, to open its settings in one tap. On by default.
 - **Changelog colors:** Fixes' changelog shows its groups, and the plugins a new option replaces, in color.
+- **Bigger version numbers:** makes the version numbers in changelogs bigger, so it's easier to see where each version starts.
 - **Hide invite in member list:** hides the Invite members button at the top of a server's member list. Replaces LayoutController.
 - **Reactions sheet:** shows who reacted to a message in a sheet instead of a full screen, with a tab for each reaction. On by default. Replaces OpenProfileInReactions.
   - Tap someone to open their profile, or hold an emoji to see its details.
+  - "Taller sheet" (off) makes it always cover at least half of the screen, like in newer Discord.
 - **Channel list spacing:** less space between categories and between channels in the channel list, each set on its own.
 - **Fully collapse categories:** collapsed muted categories also hide their voice channels with people in them (the one you're in stays), like they hide unread channels, with an optional small voice icon on the category while someone's there. Turn off "Only muted categories" to do it in every collapsed category.
 - **Square server icons:** server icons in the server list are rounded squares like in newer Discord instead of circles, along with Direct Messages and folders. Pick how rounded their corners are, from square to very rounded, and whether unread DMs get them too. Two options, both on, give folders and the small servers inside them newer Discord's corners. "Add a Server and Discover too" (on) does the same for the round buttons under your servers. Replaces SquareServers.
@@ -1376,6 +1395,9 @@ Newer server settings (Backports) is listed there too.
 - **Hide wave button on join messages:** hides the "Wave to say hi!" button under join messages. Replaces LayoutController.
 - **Hide top bar items:** pick what to hide in the bar above a chat: the members, search, threads, call and menu buttons, the unread count, or the channel's icon, name, status and the text under it, or the whole bar, so the chat starts at the top of the screen. Replaces NoBurnIn.
   - "Search in the side menu" puts Search in place of Threads in the menu you open by swiping left. Hold it to open the threads.
+  - With the menu button hidden, tapping the unread count opens the channel list.
+- **Hide member list buttons:** pick what to hide above the member list, which you open by swiping left: Search, Threads, Pins, Notifications, Settings, and Call and Video in DMs.
+- **Hide chat next to open lists:** makes the channel list and member list as wide as the screen when open, without the strip of chat at the side. Swipe to get back to the chat. Wide screens keep the chat.
 - **Hide chat scrollbar:** hides the scrollbar at the side of a chat.
 - **Hide mention badges of muted servers and channels:** servers, categories, channels and threads you muted no longer show the red number for unread mentions. The mentions are still in Recent Mentions, and direct messages keep their numbers.
 - **No threads icon on channels:** channels with active threads keep their normal icon in the channel list, like in newer Discord. Works with the old icons too, and turns on by itself with Newer icons.
@@ -1388,6 +1410,7 @@ Newer server settings (Backports) is listed there too.
 - **Newer icons:** replaces nearly 600 of Discord's icons with the ones from newer Discord, in the same colors and sizes. Needs a restart, and Android 6 or newer. Replaces NewIcons and UITweaks.
 - **Line beside the open server's folder:** when the server you're in is in a closed folder, the folder has the line beside it that servers have.
 - **Compact messages:** shows chats in an IRC style, like compact mode on desktop: the time, the name and the message on one line, so more messages fit on the screen. Messages with only emojis show them at their normal size. When someone sends several messages in a row, only the first shows the time. "Show profile pictures" (off) adds a small picture before each name and above replies, and "Show role icons" (off) shows role icons. Replaces IRC.
+  - More options, all off: put the pictures next to the time, hide server tags, start the text below the name, and show the name only once when someone sends several messages in a row.
 - **Message menu:** hide the options you don't use in the menu from holding a message, drag the others into the order you want, and put the ones you rarely need behind "Show more". Options added by Fixes and other plugins work too. Replaces HideMessageChatActions.
   - It also has newer Discord's Message and Mention, hidden until you add them.
   - "Options shown at first" picks how many options show before you swipe the menu up.
