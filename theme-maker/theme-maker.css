@@ -172,6 +172,7 @@ main :is(input[type="text"], input[type="url"], input[type="search"], input[type
 .p-profile-tag { font-weight: 400; }
 .profile-buttons { display: flex; justify-content: space-around; padding: 14px 4px; }
 .p-profile-button, .p-profile-friend { display: grid; justify-items: center; gap: 4px; font-size: 12px; }
+.p-profile-body { flex: 1; padding-bottom: 16px; }
 .p-settings-line { display: block; flex: none; height: 1px; }
 .phone .p-settings-title { padding: 16px 16px 8px; }
 .p-profile-card, .screen-profile .p-field { margin: 0 16px; padding: 12px; border-radius: 8px; }

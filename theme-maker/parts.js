@@ -98,7 +98,8 @@ const PARTS = [
   ['button-red', 'Red button', 'background-color', 'color', 'status_red_500'],
   ['button-text', 'Text of a button', 'color', 'color', 'white'],
   // Profile
-  ['profile', 'Profile', 'background-color', 'view', 'colorBackgroundTertiary'],
+  ['profile', 'Top of a profile', 'background-color', 'view', 'colorBackgroundTertiary'],
+  ['profile-body', 'Rest of a profile', 'background-color', 'view', 'colorBackgroundSecondary'],
   ['profile-name', 'Name in a profile', 'color', 'code', 'colorHeaderPrimary'],
   ['profile-tag', 'Tag after the name in a profile', 'color', 'code', 'colorHeaderSecondary'],
   ['profile-button', 'Buttons in a profile', 'color', 'view', 'primary_300'],
@@ -210,12 +211,12 @@ const SCREENS = [
     <div class="profile-text">${part('profile-name', 'Nova')}${part('profile-tag', '#0042')}</div>
     <div class="profile-buttons">${part('profile-button', `${icon('chat')}Message`)}${part('profile-button', `${icon('phone')}Call`)}${part('profile-button', `${icon('video')}Video`)}${part('profile-friend', `${icon('people')}Add Friend`)}</div>
     ${part('settings-line')}
-    ${part('settings-title', 'About me', 'caps')}
+    ${block('profile-body', `${part('settings-title', 'About me', 'caps')}
     ${block('profile-card', part('profile-text', 'Plants, mostly. Ask me about ferns.'))}
     ${part('settings-title', 'Voice settings', 'caps')}
     ${block('profile-card', `<div class="setting">${part('profile-item', 'Mute')}${part('switch', '<i></i>')}</div>`)}
     ${part('settings-title', 'Note', 'caps')}
-    ${block('field', part('chat-box-hint', 'Tap to add a note'))}`, panel: 'profile' },
+    ${block('field', part('chat-box-hint', 'Tap to add a note'))}`)}`, panel: 'profile' },
   { id: 'settings', label: 'Settings', html: `
     ${topBar('User Settings', 'gear')}
     <div class="settings-list">
