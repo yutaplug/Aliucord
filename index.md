@@ -688,7 +688,8 @@ For embeds and the DMs button, `primary_700` and `background_secondary` win over
 | `brand_new_260` | The text of mentions |
 | `brand_500_alpha_20` | Behind mentions, and behind reactions you added |
 | `brand_new_560` | The border of reactions you added |
-| `link` | Links |
+| `link` | Links in messages |
+| `link_500` | Links in other places, like the login page |
 
 ### Colors: spoilers and status {#theme-colors-other}
 
