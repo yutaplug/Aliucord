@@ -34,6 +34,7 @@
   const adminBar = $('suggestion-admin-bar');
   const announcementBox = $('suggestion-announcement');
   const announceButton = $('suggestion-announce');
+  const recentlyDone = $('suggestion-recently-done');
   const manage = $('suggestion-manage');
   const login = $('suggestion-login');
   const loginStatus = $('suggestion-login-status');
@@ -1080,7 +1081,7 @@
     renderAnnouncement();
   }
 
-  /** Shows the announcement above the suggestions. The site owner gets Edit and Remove under it, or Add without one. */
+  /** Shows the announcement above the form. The site owner gets Edit and Remove under it, or Add without one. */
   function renderAnnouncement() {
     announceButton.hidden = !password || announcement !== null;
     announcementBox.hidden = !announcement;
@@ -1134,7 +1135,7 @@
     field.maxLength = MAX_TEXT;
     field.required = true;
     field.value = announcement?.text ?? '';
-    field.placeholder = 'Everyone sees this above the suggestions.';
+    field.placeholder = 'Everyone sees this above the suggestion form.';
     field.setAttribute('aria-label', 'Announcement');
     const row = document.createElement('div');
     row.className = 'suggestion-admin-actions';
@@ -1180,6 +1181,8 @@
     browser.querySelectorAll('[data-count]').forEach(element => {
       element.textContent = values[element.dataset.count];
     });
+    recentlyDone.hidden = !counts.recently_done;
+    recentlyDone.textContent = `(${counts.recently_done} recently done)`;
   }
 
   /**

@@ -1,12 +1,12 @@
 # Aliucord documentation
 
-<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-37">
+<link rel="stylesheet" href="/Aliucord/assets/css/custom.css?v=dark-38">
 <script src="/Aliucord/assets/js/accent.js?v=1"></script>
 <link rel="icon" type="image/svg+xml" href="/Aliucord/assets/favicon.svg">
 <script src="/Aliucord/assets/js/sections.js?v=4" defer></script>
 <script src="/Aliucord/assets/js/theme-search.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/search.js?v=3" defer></script>
-<script src="/Aliucord/assets/js/suggestions.js?v=19" defer></script>
+<script src="/Aliucord/assets/js/search.js?v=4" defer></script>
+<script src="/Aliucord/assets/js/suggestions.js?v=20" defer></script>
 <script src="/Aliucord/assets/js/fixes-beta.js?v=3" defer></script>
 
 <nav class="section-selector" aria-label="Documentation sections">
@@ -1482,6 +1482,8 @@ The beta is the newest build of [Fixes](#fixes), with changes that aren't releas
 ### Suggest something for Fixes
 Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You don't need an account, and nothing about you is shown with your suggestion unless you add a name. Everyone can see the suggestions below and vote on them, and they're marked done once they're in Fixes and whoever sent them replied that it works. Anyone can reply to a suggestion. You can edit, delete or mark done the ones you sent yourself, as long as you're on the same internet connection you sent them from.
 
+<div class="suggestion-announcement" id="suggestion-announcement" role="note" aria-label="Announcement" hidden></div>
+
 <form class="suggestion-form" id="suggestion-form" data-api="https://aliucord-suggestions.pages.dev" novalidate>
   <p class="suggestion-warning" role="note"><strong>No NSFW content.</strong> Suggestions, replies, screenshots or videos with NSFW content are deleted, and whoever sent them is banned from sending suggestions.</p>
   <label class="suggestion-label" for="suggestion-name">Name <span class="suggestion-optional">(optional)</span></label>
@@ -1509,7 +1511,7 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
   <div class="suggestion-tabs" role="group" aria-label="Show suggestions">
     <button type="button" data-status="open" aria-pressed="true">Open <span class="suggestion-tab-count" data-count="open"></span></button>
     <button type="button" data-status="tbd" aria-pressed="false" title="Waiting for a reply">TBD <span class="suggestion-tab-count" data-count="tbd"></span></button>
-    <button type="button" data-status="done" aria-pressed="false">Done <span class="suggestion-tab-count" data-count="done"></span></button>
+    <button type="button" data-status="done" aria-pressed="false">Done <span class="suggestion-tab-count" data-count="done"></span> <span class="suggestion-tab-count" id="suggestion-recently-done" title="Marked done in the last 24 hours" hidden></span></button>
     <button type="button" data-status="all" aria-pressed="false">All <span class="suggestion-tab-count" data-count="all"></span></button>
   </div>
   <div class="suggestion-sort" role="group" aria-label="Sort suggestions">
@@ -1520,7 +1522,6 @@ Have an idea for [Fixes](#fixes), or something it should fix? Send it here. You 
     <button type="button" data-sort="done" aria-pressed="false" hidden>Recently done</button>
   </div>
   <div class="suggestion-admin-bar" id="suggestion-admin-bar" hidden>Managing suggestions <button type="button" class="suggestion-link" id="suggestion-announce" hidden>Add announcement</button> <button type="button" class="suggestion-link" id="suggestion-logout">Log out</button></div>
-  <div class="suggestion-announcement" id="suggestion-announcement" role="note" aria-label="Announcement" hidden></div>
   <p class="suggestion-status" id="suggestion-list-status" role="status">Loading suggestions…</p>
   <ol class="suggestion-list" id="suggestion-list"></ol>
   <details class="suggestion-manage" id="suggestion-manage">

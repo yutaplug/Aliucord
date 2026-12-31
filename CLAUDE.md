@@ -48,7 +48,7 @@ The plugins are in their own repo, [`yutaplugins`](https://github.com/yutaplug/y
 
 The API is `_worker/`, a Cloudflare Pages project (`aliucord-suggestions`) with a D1 database, at https://aliucord-suggestions.pages.dev. Its routes are listed at the top of `_worker/src/index.js`.
 
-The user can put one announcement above the suggestions, on the page itself while managing them (`PATCH /announcement`; an empty text removes it). Only change it when the user asks.
+The user can put one announcement above the suggestion form, on the page itself while managing them (`PATCH /announcement`; an empty text removes it). Only change it when the user asks.
 
 ### Reading and answering
 

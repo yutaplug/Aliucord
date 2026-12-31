@@ -621,7 +621,7 @@ details > summary + p { margin-top: 0; }
   font-size: 0.88rem;
 }
 .suggestion-admin-bar[hidden], .suggestion-manage[hidden] { display: none; }
-/* The owner's announcement above the suggestions. */
+/* The owner's announcement above the suggestion form. */
 .suggestion-announcement[hidden], .suggestion-link[hidden] { display: none; }
 .suggestion-announcement {
   margin-bottom: 1rem;

@@ -2,8 +2,9 @@
 //
 //   GET    /suggestions?status=open|tbd|done|all&sort=new|top|answered|done&cursor=<next>  public list, with each one's replies
 //                              (answered: by its latest reply, done: by when it was marked done). The first page also has
-//                              announcement: {"text", "updated_at"}, or null when there's none
-//   PATCH  /announcement       admin: JSON {"text": "..."} sets the announcement above the suggestions; an empty text removes it
+//                              announcement: {"text", "updated_at"}, or null when there's none. counts has how many
+//                              have each status, and recently_done: those marked done within RECENTLY_DONE_MS
+//   PATCH  /announcement       admin: JSON {"text": "..."} sets the announcement above the suggestion form; an empty text removes it
 //   POST   /suggestions        multipart form: text, name (optional), beta ("1" if sent from the Fixes beta), images, logs,
 //                              website (honeypot)
 //   POST   /suggestions/<id>/vote  JSON {"value": 1 | -1 | 0}, one vote per sender; 0 takes it back
@@ -33,6 +34,7 @@
 // TBD (waiting for a reply) is an open suggestion with waiting = 1: the status column only allows open and done.
 const STATUS_SQL = "CASE WHEN status = 'open' AND waiting = 1 THEN 'tbd' ELSE status END";
 const STATUSES = ['open', 'tbd', 'done'];
+const RECENTLY_DONE_MS = 24 * 60 * 60 * 1000; // the site says "in the last 24 hours"
 
 const MIN_TEXT = 5;
 const MAX_TEXT = 2000;
@@ -186,9 +188,10 @@ async function listSuggestions(request, url, env) {
       : recentlyAnswered ? ' ORDER BY (SELECT MAX(created_at) FROM replies WHERE suggestion_id = s.id) DESC, s.id DESC'
       : ' ORDER BY s.id DESC') +
     ' LIMIT ? OFFSET ?';
-  const [{ results: rows }, { results: countRows }, announcement] = await env.DB.batch([
+  const [{ results: rows }, { results: countRows }, { results: [recent] }, announcement] = await env.DB.batch([
     env.DB.prepare(sql).bind(sender, sender, ...args, PAGE_SIZE + 1, offset),
     env.DB.prepare(`SELECT ${STATUS_SQL} AS state, COUNT(*) AS n FROM suggestions GROUP BY state`),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM suggestions WHERE status = 'done' AND done_at > ?").bind(Date.now() - RECENTLY_DONE_MS),
     ...(cursor ? [] : [env.DB.prepare('SELECT text, updated_at FROM announcement')]),
   ]);
 
@@ -247,6 +250,7 @@ async function listSuggestions(request, url, env) {
 
   const counts = { open: 0, tbd: 0, done: 0 };
   for (const row of countRows) counts[row.state] = row.n;
+  counts.recently_done = recent.n;
   return json({
     items,
     next: rows.length <= PAGE_SIZE ? null : byOffset ? offset + PAGE_SIZE : items[items.length - 1].id,
