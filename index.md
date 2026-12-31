@@ -638,8 +638,8 @@ Start with these. You can change single things afterwards in `colors`, which win
 | Name | What it changes |
 | --- | --- |
 | `accent` | Discord's purple-blue: buttons, links, mentions, switches and the text cursor |
-| `background` | The chat, the member list, the bottom bar and most pages |
-| `background_secondary` | The server list, the channel list, the chat box, text fields, the open channel, the status bar and hidden spoilers |
+| `background` | The chat, the channel list, the member list, the bottom bar and most pages |
+| `background_secondary` | The server list, the chat box, text fields, embeds, profiles, the open channel, the status bar and hidden spoilers |
 | `mention_highlight` | Messages that mention you. Use a see-through color, or it's hard to read them |
 | `active_channel` | The open channel in the channel list |
 | `statusbar` | The status bar at the top of the screen |
@@ -652,16 +652,16 @@ These are for Discord's Dark theme.
 
 | Name | What it changes |
 | --- | --- |
-| `primary_dark_600` | The chat, the member list and most pages |
-| `primary_dark_630` | The channel list, embeds and cards |
+| `primary_dark_600` | The chat, the member list, open server folders and most pages |
+| `primary_dark_630` | The channel list, the bars at the top, embeds, reactions and cards |
 | `primary_dark_660` | The chat box |
-| `primary_dark_700` | The server list and other dark areas |
-| `primary_700` | The channel list, embeds and the server list, all at once |
+| `primary_dark_700` | The server list, profiles, text fields and other dark areas |
+| `primary_700` | Embeds, the DMs button and the status bar |
 | `primary_dark_800` | The bottom bar and floating menus |
 | `primary_630` | Code and code blocks |
 | `primary_660` | The border of code blocks |
 
-`primary_700` and `background_secondary` win over `primary_dark_630` and `primary_dark_700`. To give the channel list and the server list different colors, use only the two with `dark`.
+For embeds and the DMs button, `primary_700` and `background_secondary` win over `primary_dark_630`. The channel list and the server list only listen to the names with `dark` (`background` and `background_secondary` set those for you).
 
 ### Colors: text and icons {#theme-colors-text}
 
@@ -680,10 +680,11 @@ These are for Discord's Dark theme.
 
 | Name | What it changes |
 | --- | --- |
-| `uikit_btn_compound_color_selector_light` | Buttons |
-| `brand_new` | Switches, the BOT tag and other small parts |
-| `brand_new_500` | The send button, tips and the bar that counts new messages |
-| `brand_new_360` | The text cursor and picked options |
+| `uikit_btn_compound_color_selector_light` | Buttons, the send button, the BOT tag, tips and the bar that counts new messages |
+| `uikit_btn_compound_color_selector_dark` | Switches, picked options and the text cursor |
+| `brand_new` | The line next to messages only you can see, and a few other small parts |
+| `brand_new_500` | The tag on AutoMod's messages |
+| `brand_new_360` | The @ button when you reply, while it's on |
 | `brand_new_260` | The text of mentions |
 | `brand_500_alpha_20` | Behind mentions, and behind reactions you added |
 | `brand_new_560` | The border of reactions you added |
@@ -695,7 +696,7 @@ These are for Discord's Dark theme.
 | --- | --- |
 | `primary_300` | **Hidden spoilers** |
 | `black_alpha_10` | Spoilers you tapped |
-| `primary_600` | Hidden spoilers in the popup for new messages, and server folders |
+| `primary_600` | Hidden spoilers in the popup for new messages, and the corners of servers in an open folder |
 | `uikit_btn_bg_color_selector_red` | Ping badges, errors, red buttons and the "new messages" line |
 | `uikit_btn_bg_color_selector_green` | Green buttons, and things that are live |
 | `status_yellow_500` | Warnings, and the line next to messages that mention you |
@@ -711,8 +712,10 @@ Discord's Light theme uses other names, so a theme made for Dark changes little 
 
 | What it changes | Dark | Light |
 | --- | --- | --- |
-| Chat, member list and bottom bar | `primary_dark_600`, `primary_dark_800` | `white` |
+| Chat, member list and most pages | `primary_dark_600` | `white_500` |
 | Channel list | `primary_dark_630` | `status_grey_130` |
+| Bottom bar | `primary_dark_800` | `status_grey_130` |
+| Embeds, DMs button and status bar | `primary_700` | `primary_light_200` |
 | Chat box | `primary_dark_660` | `status_grey_160` |
 | Server list | `primary_dark_700` | `status_grey_200` |
 | Titles and unread channels | `white_500` | `status_grey_900` |
@@ -722,8 +725,11 @@ Discord's Light theme uses other names, so a theme made for Dark changes little 
 | Channels | `primary_dark_360` | `status_grey_530` |
 | Muted channels | `uikit_settings_item_text_color_light` | `status_grey_300` |
 | Links | `link` | `link_light` |
+| Switches | `uikit_btn_compound_color_selector_dark` | `uikit_btn_compound_color_selector_light` |
 | Hidden spoilers | `primary_300` | `primary_700` |
 | Spoilers you tapped | `black_alpha_10` | `white_alpha_10` |
+
+In the Light theme, `white_500` is also the text on buttons, so a dark color there makes both dark.
 
 ### Drawable tints {#drawable-tints}
 

@@ -11,8 +11,8 @@
 const Engine = (() => {
   const SIMPLE = {
     accent: 'Links, buttons, mentions, switches and other parts in Discord\'s purple-blue',
-    background: 'The chat, the member list, the bottom bar and most pages',
-    background_secondary: 'The server list, the chat box, the open channel, the status bar and more',
+    background: 'The chat, the channel list, the member list, the bottom bar and most pages',
+    background_secondary: 'The server list, the chat box, text fields, embeds, the open channel, the status bar and more',
     mention_highlight: 'Messages that mention you',
     active_channel: 'The open channel',
     statusbar: 'The status bar at the top of the screen',
