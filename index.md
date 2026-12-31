@@ -979,7 +979,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
   - A popup at the top of the app lists updates: tap it to update, or swipe it away. After the restart it shows what changed.
   - It checks on startup and every 12 hours after that. "Check again" in the Updater changes how often.
   - You can get a phone notification, turn the popups off, pause updates on mobile data, or ignore plugins you don't want updates for.
-  - Tap an up-to-date plugin, or "What's new" on the Aliucord card, to see the changelog with release dates.
+  - Tap an up-to-date plugin, or "What's new" on the Aliucord card, to see the changelog with release dates. After updating several plugins at once, it shows which version each change is from.
 - **Voice and video calls:** makes calls, voice channels, camera video and screen sharing work again, with the end-to-end encryption (DAVE) Discord now requires. Replaces DaveVoice. Don't use it together with Awoocord's VoiceE2EE.
   - **Soundboard:** hear and play sounds (other servers' sounds need Nitro). You can mute it, change its volume, or mute one person's sounds.
   - **Voice Changer:** higher, deeper, robot, radio and echo voices in the call controls, with a switch to hear yourself.
@@ -1065,7 +1065,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Custom emojis in your status:** a custom status with a server's emoji (Nitro) is saved the way newer Discord saves it, instead of leaving your status empty.
 - **Joining servers with rules:** fixes "Oops! Looks like that didn't work" when joining a server that asks you to agree to its rules first. Complete now joins the server and opens it. In servers you're in, the chat box no longer turns into "You must complete a few more steps" while the app starts.
 - **Emoji and sticker server icons:** scrolling the row of server icons at the bottom of the emoji and sticker pickers no longer closes the picker when your swipe is a bit slanted.
-- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server. Tapping a server tag in the line above a reply jumps to the message, like the rest of the line. Replies no longer change to "Message could not be loaded" when the app has been open for long.
+- **Reply previews:** replies to a GIF, an image or video link, or a forward of one say "Tap to see attachment" above them instead of nothing. Tapping a reply to someone you blocked tells you to unblock them first, like newer Discord, instead of jumping to a wrong message, channel or server. Tapping a server tag in the line above a reply jumps to the message, like the rest of the line. Replies no longer change to "Message could not be loaded" when the app has been open for long. "Jump to blocked messages" (off) jumps to messages from people you blocked or ignored without unblocking them first.
 - **Policy updates screen:** the screen about Discord's updated terms and policies closes with one tap on Got it, instead of coming back until you tap the button many times.
 - **Copy token:** a Copy Token button in My Account, under Delete Account. It warns you before copying: anyone with your token has full access to your account, so never share it.
 - **Lock threads:** adds Lock Thread and Unlock Thread (Lock Post in forums) to the menu that opens when you hold a thread, if you can manage threads. In a locked thread, only people who can manage threads can send messages or open it again once it's archived.
@@ -1092,6 +1092,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Blurry server icons:** server icons no longer turn blurry when you move servers around in the server list.
 - **Profile picture quality:** profile pictures, banners and server icons no longer get blurry or jagged when you crop them.
 - **Original file names:** files show and download with the name they were sent with, including spaces and characters like Japanese ones, instead of a name with those left out or replaced with _. Files you send keep their name too, instead of having ? for such characters.
+- **Downloads without an extension:** images and videos downloaded from embeds always get their extension, like .png or .jpg, so other apps can open them.
 - **Spoilers in search and pins:** tapping a spoiler in search, pins or your mentions reveals it instead of jumping to the message.
 - **Search button on small screens:** the search button is above a server's channels on narrow phones too, instead of in the side menu in place of Threads.
 - **Saving your profile:** saving your avatar, banner or bio works when Discord asks for a captcha, by showing it, instead of failing.
@@ -1174,8 +1175,8 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Media, files and links:** adds a Media button above the member list, which shows the images and videos, files and links sent in the channel or DM. Swipe between images, or hold one to jump to its message. Replaces ChannelTabs.
   - The button at the top of the page switches between a grid and a list.
   - "Tabs on the left" (off) puts the tabs at the left side with larger text, like newer Discord, instead of in the middle.
-  - "No swiping between tabs" (off) only changes tabs when you tap them, and "Hide the button in" hides the Media button in servers and DMs you pick.
-- **Newer call sounds:** plays newer Discord's sounds when you turn your camera on or off, when you leave a call, and when an activity starts or ends or people join and leave it. Each can be turned off, and themes can replace them (see [Sounds](#theme-sounds)).
+  - "No swiping between tabs" (off) only changes tabs when you tap them, and "Hide the button in" hides the Media button in servers and DMs you pick, or in single channels with the arrow next to a server.
+- **Newer call sounds:** plays newer Discord's sounds when you turn your camera on or off, when you leave a call, and when an activity starts or ends or people join and leave it. Activity sounds follow the media volume. Each can be turned off, and themes can replace them (see [Sounds](#theme-sounds)).
 - **Call time:** shows how long the call in a server voice channel has been going, in green at the right of its row in the channel list, counting up every second, in Discord's monospace font. Replaces TotalCallTime.
 - **Message apps:** adds Apps to the message menu and the ⋮ menu of profiles, to find and use the app commands available there. Replaces MessageApps.
 - **Server discovery:** adds a Discover button (a compass) under Add a Server, to browse, search, preview and join public servers, or find apps and add them to your account or server. Replaces ServerDiscovery.
@@ -1246,10 +1247,11 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Reaction popups:** a popup at the top of the screen shows when someone reacts to one of your messages while you use the app. Tap it to open the message. "Show for" can limit it to direct messages. Muted servers and channels don't show any. Replaces ReactionNotifier.
 - **Post and thread options:** the menu from holding a forum post gets more of newer Discord's options: react to the post without opening it, and follow, close, pin or delete it. Threads get Join, Close and Delete. You only see the ones you're allowed to use, and an option hides the emojis to react with.
 - **Follow announcement channels:** adds Follow to the menu from holding an announcement channel you can post in, to get its posts in a server of yours. In the ones you can't post in, Discord already has a Follow button at the bottom.
-- **Newer server settings:** a server's settings are sorted into the groups newer Discord has, and get AutoMod and Stickers pages and newer role pages. You only see what you have permission for. It's in Modern layout too, with the same switch. More backported settings pages are coming soon. Replaces ManageStickers.
+- **Newer server settings:** a server's settings are sorted into the groups newer Discord has, and get AutoMod, Stickers and Soundboard pages and newer role pages. You only see what you have permission for. It's in Modern layout too, with the same switch. More backported settings pages are coming soon. Replaces ManageStickers.
   - **AutoMod:** rules that block messages, send an alert to a channel or time members out by themselves, for words you choose, commonly flagged words, spam and mass mentions. Create, change, turn off and delete them, and pick roles and channels they skip.
   - Community servers also get the rules for names in profiles and for raids.
-  - **Stickers:** add, change and delete the server's stickers. With the Create Expressions permission you can add emojis and stickers, and change your own.
+  - **Stickers:** add, change and delete the server's stickers. With the Create Expressions permission you can add emojis, stickers and sounds, and change your own.
+  - **Soundboard:** add, change and delete the server's sounds. On Android 10 and newer you can also cut a part out of longer ones.
   - **Roles:** look like in newer Discord, with how many members each has, their icon, and pages for their permissions and members, where you can add up to 30 members at once.
   - **Permissions:** roles and channels have switches for the newer ones, like Use Soundboard and Create Polls.
 - **Profile privacy:** adds newer Discord's profile options to Privacy & Safety: who can see your full profile, and whether friends are told when you update it.
@@ -1262,10 +1264,11 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 <details markdown="1">
 <summary>Other (off until you turn them on)</summary>
 
-**Fake Nitro** is one row in the Other tab with six options behind it (search finds the row and each option). The first two get around Nitro's limits, which is against Discord's terms.
+**Fake Nitro** is one row in the Other tab with seven options behind it (search finds the row and each option). The first two get around Nitro's limits, which is against Discord's terms.
 
 - **Fake emojis:** use animated emojis and emojis from other servers without Nitro, and emojis that are locked because their server lost its boosts. They're sent as a link to their picture, and Fixes shows such links as normal emojis, also from people with other mods. Others see the picture. It doesn't work for reactions, and needs a restart after you turn it on. Replaces NitroSpoof and FreeNitroEmojis.
   - **Size:** how big the picture is for people without it, from 32 to 128 pixels.
+  - **Show as pictures** (off): you see fake emojis as pictures and GIFs, like people without Fixes do. Fake stickers has it too.
   - **Invisible link text** (off): others see a gap instead of the emoji's name when there's other text in the message.
   - **Send as plain links** (off): emojis between text are sent as their full link, instead of as a name with the link behind it.
 - **Fake stickers:** the same for stickers from other servers, Discord's own, and ones that are locked because their server lost boosts, in the size you pick. Most of Discord's own are sent as a GIF made on your phone, so you need to be allowed to send files in the channel. Replaces FakeStickers.
@@ -1273,6 +1276,7 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **UserBG banners:** shows the profile banners people set in the USRBG database when they have none from Nitro. [How to get your own](#userbg). Replaces UserBG.
 - **Decor avatar decorations:** shows the avatar decorations people picked in Decor, also with Vencord, when they have none from Discord. Tap "Choose your decoration" in its options to sign in to Decor and pick your own. Replaces FakeDecor.
 - **Fake profile colors:** shows the profile colors people hid in their About Me (3y3), also with Vencord, when they have none from Nitro. Tap "Choose your colors" in its options to hide your own. They use up some of your About Me's length. Needs Profile effects, with its Profile colors on.
+- **Real or fake on profiles:** labels on profiles tell if the avatar, banner, decoration and colors are Discord's or from the options above. Tap one to switch between the two.
 
 **The other options:**
 
@@ -1286,7 +1290,14 @@ After installing Fixes and restarting, a dialog lists the plugins it can replace
 - **Easier to swipe menus away:** menus that slide up from the bottom close with a short or quick swipe down. Pick how far you have to swipe in its options.
 - **Zoom into videos:** pinch to zoom into videos in the media viewer, drag to move around, double-tap to zoom in or out, or use the zoom buttons in the video's controls ("Hide the zoom buttons" in its options takes those away).
 - **GIF and sticker cache:** keeps GIFs from the picker and stickers on your phone, so they show right away next time. You can set how much space it uses and how long it keeps them, or clear it.
-- **Emoji cache:** keeps the custom emojis you see on your phone, so they show right away instead of downloading again. Its options set how much space it uses (50MB to 1GB) and have a Clear cache button.
+- **Emoji cache:** keeps the custom emojis you see on your phone, so they show right away instead of downloading again. Its options set how much space it uses (50MB to 1GB, or unlimited) and have a Clear cache button.
+- **Data saver:** uses less mobile data. Images, videos and GIFs in servers only load when you tap them, and a server's chat only when you pick a channel or close the channel list. The app starts in your DMs. Discord still sends your server list and new messages, which can't be turned off.
+  - "Save data" makes it work always instead of only on mobile data.
+  - Profile pictures, server icons and banners that aren't on your phone yet are left out, also in DMs. Each part can be turned off.
+  - Emojis and stickers, and images in DMs, load as usual unless you turn those on too.
+- **Queue messages in slowmode:** text you send while a channel's slowmode counts down waits, and is sent when it ends. Tap the line above the chat box to see, edit or cancel waiting messages. Doesn't work for files or stickers, and the app has to stay running.
+- **Clone stickers:** tap a server's sticker in a message to add it to another server where you can create stickers, save its picture or copy its link. Replaces ShittyDownloadStickers.
+- **Show permissions:** shows someone's permissions in a server on their profile, and adds View Permissions to the menu from holding a channel or category, to see what you, roles and members can do there. Replaces ShowPerms.
 - **Paste GIFs into the chat box:** picking a GIF puts its link in the chat box instead of sending it right away, so you can add a message. The GIF picker stays open, or closes after picking (always, or only after a search) with the "After picking a GIF" option. Replaces AppendGifAsUrl.
 - **Silent typing:** others don't see "is typing..." while you type. Replaces BetterSilentTyping and BestSilentTyping.
   - "Keyboard button in the chat box" adds a button to turn it on and off, which can be see-through or hidden while you type.
@@ -1363,9 +1374,9 @@ The Hide options are grouped behind one "Hide elements" row in the Layout tab, a
   - **Buttons:** they're rounded, and one Call button asks if you want a voice or a video call. The edit buttons on your own profile follow its colors, or your custom theme's accent color.
   - **Notes:** the note is one row that opens its own screen, where you save it with Save.
 - **Modern emoji panel:** the chat box's panel with emojis, GIFs and stickers looks like newer Discord's, with a lower row of servers. Drag it up from anywhere to make it taller, up to the top of the chat, and down to make it smaller or close it.
-  - The newer look and each part of it, the lower row of servers and dragging can be turned off on their own. With "Drag from anywhere" off, only the bar at the top drags the panel.
+  - The newer look and each part of it, the lower tabs and search box, the lower row of servers and dragging can be turned off on their own. With "Drag from anywhere" off, only the bar at the top drags the panel.
   - Its options also change its height (by default newer Discord's), and how many emojis are in a row, from 5 to 12.
-- **Newer font:** shows text in gg sans, newer Discord's font, with bolder names and brighter, bigger messages in chat. "Newer message text size" in its options turns off the bigger size. Fonts from Themes, FallbackFont and ForceSystemFont are used instead of it when you have those.
+- **Newer font:** shows text in gg sans, newer Discord's font, with bolder names and brighter, bigger messages in chat. "Message text" in its options can keep the old size, or use Discord 205's smaller "classic chat text size", and "Smaller channel name" (off) makes the name above the chat smaller. Fonts from Themes, FallbackFont and ForceSystemFont are used instead of it when you have those.
 
 Newer server settings (Backports) is listed there too.
 
