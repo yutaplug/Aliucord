@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aliucord theme maker</title>
+  <meta name="description" content="Make an Aliucord theme in your browser: click a part of the app and pick its color.">
+  <meta property="og:title" content="Aliucord theme maker">
+  <meta property="og:description" content="Make an Aliucord theme in your browser: click a part of the app and pick its color.">
+  <meta property="og:image" content="https://yutaplug.github.io/Aliucord/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#7C4DFF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/custom.css?v=dark-39">
+  <link rel="stylesheet" href="theme-maker.css?v=1">
+  <script src="../assets/js/accent.js?v=1"></script>
+  <script src="colors.js?v=1" defer></script>
+  <script src="engine.js?v=1" defer></script>
+  <script src="parts.js?v=1" defer></script>
+  <script src="page.js?v=1" defer></script>
+</head>
+<body>
+<main>
+  <a href="../">Aliucord documentation</a>
+  <h1><img src="../assets/favicon.svg" alt="">Theme maker</h1>
+  <p>Click a part of the app, pick its color, then save the theme. Its name in the theme file is shown next to it. Made for the <a href="../#themes">Themes</a> plugin, and <a href="../#making-themes">Making themes</a> explains the rest.</p>
+  <noscript><p class="error">This page needs JavaScript.</p></noscript>
+
+  <div class="maker">
+    <section class="preview" aria-label="Preview">
+      <div class="tabs" id="screens" role="group" aria-label="Screen"></div>
+      <div class="phone" id="phone"></div>
+      <div class="preview-options">
+        <div class="tabs" id="modes" role="group" aria-label="Discord's own theme">
+          <button type="button" data-mode="dark">Dark</button>
+          <button type="button" data-mode="light">Light</button>
+        </div>
+        <div class="row">
+          <button type="button" class="button small" id="undo">Undo</button>
+          <button type="button" class="button small" id="redo">Redo</button>
+        </div>
+      </div>
+      <p class="muted">Dark and Light are Discord's own themes. Each has its own names, so make yours for one of them. Nearly all themes are for Dark.</p>
+    </section>
+
+    <div class="tools">
+      <section class="box editor" id="editor" aria-labelledby="editor-title">
+        <h2 id="editor-title">Click something in the app</h2>
+        <p class="muted" id="editor-empty">Or pick it from the list of parts below.</p>
+        <div id="editor-body" hidden>
+          <div id="behind" class="chips"></div>
+          <div class="name-row"><code id="name"></code><button type="button" class="button small" id="copy-name">Copy</button></div>
+          <p class="muted" id="name-place"></p>
+          <div class="color-row">
+            <input type="color" id="color" aria-label="Color">
+            <input type="text" id="hex" aria-label="Color code" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="9">
+            <button type="button" class="button small" id="reset">Reset</button>
+          </div>
+          <label class="slider"><span>Opacity</span><input type="range" id="opacity" min="0" max="255"><output id="opacity-value"></output></label>
+          <p class="error" id="editor-note" hidden></p>
+          <details id="names-part"><summary>Other names that change it</summary><div id="names"></div></details>
+          <p class="muted" id="changes"></p>
+        </div>
+      </section>
+
+      <details class="box"><summary>Parts on this screen</summary><div id="parts" class="list"></div></details>
+
+      <details class="box" id="background-part">
+        <summary>Background picture</summary>
+        <label class="field"><span>Link to a picture or GIF</span>
+          <input type="url" id="background-url" placeholder="https://i.imgur.com/example.png" autocomplete="off"></label>
+        <p class="muted" id="background-note" role="status"></p>
+        <label class="field"><span>Or try a picture from your device</span>
+          <input type="file" id="background-file" accept="image/*"></label>
+        <button type="button" class="button small" id="background-remove">Remove the picture</button>
+        <label class="slider"><span>Darkness</span><input type="range" id="overlay" min="0" max="254"><output id="overlay-value"></output></label>
+        <label class="slider"><span>Blur</span><input type="range" id="blur" min="0" max="25"><output id="blur-value"></output></label>
+        <p class="label" id="transparency-label">Transparency</p>
+        <div class="tabs" id="transparency" role="group" aria-labelledby="transparency-label">
+          <button type="button" data-transparency="none">None</button>
+          <button type="button" data-transparency="chat">Chat</button>
+          <button type="button" data-transparency="settings">Chat &amp; Settings</button>
+          <button type="button" data-transparency="full">Full</button>
+        </div>
+        <p class="muted" id="transparency-note"></p>
+        <button type="button" class="button small" id="see-through" hidden>Make the colors see-through</button>
+        <p class="muted">This isn't saved in the theme: everyone picks it in Themes plugin settings, under Background transparency. Say which one your theme is made for when you share it.</p>
+      </details>
+
+      <details class="box">
+        <summary>Simple colors</summary>
+        <p class="muted">Each one changes many things at once. Start with these, then change single parts.</p>
+        <div id="simple" class="list"></div>
+      </details>
+
+      <details class="box">
+        <summary>Any other name</summary>
+        <input type="search" id="find" placeholder="Search Discord's colors, like primary_dark_700" aria-label="Search Discord's colors" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <div id="found" class="list"></div>
+      </details>
+
+      <section class="box" aria-labelledby="yours-title">
+        <h2 id="yours-title">Your theme</h2>
+        <div class="fields">
+          <label class="field"><span>Name</span><input id="theme-name" maxlength="80" autocomplete="off"></label>
+          <label class="field"><span>Author</span><input id="theme-author" maxlength="80" autocomplete="off"></label>
+          <label class="field"><span>Version</span><input id="theme-version" maxlength="20" autocomplete="off"></label>
+        </div>
+        <div id="used" class="list"></div>
+        <div class="row">
+          <button type="button" class="button main" id="save">Save the theme</button>
+          <button type="button" class="button" id="copy">Copy</button>
+          <button type="button" class="button" id="open">Open a theme</button>
+          <button type="button" class="button" id="clear">Start over</button>
+          <input type="file" id="open-file" accept=".json,application/json" hidden>
+        </div>
+        <p id="status" role="status"></p>
+        <p class="muted">Move the file to the <code>Aliucord/themes</code> folder on your phone, then tap <code>Reload themes</code> in Themes plugin settings and turn it on. This browser remembers what you're making.</p>
+      </section>
+    </div>
+  </div>
+  <p class="muted">Made by yutaplug, not by the Aliucord team. The preview is a drawing of Discord 126.21, so small things can look different in the app.</p>
+</main>
+</body>
+</html>

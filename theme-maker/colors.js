@@ -1,0 +1,852 @@
+/* Discord 126.21's colors, made from its resources. Colors are AARRGGBB.
+   The order of DISCORD_COLORS matters: engine.js finds the last name that has a color. */
+const DISCORD_COLORS = `
+abc_background_cache_hint_selector_material_dark 00000000
+abc_background_cache_hint_selector_material_light 00000000
+abc_decor_view_status_guard ff000000
+abc_decor_view_status_guard_light ffffffff
+abc_hint_foreground_material_dark 00ffffff
+abc_hint_foreground_material_light 00000000
+abc_primary_text_disable_only_material_dark ffffffff
+abc_primary_text_disable_only_material_light ff000000
+abc_primary_text_material_dark ffffffff
+abc_primary_text_material_light de000000
+abc_search_url_text ff7fa87f
+abc_search_url_text_normal ff7fa87f
+abc_search_url_text_pressed ff000000
+abc_search_url_text_selected ff000000
+abc_secondary_text_material_dark b3ffffff
+abc_secondary_text_material_light 8a000000
+accent_material_dark ff80cbc4
+accent_material_light ff008577
+androidx_core_ripple_material_light 1f000000
+androidx_core_secondary_text_default_material_light 8a000000
+auth_dark ff28292c
+auth_light ff748bdc
+background_floating_material_dark ff424242
+background_floating_material_light ffffffff
+background_material_dark ff303030
+background_material_light fffafafa
+battlenet ff009ae5
+battlenet_500 ff009ae5
+black ff000000
+black_100 fff2f2f2
+black_130 ffe8e8e8
+black_160 ffdadada
+black_200 ffcccccc
+black_230 ffbdbdbd
+black_260 ffacacac
+black_300 ff999999
+black_330 ff7a7a7a
+black_345 ff666666
+black_360 ff5c5c5c
+black_400 ff333333
+black_430 ff252525
+black_460 ff141414
+black_500 ff000000
+black_530 ff000000
+black_560 ff000000
+black_600 ff000000
+black_630 ff000000
+black_660 ff000000
+black_700 ff000000
+black_730 ff000000
+black_760 ff000000
+black_800 ff000000
+black_830 ff000000
+black_860 ff000000
+black_900 ff000000
+black_alpha_05 0d000000
+black_alpha_10 1a000000
+black_alpha_20 33000000
+black_alpha_30 48000000
+black_alpha_50 80000000
+black_alpha_60 99000000
+black_alpha_70 b3000000
+black_alpha_80 cc000000
+brand ff5865f2
+brand_100 fff7f7fe
+brand_130 fff0f1fe
+brand_160 ffe7e9fd
+brand_200 ffdee0fc
+brand_230 ffd4d7fc
+brand_260 ffc9cdfb
+brand_300 ffbcc1fa
+brand_330 ffa8aff8
+brand_345 ff9ba3f7
+brand_360 ff949cf7
+brand_400 ff7984f5
+brand_430 ff707bf4
+brand_460 ff6571f3
+brand_500 ff5865f2
+brand_500_alpha_10 1a5865f2
+brand_500_alpha_20 335865f2
+brand_530 ff505cdc
+brand_560 ff4752c4
+brand_600 ff3c45a5
+brand_630 ff343b8f
+brand_660 ff2d347d
+brand_700 ff232861
+brand_730 ff21265b
+brand_760 ff1e2353
+brand_800 ff1a1e49
+brand_830 ff141738
+brand_860 ff0d0f24
+brand_900 ff04050c
+brand_new ff5865f2
+brand_new_100 fff7f7fe
+brand_new_130 fff0f1fe
+brand_new_160 ffe7e9fd
+brand_new_200 ffdee0fc
+brand_new_230 ffd4d7fc
+brand_new_260 ffc9cdfb
+brand_new_300 ffbcc1fa
+brand_new_330 ffa8aff8
+brand_new_345 ff9ba3f7
+brand_new_360 ff949cf7
+brand_new_400 ff7984f5
+brand_new_430 ff707bf4
+brand_new_460 ff6571f3
+brand_new_500 ff5865f2
+brand_new_530 ff505cdc
+brand_new_560 ff4752c4
+brand_new_600 ff3c45a5
+brand_new_630 ff343b8f
+brand_new_660 ff2d347d
+brand_new_700 ff232861
+brand_new_730 ff21265b
+brand_new_760 ff1e2353
+brand_new_800 ff1a1e49
+brand_new_830 ff141738
+brand_new_860 ff0d0f24
+brand_new_900 ff04050c
+bright_foreground_disabled_material_dark 80ffffff
+bright_foreground_disabled_material_light 80000000
+bright_foreground_inverse_material_dark ff000000
+bright_foreground_inverse_material_light ffffffff
+bright_foreground_material_dark ffffffff
+bright_foreground_material_light ff000000
+button_material_dark ff5a595b
+button_material_light ffd6d7d7
+cardview_dark_background ff424242
+cardview_light_background ffffffff
+cardview_shadow_end_color 03000000
+cardview_shadow_start_color 37000000
+chat_input_button_tint_colors_dark 4dffffff
+chat_send_btn_dark ff72767d
+chat_send_btn_light ff747f8d
+color_clicked_darker 33000000
+color_clicked_lighter 40ffffff
+common_google_signin_btn_text_dark ffffffff
+common_google_signin_btn_text_dark_default ffffffff
+common_google_signin_btn_text_dark_disabled 1f000000
+common_google_signin_btn_text_dark_focused ff000000
+common_google_signin_btn_text_dark_pressed ffffffff
+common_google_signin_btn_text_light 90000000
+common_google_signin_btn_text_light_default 90000000
+common_google_signin_btn_text_light_disabled 1f000000
+common_google_signin_btn_text_light_focused 90000000
+common_google_signin_btn_text_light_pressed de000000
+common_google_signin_btn_tint 00000000
+creator_revenue_end ff169dd8
+creator_revenue_end_500 ff169dd8
+creator_revenue_start ff11a574
+creator_revenue_start_500 ff11a574
+dark_grey_2 ff36393e
+dark_grey_2_alpha_10 ff303337
+design_bottom_navigation_shadow_color 14000000
+design_box_stroke_color 6b000000
+design_dark_default_color_background ff121212
+design_dark_default_color_error ffcf6679
+design_dark_default_color_on_background ffffffff
+design_dark_default_color_on_error ff000000
+design_dark_default_color_on_primary ff000000
+design_dark_default_color_on_secondary ff000000
+design_dark_default_color_on_surface ffffffff
+design_dark_default_color_primary ffba86fc
+design_dark_default_color_primary_dark ff000000
+design_dark_default_color_primary_variant ff3700b3
+design_dark_default_color_secondary ff03dac6
+design_dark_default_color_secondary_variant ff03dac6
+design_dark_default_color_surface ff121212
+design_default_color_background ffffffff
+design_default_color_error ffb00020
+design_default_color_on_background ff000000
+design_default_color_on_error ffffffff
+design_default_color_on_primary ffffffff
+design_default_color_on_secondary ff000000
+design_default_color_on_surface ff000000
+design_default_color_primary ff6200ee
+design_default_color_primary_dark ff3700b3
+design_default_color_primary_variant ff3700b3
+design_default_color_secondary ff03dac6
+design_default_color_secondary_variant ff018786
+design_default_color_surface ffffffff
+design_fab_shadow_end_color 00000000
+design_fab_shadow_mid_color 14000000
+design_fab_shadow_start_color 44000000
+design_fab_stroke_end_inner_color 0a000000
+design_fab_stroke_end_outer_color 0f000000
+design_fab_stroke_top_inner_color 1affffff
+design_fab_stroke_top_outer_color 2effffff
+design_snackbar_background_color ff323232
+dim_foreground_disabled_material_dark 80bebebe
+dim_foreground_disabled_material_light 80323232
+dim_foreground_material_dark ffbebebe
+dim_foreground_material_light ff323232
+error_color_material_dark ffff7043
+error_color_material_light ffff5722
+facebook ff355089
+facebook_500 ff355089
+flexInputIconColor ff4f545c
+flexInputIconColorActivated ff5865f2
+flexInputIconColorDisabled 4d4f545c
+focus_primary ff00b0f4
+focus_primary_100 fff2fbfe
+focus_primary_130 ffe8f8fe
+focus_primary_160 ffdaf4fd
+focus_primary_200 ffcceffd
+focus_primary_230 ffbdeafc
+focus_primary_260 fface5fb
+focus_primary_300 ff99dffb
+focus_primary_330 ff7ad6f9
+focus_primary_345 ff66d0f8
+focus_primary_360 ff5cccf8
+focus_primary_400 ff33c0f6
+focus_primary_430 ff25bbf6
+focus_primary_460 ff14b6f5
+focus_primary_500 ff00b0f4
+focus_primary_530 ff00a0de
+focus_primary_560 ff008fc6
+focus_primary_600 ff0078a6
+focus_primary_630 ff006890
+focus_primary_660 ff005b7e
+focus_primary_700 ff004662
+focus_primary_730 ff00425b
+focus_primary_760 ff003d54
+focus_primary_800 ff003549
+focus_primary_830 ff002838
+focus_primary_860 ff001a25
+focus_primary_900 ff00090c
+foreground_material_dark ffffffff
+foreground_material_light ff000000
+github ff191717
+github_500 ff191717
+gold ffffc819
+gold_500 ffffc819
+google ffcb2120
+grey_1 ff99aab5
+grey_1_alpha_60 9999aab5
+grey_2 ff87909c
+grey_3 ff737f8d
+grey_3_alpha_30 4d737f8d
+grey_4 ff949494
+grey_6_alpha_05 0d4f545c
+grey_unread ff8a8e94
+guild_boosting_blue ff3e70dd
+guild_boosting_blue_500 ff3e70dd
+guild_boosting_blue_for_gradients ff3442d9
+guild_boosting_blue_for_gradients_500 ff3442d9
+guild_boosting_pink ffff73fa
+guild_boosting_pink_500 ffff73fa
+guild_boosting_purple ffb377f3
+guild_boosting_purple_500 ffb377f3
+guild_boosting_purple_for_gradients ff9b44f7
+guild_boosting_purple_for_gradients_500 ff9b44f7
+highlighted_text_material_dark 6680cbc4
+highlighted_text_material_light 66009688
+hypesquad_house_1 ff9c84ef
+hypesquad_house_1_500 ff9c84ef
+hypesquad_house_2 fff47b67
+hypesquad_house_2_500 fff47b67
+hypesquad_house_3 ff45ddc0
+hypesquad_house_3_500 ff45ddc0
+input_placeholder_text_dark ff87898c
+league_of_legends ff021f25
+link ff00b0f4
+link_100 fff2fbfe
+link_130 ffe8f8fe
+link_160 ffdaf4fd
+link_200 ffcceffd
+link_230 ffbdeafc
+link_260 fface5fb
+link_300 ff99dffb
+link_330 ff7ad6f9
+link_345 ff66d0f8
+link_360 ff5cccf8
+link_400 ff33c0f6
+link_430 ff25bbf6
+link_460 ff14b6f5
+link_500 ff00b0f4
+link_530 ff00a0de
+link_560 ff008fc6
+link_600 ff0078a6
+link_630 ff006890
+link_660 ff005b7e
+link_700 ff004662
+link_730 ff00425b
+link_760 ff003d54
+link_800 ff003549
+link_830 ff002838
+link_860 ff001a25
+link_900 ff00090c
+link_light ff0067e0
+link_light_100 fff2f7fd
+link_light_130 ffe8f1fc
+link_light_160 ffdae9fb
+link_light_200 ffcce1f9
+link_light_230 ffbdd7f7
+link_light_260 ffaccef5
+link_light_300 ff99c2f3
+link_light_330 ff7ab0ef
+link_light_345 ff66a4ec
+link_light_360 ff5c9eeb
+link_light_400 ff3385e6
+link_light_430 ff257de4
+link_light_460 ff1473e2
+link_light_500 ff0067e0
+link_light_530 ff005ecc
+link_light_560 ff0053b5
+link_light_600 ff004698
+link_light_630 ff003d84
+link_light_660 ff003573
+link_light_700 ff00295a
+link_light_730 ff002754
+link_light_760 ff00234d
+link_light_800 ff001f43
+link_light_830 ff001834
+link_light_860 ff000f22
+link_light_900 ff00050b
+link_low_saturation ff0fbcff
+link_low_saturation_100 fff3fcff
+link_low_saturation_130 ffe9f9ff
+link_low_saturation_160 ffdcf5ff
+link_low_saturation_200 ffcff2ff
+link_low_saturation_230 ffc1eeff
+link_low_saturation_260 ffb1e9ff
+link_low_saturation_300 ff9fe4ff
+link_low_saturation_330 ff82dcff
+link_low_saturation_345 ff6fd7ff
+link_low_saturation_360 ff65d4ff
+link_low_saturation_400 ff3fc9ff
+link_low_saturation_430 ff32c6ff
+link_low_saturation_460 ff22c1ff
+link_low_saturation_500 ff0fbcff
+link_low_saturation_530 ff0eabe8
+link_low_saturation_560 ff0c98cf
+link_low_saturation_600 ff0a80ad
+link_low_saturation_630 ff096f96
+link_low_saturation_660 ff086183
+link_low_saturation_700 ff064b66
+link_low_saturation_730 ff06465f
+link_low_saturation_760 ff054158
+link_low_saturation_800 ff05384d
+link_low_saturation_830 ff032b3b
+link_low_saturation_860 ff021c26
+link_low_saturation_900 ff01090d
+lol ff021f25
+lol_500 ff021f25
+material_blue_grey_800 ff37474f
+material_blue_grey_900 ff263238
+material_blue_grey_950 ff21272b
+material_cursor_color ff000000
+material_deep_teal_200 ff80cbc4
+material_deep_teal_500 ff008577
+material_grey_100 fff5f5f5
+material_grey_300 ffe0e0e0
+material_grey_50 fffafafa
+material_grey_600 ff757575
+material_grey_800 ff424242
+material_grey_850 ff303030
+material_grey_900 ff212121
+mtrl_btn_text_color_disabled 61000000
+mtrl_btn_transparent_bg_color 00ffffff
+mtrl_scrim_color 52000000
+mtrl_textinput_default_box_stroke_color 6b000000
+mtrl_textinput_disabled_color 1f000000
+mtrl_textinput_filled_box_default_background_color 0a000000
+mtrl_textinput_focused_box_stroke_color 00000000
+mtrl_textinput_hovered_box_stroke_color de000000
+nav_bar_color 99000000
+notification_action_color_filter 8a000000
+notification_icon_bg_color ff9e9e9e
+partner ff4087ed
+partner_500 ff4087ed
+playstation ff032f87
+playstation_500 ff032f87
+preference_fallback_accent_color ff008577
+premium_perk_blue ff80a6ff
+premium_perk_blue_500 ff80a6ff
+premium_perk_blue_alt ff9cb8ff
+premium_perk_blue_alt_500 ff9cb8ff
+premium_perk_dark_blue ff4173da
+premium_perk_dark_blue_500 ff4173da
+premium_perk_gold fffaa61a
+premium_perk_gold_500 fffaa61a
+premium_perk_green ff86dcc5
+premium_perk_green_500 ff86dcc5
+premium_perk_light_blue ffaec7ff
+premium_perk_light_blue_500 ffaec7ff
+premium_perk_orange fffc964b
+premium_perk_orange_500 fffc964b
+premium_perk_pink ffff80f4
+premium_perk_pink_500 ffff80f4
+premium_perk_purple ffd09aff
+premium_perk_purple_500 ffd09aff
+premium_perk_yellow fffed648
+premium_perk_yellow_500 fffed648
+premium_tier_1_blue ff738ef5
+premium_tier_1_blue_500 ff738ef5
+premium_tier_1_blue_for_gradients ff5865f2
+premium_tier_1_blue_for_gradients_500 ff5865f2
+premium_tier_1_dark_blue_for_gradients ff3442d9
+premium_tier_1_dark_blue_for_gradients_500 ff3442d9
+premium_tier_1_purple ffb3aeff
+premium_tier_1_purple_500 ffb3aeff
+premium_tier_2_pink ffe292aa
+premium_tier_2_pink_500 ffe292aa
+premium_tier_2_pink_for_gradients ffab5d8a
+premium_tier_2_pink_for_gradients_500 ffab5d8a
+premium_tier_2_purple ffb473f5
+premium_tier_2_purple_500 ffb473f5
+premium_tier_2_purple_for_gradients ff8547c6
+premium_tier_2_purple_for_gradients_500 ff8547c6
+presence_button_text_color ff4f545c
+primary_000 ffffffff
+primary_000_alpha_12 1fffffff
+primary_100 fff6f6f7
+primary_100_alpha_30 4df6f6f7
+primary_100_alpha_60 99f6f6f7
+primary_100_alpha_80 ccf6f6f7
+primary_100_alpha_90 e6f6f6f7
+primary_200 ffdcddde
+primary_200_alpha_30 4ddcddde
+primary_200_alpha_50 80dcddde
+primary_200_alpha_60 99dcddde
+primary_300 ffb9bbbe
+primary_300_alpha_30 4db9bbbe
+primary_300_alpha_60 99b9bbbe
+primary_360 ff8e9297
+primary_400 ff72767d
+primary_400_alpha_30 4d72767d
+primary_400_alpha_60 9972767d
+primary_500 ff4f545c
+primary_500_alpha_20 334f545c
+primary_500_alpha_30 4d4f545c
+primary_500_alpha_32 514f545c
+primary_500_alpha_60 994f545c
+primary_560 ff40444b
+primary_600 ff36393f
+primary_600_alpha_60 9936393f
+primary_630 ff2f3136
+primary_630_alpha_60 992f3136
+primary_630_alpha_90 e62f3136
+primary_660 ff292b2f
+primary_660_alpha_90 e6292b2f
+primary_700 ff202225
+primary_700_alpha_50 80202225
+primary_700_alpha_60 99202225
+primary_800 ff18191c
+primary_800_alpha_50 8018191c
+primary_800_alpha_60 9918191c
+primary_800_alpha_90 e618191c
+primary_900 ff040405
+primary_900_alpha_30 4d040405
+primary_900_alpha_60 99040405
+primary_900_alpha_80 cc040405
+primary_dark ff4f545c
+primary_dark_100 fff6f6f7
+primary_dark_130 ffeff0f0
+primary_dark_160 ffe6e6e8
+primary_dark_200 ffdcddde
+primary_dark_230 ffd1d3d5
+primary_dark_260 ffc6c8ca
+primary_dark_300 ffb9bbbe
+primary_dark_330 ffa3a6aa
+primary_dark_345 ff96989d
+primary_dark_360 ff8e9297
+primary_dark_400 ff72767d
+primary_dark_430 ff686d73
+primary_dark_460 ff5d6269
+primary_dark_500 ff4f545c
+primary_dark_530 ff484c54
+primary_dark_560 ff40444b
+primary_dark_600 ff36393f
+primary_dark_630 ff2f3136
+primary_dark_660 ff292b2f
+primary_dark_700 ff202225
+primary_dark_730 ff1e1f22
+primary_dark_760 ff1b1d20
+primary_dark_800 ff18191c
+primary_dark_830 ff121315
+primary_dark_860 ff0c0d0e
+primary_dark_900 ff040405
+primary_dark_material_dark ff000000
+primary_dark_material_light ff757575
+primary_light ff747f8d
+primary_light_100 fff8f9f9
+primary_light_130 fff2f3f5
+primary_light_160 ffebedef
+primary_light_200 ffe3e5e8
+primary_light_230 ffdbdee1
+primary_light_260 ffd2d6da
+primary_light_300 ffc7ccd1
+primary_light_330 ffb6bcc4
+primary_light_345 ffacb2bb
+primary_light_360 ffa6adb6
+primary_light_400 ff9099a4
+primary_light_430 ff88919d
+primary_light_460 ff7f8996
+primary_light_500 ff747f8d
+primary_light_500_alpha_20 33747f8d
+primary_light_500_alpha_24 3d747f8d
+primary_light_500_alpha_30 4d747f8d
+primary_light_530 ff6a7480
+primary_light_560 ff5e6772
+primary_light_600 ff4f5660
+primary_light_630 ff444b53
+primary_light_660 ff3c4149
+primary_light_700 ff2e3338
+primary_light_730 ff2b2f35
+primary_light_760 ff282c31
+primary_light_800 ff23262a
+primary_light_830 ff1b1d20
+primary_light_860 ff111315
+primary_light_900 ff060607
+primary_material_dark ff212121
+primary_material_light fff5f5f5
+primary_text_default_material_dark ffffffff
+primary_text_default_material_light de000000
+primary_text_disabled_material_dark 4dffffff
+primary_text_disabled_material_light 39000000
+reddit ffff4500
+reddit_500 ffff4500
+ripple_material_dark 33ffffff
+ripple_material_light 1f000000
+samsung ff1429a0
+samsung_500 ff1429a0
+scrollbar_thumb_dark ff808389
+scrollbar_thumb_light ff798491
+secondary_text_default_material_dark b3ffffff
+secondary_text_default_material_light 8a000000
+secondary_text_disabled_material_dark 36ffffff
+secondary_text_disabled_material_light 24000000
+skype ff009dd7
+skype_500 ff009dd7
+spotify ff1db954
+spotify_500 ff1db954
+status_green ff57f287
+status_green_100 fff7fef9
+status_green_130 fff0fef4
+status_green_160 ffe7fdee
+status_green_200 ffddfce7
+status_green_230 ffd3fce0
+status_green_260 ffc9fbd8
+status_green_300 ffbcfacf
+status_green_330 ffa7f8c0
+status_green_345 ff9af7b7
+status_green_360 ff93f7b2
+status_green_400 ff79f59f
+status_green_430 ff6ff498
+status_green_460 ff64f391
+status_green_500 ff57f287
+status_green_500_alpha_20 3343b581
+status_green_500_alpha_60 9943b581
+status_green_500_dark ff40ab7a
+status_green_530 ff4fdc7b
+status_green_560 ff46c46d
+status_green_600 ff3ba55c
+status_green_630 ff338f50
+status_green_660 ff2d7d46
+status_green_700 ff236136
+status_green_730 ff215b32
+status_green_760 ff1e532e
+status_green_800 ff1a4929
+status_green_830 ff14381f
+status_green_860 ff0d2414
+status_green_900 ff040c07
+status_grey ff747f8d
+status_grey_100 fff8f9f9
+status_grey_130 fff2f3f5
+status_grey_160 ffebedef
+status_grey_200 ffe3e5e8
+status_grey_230 ffdbdee1
+status_grey_260 ffd2d6da
+status_grey_300 ffc7ccd1
+status_grey_330 ffb6bcc4
+status_grey_345 ffacb2bb
+status_grey_360 ffa6adb6
+status_grey_400 ff9099a4
+status_grey_430 ff88919d
+status_grey_460 ff7f8996
+status_grey_500 ff747f8d
+status_grey_530 ff6a7480
+status_grey_560 ff5e6772
+status_grey_600 ff4f5660
+status_grey_630 ff444b53
+status_grey_660 ff3c4149
+status_grey_700 ff2e3338
+status_grey_730 ff2b2f35
+status_grey_760 ff282c31
+status_grey_800 ff23262a
+status_grey_830 ff1b1d20
+status_grey_860 ff111315
+status_grey_900 ff060607
+status_orange fff57731
+status_orange_100 fffff8f5
+status_orange_130 fffef3ec
+status_orange_160 fffeebe1
+status_orange_200 fffde4d6
+status_orange_230 fffcdcc9
+status_orange_260 fffcd3bc
+status_orange_300 fffbc9ad
+status_orange_330 fffab894
+status_orange_345 fff9ad84
+status_orange_360 fff9a87b
+status_orange_400 fff7925a
+status_orange_430 fff68b4f
+status_orange_460 fff68241
+status_orange_500 fff57731
+status_orange_530 ffdf6c2d
+status_orange_560 ffc66028
+status_orange_600 ffa75121
+status_orange_630 ff90461d
+status_orange_660 ff7e3d19
+status_orange_700 ff623014
+status_orange_730 ff5c2d12
+status_orange_760 ff542911
+status_orange_800 ff4a240f
+status_orange_830 ff381b0b
+status_orange_860 ff251207
+status_orange_900 ff0c0602
+status_red ffed4245
+status_red_100 fffef6f6
+status_red_130 fffdeeee
+status_red_160 fffce4e4
+status_red_200 fffbd9da
+status_red_230 fffacecf
+status_red_260 fff9c2c3
+status_red_300 fff8b3b5
+status_red_330 fff69c9e
+status_red_345 fff48e90
+status_red_360 fff38688
+status_red_400 fff1686a
+status_red_430 fff05d60
+status_red_460 ffee5154
+status_red_500 ffed4245
+status_red_500_alpha_20 33f04747
+status_red_530 ffd83c3f
+status_red_560 ffc03538
+status_red_600 ffa12d2f
+status_red_630 ff8c2729
+status_red_660 ff7a2224
+status_red_700 ff5f1a1c
+status_red_730 ff59191a
+status_red_760 ff521718
+status_red_800 ff471415
+status_red_830 ff370f10
+status_red_860 ff240a0a
+status_red_900 ff0c0303
+status_yellow fffaa61a
+status_yellow_100 fffffbf4
+status_yellow_130 fffff7ea
+status_yellow_160 fffef2de
+status_yellow_200 fffeedd1
+status_yellow_230 fffee8c3
+status_yellow_260 fffde2b5
+status_yellow_300 fffddba3
+status_yellow_330 fffcd188
+status_yellow_345 fffcca76
+status_yellow_360 fffcc66c
+status_yellow_400 fffbb848
+status_yellow_430 fffbb33b
+status_yellow_460 fffaad2c
+status_yellow_500 fffaa61a
+status_yellow_500_alpha_10 1afaa61a
+status_yellow_530 ffe49718
+status_yellow_560 ffcb8615
+status_yellow_600 ffaa7112
+status_yellow_630 ff93620f
+status_yellow_660 ff81550d
+status_yellow_700 ff64420a
+status_yellow_730 ff5e3e0a
+status_yellow_760 ff563909
+status_yellow_800 ff4b3208
+status_yellow_830 ff3a2606
+status_yellow_860 ff261904
+status_yellow_900 ff0d0801
+steam ff182332
+steam_500 ff182332
+switch_thumb_disabled_material_dark ff616161
+switch_thumb_disabled_material_light ffbdbdbd
+switch_thumb_material_dark ffbdbdbd
+switch_thumb_material_light fff1f1f1
+switch_thumb_normal_material_dark ffbdbdbd
+switch_thumb_normal_material_light fff1f1f1
+tooltip_background_dark e6616161
+tooltip_background_light e6ffffff
+transparent 00000000
+twitch ff593695
+twitch_500 ff593695
+twitter ff1da1f2
+twitter_500 ff1da1f2
+uikit_btn_bg_color_selector_background_accent_dark ff4f545c
+uikit_btn_bg_color_selector_background_accent_light ff747f8d
+uikit_btn_bg_color_selector_brand ff5865f2
+uikit_btn_bg_color_selector_green ff3ba55c
+uikit_btn_bg_color_selector_red ffed4245
+uikit_btn_bg_color_selector_secondary_dark ff4f545c
+uikit_btn_bg_color_selector_secondary_light ff747f8d
+uikit_btn_bg_color_selector_white ffffffff
+uikit_btn_compound_color_selector_dark ff949cf7
+uikit_btn_compound_color_selector_light ff5865f2
+uikit_btn_text_color_selector ffffffff
+uikit_settings_item_text_color_dark fff6f6f7
+uikit_settings_item_text_color_light ff4f545c
+white ffffffff
+white_1 fff9f9f9
+white_100 ffffffff
+white_130 ffffffff
+white_160 ffffffff
+white_2 fff3f3f3
+white_200 ffffffff
+white_230 ffffffff
+white_260 ffffffff
+white_3 fff0f0f0
+white_300 ffffffff
+white_330 ffffffff
+white_345 ffffffff
+white_360 ffffffff
+white_3_alpha_25 40f0f0f0
+white_400 ffffffff
+white_430 ffffffff
+white_460 ffffffff
+white_5 ffebebeb
+white_500 ffffffff
+white_530 ffe8e8e8
+white_560 ffcfcfcf
+white_6 ffe9e7e7
+white_600 ffadadad
+white_630 ff969696
+white_660 ff838383
+white_700 ff666666
+white_730 ff5f5f5f
+white_760 ff585858
+white_800 ff4d4d4d
+white_830 ff3b3b3b
+white_860 ff262626
+white_900 ff0d0d0d
+white_alpha_05 0dffffff
+white_alpha_10 1affffff
+white_alpha_20 33ffffff
+white_alpha_24 3dffffff
+white_alpha_30 4dffffff
+white_alpha_40 66ffffff
+white_alpha_70 b3ffffff
+white_alpha_80 ccffffff
+xbox ff107c10
+xbox_500 ff107c10
+youtube ffcb2120
+youtube_500 ffcb2120`;
+
+// Discord's theme attributes in its Dark and Light theme
+const DISCORD_ATTRIBUTES = {
+  dark: {
+    colorBackgroundAccent: 'ff4f545c',
+    colorBackgroundFloating: 'ff18191c',
+    colorBackgroundModifierAccent: '7a4f545c',
+    colorBackgroundPrimary: 'ff36393f',
+    colorBackgroundSecondary: 'ff2f3136',
+    colorBackgroundSecondaryAlt: 'ff292b2f',
+    colorBackgroundTertiary: 'ff202225',
+    colorChannelDefault: 'ff8e9297',
+    colorCompoundButton: 'ff949cf7',
+    colorControlBrandForeground: 'ff949cf7',
+    colorHeaderPrimary: 'ffffffff',
+    colorHeaderSecondary: 'ffb9bbbe',
+    colorInteractiveActive: 'ffffffff',
+    colorInteractiveMuted: 'ff4f545c',
+    colorInteractiveNormal: 'ffb9bbbe',
+    colorPrimaryDivider: '994f545c',
+    colorTabsBackground: 'ff18191c',
+    colorTabsIconActive: 'ffffffff',
+    colorTextLink: 'ff00b0f4',
+    colorTextMuted: 'ffa3a6aa',
+    colorTextNormal: 'ffdcddde',
+    color_brand: 'ff5865f2',
+    color_brand_500: 'ff5865f2',
+    color_brand_560: 'ff4752c4',
+    color_brand_alpha_20: '335865f2',
+    primary_000: 'ffffffff',
+    primary_100: 'fff6f6f7',
+    primary_300: 'ffb9bbbe',
+    primary_400: 'ff72767d',
+    primary_600: 'ff36393f',
+    primary_630: 'ff2f3136',
+    primary_660: 'ff292b2f',
+    primary_700: 'ff202225',
+    primary_800: 'ff18191c',
+    primary_900: 'ff040405',
+    settings_text_color: 'fff6f6f7',
+    theme_chat_block_quote_divider: 'ff4f545c',
+    theme_chat_blocked_bg: 'ff34373c',
+    theme_chat_blocked_text: 'ff8a8e94',
+    theme_chat_code: 'ff2f3136',
+    theme_chat_codeblock_border: 'ff292b2f',
+    theme_chat_mention_background: '4d5865f2',
+    theme_chat_mention_foreground: 'ffc9cdfb',
+    theme_chat_mentioned_me: '1afaa61a',
+    theme_chat_spoiler_bg: 'ff202225',
+    theme_chat_spoiler_bg_visible: '1affffff',
+    toolbarColor: 'ff2f3136',
+  },
+  light: {
+    colorBackgroundAccent: 'ff6a7480',
+    colorBackgroundFloating: 'ffffffff',
+    colorBackgroundModifierAccent: '3d6a7480',
+    colorBackgroundPrimary: 'ffffffff',
+    colorBackgroundSecondary: 'fff2f3f5',
+    colorBackgroundSecondaryAlt: 'ffebedef',
+    colorBackgroundTertiary: 'ffe3e5e8',
+    colorChannelDefault: 'ff6a7480',
+    colorCompoundButton: 'ff5865f2',
+    colorControlBrandForeground: 'ff5865f2',
+    colorHeaderPrimary: 'ff060607',
+    colorHeaderSecondary: 'ff4f5660',
+    colorInteractiveActive: 'ff060607',
+    colorInteractiveMuted: 'ffc7ccd1',
+    colorInteractiveNormal: 'ff4f5660',
+    colorPrimaryDivider: '99dcddde',
+    colorTabsBackground: 'fff2f3f5',
+    colorTabsIconActive: 'ff060607',
+    colorTextLink: 'ff0067e0',
+    colorTextMuted: 'ff5e6772',
+    colorTextNormal: 'ff2e3338',
+    color_brand: 'ff5865f2',
+    color_brand_500: 'ff5865f2',
+    color_brand_560: 'ff4752c4',
+    color_brand_alpha_20: '335865f2',
+    primary_000: 'ff23262a',
+    primary_100: 'ff4f545c',
+    primary_300: 'ff4f5660',
+    primary_400: 'ff9099a4',
+    primary_600: 'ffffffff',
+    primary_630: 'fff8f9f9',
+    primary_660: 'ffebedef',
+    primary_700: 'ffe3e5e8',
+    primary_800: 'ffdcddde',
+    primary_900: 'fff6f6f7',
+    settings_text_color: 'ff4f545c',
+    theme_chat_block_quote_divider: 'ffc7ccd1',
+    theme_chat_blocked_bg: 'fffcfcfc',
+    theme_chat_blocked_text: 'ff99aab5',
+    theme_chat_code: 'fff9f9f9',
+    theme_chat_codeblock_border: 'fff3f3f3',
+    theme_chat_mention_background: 'ffe7e9fd',
+    theme_chat_mention_foreground: 'ff505cdc',
+    theme_chat_mentioned_me: '33faa61a',
+    theme_chat_spoiler_bg: 'ffb9bbbe',
+    theme_chat_spoiler_bg_visible: '1a000000',
+    toolbarColor: 'ffffffff',
+  },
+};

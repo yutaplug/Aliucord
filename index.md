@@ -18,6 +18,7 @@
     <a href="#forks">Forks</a>
     <a href="#missing-features">Missing features</a>
     <a class="featured" href="/Aliucord/patcher/">Patcher (beta) <span>New</span></a>
+    <a class="featured" href="/Aliucord/theme-maker/">Theme maker <span>New</span></a>
     <a href="#sounds">Sounds</a>
     <a href="#making-themes">Making themes</a>
     <a href="#ui">UI</a>
@@ -404,6 +405,8 @@ How to set your own background and font, and everything a theme can change. This
 
 <p class="tip-card"><strong>Tip</strong> Only want to use a theme someone else made? See <a href="#how-to-install-themes">how to install themes</a>.</p>
 
+<p class="tip-card"><strong>Theme maker</strong> Rather click than write? <a href="/Aliucord/theme-maker/">Make your theme in the browser</a>, with a preview of the app and your background.</p>
+
 **If the theme you are using doesn't work for you, you are likely not using the right transparency mode**
 
 **Fixes' New themes option works together with the Themes plugin (Themes 1.0.11 and Fixes 1.2.26 or later): your custom theme's colors and background win, and New themes colors the rest. It stays off while the Themer plugin is enabled, and turning it on disables Themer.**
@@ -479,7 +482,7 @@ First of all, you need to enable the `Custom fonts` option in Themes plugin sett
 5. Add `background_secondary` and `accent` the same way.
 6. Go back and tap `Save`. The changes show right away.
 
-Those three colors already change most of the app. Use the lists below for the rest. The [Theme maker site](https://aliucord.com/theme-maker) can help too.
+Those three colors already change most of the app. Use the lists below for the rest, or the [theme maker](theme-maker/): click a part of the app there and it shows the name and lets you pick a color.
 
 ### The theme file {#theme-file}
 
